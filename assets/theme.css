@@ -1,0 +1,13 @@
+/* Shared theme: bundled fonts (works offline, same look on Mac / Windows / Linux) and the Python logo helpers.
+   Fonts: Inter and JetBrains Mono (both SIL Open Font License). Logo: Python logo (Python Software Foundation). */
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+/* make every existing monospace stack use JetBrains Mono */
+@font-face{font-family:"SF Mono";src:url(jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Menlo;src:url(jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Consolas;src:url(jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Courier New";src:url(jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+body{font-optical-sizing:auto;text-rendering:optimizeLegibility;font-feature-settings:"cv11","ss03"}
+.logo{display:block;flex:none;width:46px;height:46px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.logo.big{width:72px;height:72px;margin:0 0 8px}
+.pyl{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.22em;margin-right:.2em}
