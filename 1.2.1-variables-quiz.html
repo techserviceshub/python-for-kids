@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700&display=swap">
 <title>Python Variables Quiz</title>
 <style>
 :root{--bg:#EAF4FF;--card:#fff;--ink:#1F2A44;--mut:#5B6785;--line:#D5E3F7;--ok:#2FB36B;--no:#F25C5C;--int:#3D8BFD;--str:#FF8A3D;--pur:#8B5CF6;--yel:#FFC933;
@@ -12,8 +11,8 @@
 @media (prefers-color-scheme:dark){:root{--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 Nunito,system-ui,sans-serif}
-h1,h2,h3,h4,h5,button,.fr{font-family:Fredoka,Nunito,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,h4,h5,button,.fr{font-family:-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
 code,pre,.code,.blank,.chip,.slot,textarea.codeta{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace}
 code{background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:8px;padding:1px 8px;font-size:.93em}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
@@ -24,12 +23,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px soli
 .brand{display:flex;gap:12px;align-items:center;padding:2px 8px 16px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:16px}
 .mas{font-size:46px;display:inline-block;animation:wig 2.4s ease-in-out infinite}
 @keyframes wig{50%{transform:rotate(10deg) translateY(-6px)}}
-.brand b{font:700 22px Fredoka;display:block;line-height:1.1}.brand small{color:#b9c4ff;font-size:14px}
+.brand b{font:700 22px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;display:block;line-height:1.1}.brand small{color:#b9c4ff;font-size:14px}
 .tabs{display:flex;flex-direction:column;gap:10px}
 .nv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:rgba(255,255,255,.06);color:#e9edff;border-radius:20px;padding:11px 12px;cursor:pointer;transition:.25s;font-size:16px}
 .nv .ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.1);transition:.25s}
-.nv .tx b{display:block;font:700 18px Fredoka;line-height:1.15}.nv .tx small{display:block;font:500 13px Nunito;opacity:.75;line-height:1.25}
-.nv em{margin-left:auto;font:700 13px Fredoka;font-style:normal;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.nv .tx b{display:block;font:700 18px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;line-height:1.15}.nv .tx small{display:block;font:500 13px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;opacity:.75;line-height:1.25}
+.nv em{margin-left:auto;font:700 13px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;font-style:normal;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 10px;white-space:nowrap}
 .nv .ck{display:none;animation:tick .4s}
 .nv.done .ck{display:inline}.nv.done em{background:var(--ok)}
 @keyframes tick{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
@@ -40,7 +39,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px soli
 @media(max-width:900px){.shell{display:block;padding:8px}.side{top:6px;z-index:40;padding:8px;border-radius:22px;margin-bottom:12px;max-height:none;overflow:visible}.brand,.sidenote{display:none}.tabs{flex-direction:row;overflow-x:auto}.nv{flex:1 0 auto;width:auto;padding:7px 10px}.nv .tx small,.nv em{display:none}.nv .ic{width:36px;height:36px;font-size:20px}.nv[aria-selected="true"],.nv:hover{transform:none}.topbar{top:78px!important}}
 /* top progress */
 .topbar{position:sticky;top:12px;z-index:25;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:6px 14px;display:flex;align-items:center;gap:14px;margin:0 0 10px}
-.topbar b{white-space:nowrap;font:700 17px Fredoka}
+.topbar b{white-space:nowrap;font:700 17px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
 .track{flex:1;height:14px;background:var(--line);border-radius:8px;overflow:hidden}
 .fill{height:100%;width:0;background:linear-gradient(90deg,var(--int),var(--ok));transition:width .35s;border-radius:8px}
 .hero{text-align:left;padding:6px 0 4px}
@@ -66,8 +65,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px soli
 .card.flash{animation:flash 1.2s}
 @keyframes flash{30%{box-shadow:0 0 0 6px var(--yel)}}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
-.qn{background:var(--pur);color:#fff;border-radius:20px;padding:2px 14px;font:700 15px Fredoka}
-.badge{font:700 15px Fredoka;border-radius:20px;padding:2px 14px;display:none;color:#fff}
+.qn{background:var(--pur);color:#fff;border-radius:20px;padding:2px 14px;font:700 15px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+.badge{font:700 15px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;border-radius:20px;padding:2px 14px;display:none;color:#fff}
 .badge.ok{background:var(--ok);display:inline-block}.badge.bad{background:var(--no);display:inline-block}.badge.part{background:var(--yel);color:#3a2d00;display:inline-block}
 .qtext{font-weight:700;font-size:20px;margin:4px 0 14px}
 pre.code,.code{background:var(--dark);border-radius:14px;padding:12px 16px;margin:0 0 14px;white-space:pre-wrap;font-size:18px;line-height:1.9;color:#E8EEFF;overflow-x:auto}
@@ -114,7 +113,7 @@ textarea.codeta{background:var(--dark);line-height:1.7;min-height:140px;color:#f
 .left{margin-top:12px;font-size:16px;color:var(--mut)}
 .left a{color:var(--pur);margin:0 4px;text-decoration:none;border-bottom:2px dotted var(--pur);cursor:pointer;font-weight:700}
 #summary{display:none;background:var(--card);border-radius:22px;padding:24px;text-align:center;margin-bottom:18px;border:3px solid var(--ok)}
-#summary .big{font:700 60px Fredoka;color:var(--ok);line-height:1.1}
+#summary .big{font:700 60px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;color:var(--ok);line-height:1.1}
 #summary .emoji{font-size:62px;animation:pop 1s ease infinite alternate}
 @keyframes pop{to{transform:scale(1.18) rotate(6deg)}}
 #summary h3{margin:6px 0;font-size:28px}
@@ -128,22 +127,22 @@ body.ongame #summary,body.ongame .submitbox,body.ongame .hero,body.ongame .topba
 /* ===== GAME ===== */
 .gm{position:relative;color:#fff;border-radius:28px;padding:14px;overflow:hidden;background:linear-gradient(160deg,#141a3d,#26145f);box-shadow:0 14px 40px rgba(20,10,80,.4);min-height:560px;user-select:none;--acc:#ffd23d}
 .hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.hb{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 14px;font:700 17px Fredoka}
+.hb{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 14px;font:700 17px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
 .hb.grow{flex:1}
 .hud button{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;width:42px;height:38px;cursor:pointer;font-size:18px}
 .tmr{position:relative;height:24px;border-radius:12px;background:rgba(255,255,255,.15);overflow:hidden;margin-bottom:10px}
 .tmr i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff6b6b,#ffd23d,#3dd68c);background-size:300% 100%;transition:width .2s linear}
-.tmr b{position:absolute;inset:0;text-align:center;font:700 15px/24px Fredoka;color:#10122e;text-shadow:0 0 4px #fff}
+.tmr b{position:absolute;inset:0;text-align:center;font:700 15px/24px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;color:#10122e;text-shadow:0 0 4px #fff}
 .tmr.low{animation:blink .5s infinite}
 @keyframes blink{50%{box-shadow:0 0 0 4px #ff6b6b}}
-.mis{font:700 21px Fredoka;text-align:center;margin:6px 0 10px;min-height:30px}
+.mis{font:700 21px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;text-align:center;margin:6px 0 10px;min-height:30px}
 .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px 12px;padding:10px 8px 0;border-radius:18px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12)}
 .bx{text-align:center;cursor:pointer;padding-bottom:14px;position:relative;border-bottom:10px solid #8a5a2b;border-radius:0 0 6px 6px;margin-bottom:6px;transition:.2s}
 .bx.over,.bx.tgt:hover{transform:translateY(-4px);filter:brightness(1.2)}
 .bx.tgt{animation:glow 1s infinite}
 @keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd23d)}}
 .bx .tag{display:inline-block;background:#ffd23d;color:#3a2d00;font:700 16px "SF Mono",Menlo,Consolas,monospace;border-radius:8px;padding:0 10px;margin-bottom:-6px;position:relative;z-index:2;box-shadow:0 3px 0 rgba(0,0,0,.25);max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.bx .cube{min-height:74px;border-radius:12px;background:linear-gradient(160deg,#d89a4a,#a8682a);border:3px solid #7a4a1c;display:flex;flex-wrap:wrap;gap:3px;align-items:center;justify-content:center;padding:10px 4px 4px;font:700 20px Fredoka;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15)}
+.bx .cube{min-height:74px;border-radius:12px;background:linear-gradient(160deg,#d89a4a,#a8682a);border:3px solid #7a4a1c;display:flex;flex-wrap:wrap;gap:3px;align-items:center;justify-content:center;padding:10px 4px 4px;font:700 20px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15)}
 .bx .cube .q{font-size:30px;opacity:.5}
 .bx .cube span.v{background:#fff;color:#1F2A44;border-radius:9px;padding:0 8px;font:700 18px "SF Mono",Menlo,Consolas,monospace;animation:popin .5s cubic-bezier(.3,1.7,.5,1)}
 @keyframes popin{from{transform:scale(.2) rotate(-14deg);opacity:0}}
@@ -160,8 +159,8 @@ body.ongame #summary,body.ongame .submitbox,body.ongame .hero,body.ongame .topba
 .sl{min-width:92px;min-height:56px;border:3px dashed rgba(255,255,255,.5);border-radius:14px;display:grid;place-items:center;background:rgba(0,0,0,.25);padding:4px}
 .sl.over{border-color:var(--acc)}.sl.okk{border:3px solid #3dd68c;background:rgba(61,214,140,.25)}
 .sl .cd{box-shadow:none;animation:none}
-.gfb{min-height:28px;margin-top:8px;font:700 19px Fredoka;text-align:center}
-.gnext{border:0;background:var(--acc);color:#10122e;font:700 21px Fredoka;border-radius:14px;padding:10px 28px;cursor:pointer;margin-top:10px;box-shadow:0 5px 0 rgba(0,0,0,.3);animation:pulse 1.2s infinite}
+.gfb{min-height:28px;margin-top:8px;font:700 19px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;text-align:center}
+.gnext{border:0;background:var(--acc);color:#10122e;font:700 21px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;border-radius:14px;padding:10px 28px;cursor:pointer;margin-top:10px;box-shadow:0 5px 0 rgba(0,0,0,.3);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{transform:scale(1.06)}}
 .ov{position:absolute;inset:0;background:rgba(10,12,40,.86);display:grid;place-items:center;z-index:50;padding:14px;animation:fade .3s}
 .ov[hidden]{display:none}
@@ -171,7 +170,7 @@ body.ongame #summary,body.ongame .submitbox,body.ongame .hero,body.ongame .topba
 .panel .gnext{animation:none}
 .conf{position:absolute;top:-20px;font-size:26px;z-index:60;pointer-events:none;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(640px) rotate(540deg);opacity:0}}
-.float{position:absolute;z-index:61;pointer-events:none;font:700 24px Fredoka;color:#ffd23d;animation:rise 1s forwards}
+.float{position:absolute;z-index:61;pointer-events:none;font:700 24px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;color:#ffd23d;animation:rise 1s forwards}
 @keyframes rise{to{transform:translateY(-60px);opacity:0}}
 @media(max-width:620px){.cd{font-size:19px;padding:7px 12px}.sl{min-width:76px}}
 </style>
