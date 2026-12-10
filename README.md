@@ -50,7 +50,7 @@ Each page uses the same layout: a **left sidebar** with tabs.
 
 ## 🛠️ Notes for the tutor
 
-- All pages are plain HTML + CSS + JS (no build step, no libraries). Uses the system font stack (SF Pro on Mac, Segoe UI on Windows), so nothing is downloaded.
+- All pages are plain HTML + CSS + JS (no build step, no libraries). Fonts (Inter + JetBrains Mono) and the Python logo are bundled in `assets/`, so it looks the same on every device and works offline. Keep `assets/` and `nav.js` in the repo.
 - Progress and best scores are saved in the browser (`localStorage`).
 - `CLAUDE.md` holds the standing requirements (design, game rules, naming, checklist). Claude Code reads it automatically.
 - `index.html` is the course home page. Add a card there when you add a lesson, and a row in the table above.

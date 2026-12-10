@@ -10,8 +10,8 @@
 @media (prefers-color-scheme:dark){:root{--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}}
 html{scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
-h1,h2,h3,button,.fr{font-family:-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,button,.fr{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
 code{font:500 .95em "SF Mono",Menlo,Consolas,monospace;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:8px;padding:1px 8px}
 .mas{font-size:60px;display:inline-block;animation:wig 2.4s ease-in-out infinite}
 @keyframes wig{50%{transform:rotate(10deg) translateY(-6px)}}
@@ -30,8 +30,8 @@ h2.sec .n{width:40px;height:40px;border-radius:50%;background:var(--c,var(--int)
 .btn.alt{background:transparent;color:var(--ink);border:3px solid var(--line)}
 .cmp{width:100%;border-collapse:separate;border-spacing:0 8px}
 .cmp td,.cmp th{padding:8px 12px;text-align:left;vertical-align:middle}
-.cmp th{font:700 16px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;color:var(--mut)}
-.cmp td:first-child{background:#FFB04A;color:#3a2200;border-radius:14px 0 0 14px;font:700 17px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+.cmp th{font:700 16px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;color:var(--mut)}
+.cmp td:first-child{background:#FFB04A;color:#3a2200;border-radius:14px 0 0 14px;font:700 17px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
 .cmp td:last-child{background:#16203f;color:#BFF5D2;border-radius:0 14px 14px 0;font:500 18px "SF Mono",Menlo,Consolas,monospace}
 .cmp td.ar{background:none;color:var(--mut);padding:0 2px;font-size:22px;width:36px}
 /* runner */
@@ -55,7 +55,7 @@ h2.sec .n{width:40px;height:40px;border-radius:50%;background:var(--c,var(--int)
 .qo{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font:500 18px "SF Mono",Menlo,Consolas,monospace;cursor:pointer;text-align:left;white-space:pre-wrap;transition:.15s}
 .qo:hover:not(:disabled){border-color:var(--int);transform:translateY(-2px)}
 .qo.ok{background:var(--ok);border-color:var(--ok);color:#fff}.qo.no{background:var(--no);border-color:var(--no);color:#fff;animation:shk .4s}
-.qtag{display:inline-block;background:var(--pur);color:#fff;border-radius:999px;padding:2px 12px;font:700 14px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+.qtag{display:inline-block;background:var(--pur);color:#fff;border-radius:999px;padding:2px 12px;font:700 14px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
 .stars{font-size:34px;letter-spacing:4px}
 @keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 /* ===== premium shell + vertical tabs ===== */
@@ -63,12 +63,12 @@ h2.sec .n{width:40px;height:40px;border-radius:50%;background:var(--c,var(--int)
 .main{min-width:0}
 .side{position:sticky;top:16px;border-radius:30px;padding:18px 14px;color:#fff;background:radial-gradient(120% 70% at 0% 0%,rgba(139,92,246,.55),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(61,139,253,.35),transparent 60%),linear-gradient(170deg,#141a3d,#1e1456);box-shadow:0 20px 54px rgba(20,10,80,.42),inset 0 0 0 1.5px rgba(255,255,255,.13)}
 .brand{display:flex;gap:12px;align-items:center;padding:2px 8px 16px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:16px}
-.brand .mas{font-size:46px}.brand b{font:700 22px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;display:block;line-height:1.1}.brand small{color:#b9c4ff;font-size:14px}
+.brand .mas{font-size:46px}.brand b{font:700 22px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;display:block;line-height:1.1}.brand small{color:#b9c4ff;font-size:14px}
 .tabs{display:flex;flex-direction:column;gap:10px}
 .nv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:rgba(255,255,255,.06);color:#e9edff;border-radius:20px;padding:11px 12px;cursor:pointer;transition:.25s}
 .nv .ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.1);transition:.25s}
-.nv .tx b{display:block;font:700 18px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;line-height:1.15}.nv .tx small{display:block;font:500 13px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;opacity:.75}
-.nv em{margin-left:auto;font:700 13px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;font-style:normal;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.nv .tx b{display:block;font:700 18px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;line-height:1.15}.nv .tx small{display:block;font:500 13px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;opacity:.75}
+.nv em{margin-left:auto;font:700 13px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;font-style:normal;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 10px;white-space:nowrap}
 .nv:hover{background:rgba(255,255,255,.13);transform:translateX(3px)}
 .nv[aria-selected="true"]{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));border-color:rgba(255,255,255,.55);box-shadow:0 12px 28px color-mix(in srgb,var(--c) 55%,transparent);transform:translateX(7px)}
 .nv[aria-selected="true"] .ic{background:rgba(255,255,255,.26);transform:scale(1.08) rotate(-5deg)}
@@ -79,8 +79,8 @@ h2.sec .n{width:40px;height:40px;border-radius:50%;background:var(--c,var(--int)
 
 /* game */
 .hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 14px}
-.hud b{font:700 20px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}.hearts{font-size:26px;letter-spacing:2px}.hearts .lost{filter:grayscale(1);opacity:.35}
-.combo{background:linear-gradient(135deg,#FF8A3D,#F25C5C);color:#fff;border-radius:999px;padding:2px 12px;font:700 16px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;transition:.2s}
+.hud b{font:700 20px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}.hearts{font-size:26px;letter-spacing:2px}.hearts .lost{filter:grayscale(1);opacity:.35}
+.combo{background:linear-gradient(135deg,#FF8A3D,#F25C5C);color:#fff;border-radius:999px;padding:2px 12px;font:700 16px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;transition:.2s}
 .combo.hot{animation:pulse .6s infinite}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .tbar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
@@ -117,11 +117,13 @@ h2.sec .n{width:40px;height:40px;border-radius:50%;background:var(--c,var(--int)
 .mute{border:3px solid var(--line);background:var(--card);border-radius:12px;font-size:20px;padding:2px 10px;cursor:pointer;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style>
+<link rel="icon" type="image/svg+xml" href="assets/python-logo.svg">
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 <div class="shell">
 <aside class="side">
- <div class="brand"><span class="mas">🐍</span><div><b>Python Lab</b><small>Esse • Lesson 1</small></div></div>
+ <div class="brand"><img class="logo" src="assets/python-logo.svg" alt="Python"><div><b>Python Lab</b><small>Esse • Lesson 1</small></div></div>
  <nav class="tabs" role="tablist">
   <button class="nv" role="tab" data-t="s1" aria-selected="true" style="--c:#3D8BFD"><span class="ic">👋</span><span class="tx"><b>What is Python?</b><small>Meet the snake</small></span><em>3 min</em></button>
   <button class="nv" role="tab" data-t="s2" aria-selected="false" style="--c:#8B5CF6"><span class="ic">📏</span><span class="tx"><b>Syntax Rules</b><small>The robot's grammar</small></span><em>8 rules</em></button>
@@ -135,19 +137,19 @@ h2.sec .n{width:40px;height:40px;border-radius:50%;background:var(--c,var(--int)
 
 <!-- ============ TAB 1 ============ -->
 <section id="s1">
-<div class="hero"><span class="mas">🐍</span><h1>What is Python?</h1><p>Hi Esse! You made games in Scratch. Now let's talk to the computer with <b>words</b>!</p></div>
+<div class="hero"><img class="logo big" src="assets/python-logo.svg" alt="Python"><h1>What is Python?</h1><p>Hi Esse! You made games in Scratch. Now let's talk to the computer with <b>words</b>!</p></div>
 
 <h2 class="sec"><span class="n" style="--c:#3D8BFD">1</span>A language for computers</h2>
 <div class="card c" style="--c:#3D8BFD">
 🗣️ You speak English. Your friend speaks Spanish.<br>
 🤖 A computer speaks <b>code</b>.<br>
-🐍 <b>Python</b> is one kind of code. It is like <b>giving a robot instructions</b>.<br>
+<img class="pyl" src="assets/python-logo.svg" alt=""> <b>Python</b> is one kind of code. It is like <b>giving a robot instructions</b>.<br>
 Tell the robot what to do. The robot does it!
 </div>
 
 <h2 class="sec"><span class="n" style="--c:#FF8A3D">2</span>Why is it called Python?</h2>
 <div class="card c" style="--c:#FF8A3D">
-🐍 It is <b>not</b> named after the snake!<br>
+<img class="pyl" src="assets/python-logo.svg" alt=""> It is <b>not</b> named after the snake!<br>
 📺 It is named after a funny TV show: <b>Monty Python</b>. The show is a comedy.<br>
 The person who made Python liked the show. The snake is just the logo. 😄
 </div>
@@ -266,7 +268,7 @@ Try it. Press Run and find the clue:
 <div data-box='print("Hello)'></div>
 <button class="btn" style="--c:#2FB36B" onclick="go('s3')">Next: Try It Lab ➜</button>
 </div>
-<h2 style="font-family:-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;font-size:28px;margin:30px 0 10px">⭐ Cheat Sheet</h2>
+<h2 style="font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;font-size:28px;margin:30px 0 10px">⭐ Cheat Sheet</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
 <div class="card" style="border-color:#3D8BFD"><b>print("Hi")</b><br>shows words on the screen. Words need quotes!</div>
 <div class="card" style="border-color:#F25C5C"><b>Spelling + case</b><br><code>print</code> works, <code>Print</code> does not.</div>
@@ -557,5 +559,6 @@ $('#gGo').onclick=newGame;
 hud();
 setInterval(tick,100);
 </script>
+<script src="nav.js"></script>
 </body>
 </html>

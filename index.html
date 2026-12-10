@@ -3,53 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Python for Kids: Course</title>
+<title>Python for Kids: Learn, Practice, Play</title>
+<meta name="description" content="A game-based Python course for kids who finished Scratch.">
 <style>
-:root{--bg:#EAF4FF;--card:#fff;--ink:#1F2A44;--mut:#5B6785;--line:#D5E3F7}
-@media (prefers-color-scheme:dark){:root{--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
-h1,h2,h3,.badge,.go{font-family:-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
-.hero{text-align:center;color:#fff;padding:46px 16px 70px;background:radial-gradient(120% 90% at 0% 0%,rgba(139,92,246,.6),transparent 60%),radial-gradient(90% 70% at 100% 100%,rgba(61,139,253,.45),transparent 60%),linear-gradient(170deg,#141a3d,#26145f)}
-.snake{font-size:78px;display:inline-block;animation:wig 2.4s ease-in-out infinite}
-@keyframes wig{50%{transform:rotate(10deg) translateY(-8px)}}
-.hero h1{font-size:clamp(34px,7vw,60px);margin:6px 0;line-height:1.1}
-.hero p{margin:6px auto 0;max-width:34em;color:#cfd8ff}
-.wrap{max-width:900px;margin:-40px auto 0;padding:0 14px 60px}
-.mod{background:var(--card);border-radius:28px;padding:20px 16px 8px;box-shadow:0 18px 50px rgba(20,10,80,.18);border:2px solid var(--line)}
-.mod h2{margin:4px 10px 14px;font-size:28px}
-.tl{position:relative;margin:0;padding:0;list-style:none}
-.tl::before{content:"";position:absolute;left:41px;top:20px;bottom:20px;width:5px;border-radius:5px;background:linear-gradient(#3D8BFD,#8B5CF6,#FF8A3D)}
-.les{position:relative;display:flex;gap:14px;align-items:center;padding:10px;margin-bottom:10px;border-radius:22px;text-decoration:none;color:inherit;transition:.22s;border:2px solid transparent}
-.les:hover{transform:translateX(6px);background:color-mix(in srgb,var(--c) 10%,var(--card));border-color:var(--c)}
-.badge{flex:none;z-index:1;min-width:62px;height:62px;padding:0 6px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:700;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 45%,transparent);outline:5px solid var(--card)}
-.les.extra .badge{min-width:52px;height:52px;margin:0 5px;font-size:15px}
-.txt{flex:1;min-width:0}.txt h3{margin:0;font-size:21px;line-height:1.2}.txt p{margin:2px 0 0;color:var(--mut);font-size:16px}
-.game{display:inline-block;margin-top:4px;font:700 14px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);border-radius:999px;padding:1px 12px}
-.go{flex:none;background:var(--c);color:#fff;border-radius:14px;padding:8px 16px;font-size:17px;font-weight:700}
-.soon{opacity:.6;margin:14px 10px 12px;font-size:16px;color:var(--mut)}
-@media(max-width:560px){.go{display:none}.les{padding:8px 4px}}
-footer{text-align:center;color:var(--mut);font-size:15px;margin-top:22px}
+:root{--bg:#F3F6FF;--card:#fff;--ink:#14193A;--mut:#5A6488;--line:#E1E8FA;--glow:rgba(91,106,255,.18);
+ --font:Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;--mono:"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1026;--card:#151C3E;--ink:#EEF2FF;--mut:#9FAAD6;--line:#263060;--glow:rgba(120,130,255,.25)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:18px;padding:10px max(18px,calc((100vw - 1140px)/2));background:rgba(12,16,44,.55);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
+.top .lg{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}.top .lg span{font-size:26px}
+.top nav{margin-left:auto;display:flex;gap:6px}
+.top nav a{padding:7px 14px;border-radius:999px;font-size:15px;font-weight:600;color:#cdd5ff;transition:.2s}.top nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .who{padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#6C7BFF,#B86CFF);font-weight:700;font-size:14px;white-space:nowrap}
+@media(max-width:640px){.top nav{display:none}.top .who{margin-left:auto}}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:150px 20px 120px;background:linear-gradient(170deg,#0B1030 0%,#1A1259 55%,#2B1478 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 14s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#3D8BFF;left:-120px;top:-60px}.b2{width:380px;height:380px;background:#B65CFF;right:-100px;top:40px;animation-delay:-5s}.b3{width:320px;height:320px;background:#FF7A59;left:35%;bottom:-200px;opacity:.35;animation-delay:-9s}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.12)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent);-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent)}
+.chip{position:absolute;font:600 15px var(--mono);padding:7px 14px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);color:#dfe6ff;animation:bob 6s ease-in-out infinite}
+.chip i{font-style:normal;color:#7EE8A8}.chip u{text-decoration:none;color:#FFB86B}
+@keyframes bob{50%{transform:translateY(-16px) rotate(1.5deg)}}
+.c1{left:7%;top:30%}.c2{right:8%;top:26%;animation-delay:-2s}.c3{left:14%;bottom:14%;animation-delay:-4s}.c4{right:12%;bottom:18%;animation-delay:-1s}
+@media(max-width:900px){.chip{display:none}}
+.hero .in{position:relative;max-width:760px;margin:0 auto}
+.snake{font-size:84px;line-height:1;display:inline-block;animation:wig 3s ease-in-out infinite;filter:drop-shadow(0 12px 24px rgba(0,0,0,.4))}
+@keyframes wig{50%{transform:rotate(9deg) translateY(-8px)}}
+.pill{display:inline-block;margin:14px 0 6px;padding:5px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#cdd5ff}
+.hero h1{margin:6px 0 10px;font-size:clamp(42px,8vw,78px);line-height:1.02;letter-spacing:-.035em;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#6FD6FF,#B88CFF 50%,#FF9D6B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{margin:0 auto;max-width:34em;font-size:clamp(18px,2.4vw,22px);color:#cdd5ff}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:16px;font-weight:800;font-size:18px;transition:.22s}
+.btn.p{background:linear-gradient(135deg,#6C7BFF,#B86CFF);color:#fff;box-shadow:0 12px 30px rgba(120,100,255,.5)}.btn.p:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(120,100,255,.65)}
+.btn.g{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.28);color:#fff}.btn.g:hover{background:rgba(255,255,255,.2)}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.stat{padding:10px 20px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em}.stat span{font-size:13px;color:#b9c4ff;font-weight:600}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:70px;fill:var(--bg)}
+/* sections */
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.sec{padding:34px 0 10px}
+.sec h2{margin:0;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;font-weight:900}
+.sec .lead{margin:6px 0 26px;color:var(--mut);font-size:18px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:-10px}
+.step{position:relative;padding:20px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px var(--glow)}
+.step .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--c);box-shadow:0 8px 20px color-mix(in srgb,var(--c) 45%,transparent)}
+.step h3{margin:14px 0 4px;font-size:21px;letter-spacing:-.01em}.step p{margin:0;color:var(--mut);font-size:16px}
+.step .n{position:absolute;right:18px;top:12px;font-size:46px;font-weight:900;color:var(--line);letter-spacing:-.04em}
+/* lesson cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:22px}
+.card{--c:#4C7DFF;position:relative;display:flex;flex-direction:column;border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden;box-shadow:0 12px 34px var(--glow);transition:.28s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 50px color-mix(in srgb,var(--c) 32%,transparent);border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.card .hd{position:relative;display:flex;align-items:center;gap:14px;padding:20px 20px 16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,var(--card)),color-mix(in srgb,var(--c) 6%,var(--card)))}
+.card .num{flex:none;min-width:64px;height:64px;padding:0 8px;border-radius:20px;display:grid;place-items:center;font-size:21px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));box-shadow:0 10px 22px color-mix(in srgb,var(--c) 45%,transparent)}
+.card .em{margin-left:auto;font-size:44px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2));transition:.3s}.card:hover .em{transform:scale(1.18) rotate(-8deg)}
+.card h3{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.card .bd{padding:6px 20px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card p{margin:8px 0 0;color:var(--mut);font-size:16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.game{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--bg);border:1px dashed color-mix(in srgb,var(--c) 55%,var(--line));font-size:15px;font-weight:700}.game small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:16px;color:#fff;font-weight:800;font-size:17px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));transition:.2s}
+.go:hover{filter:brightness(1.1);letter-spacing:.01em}
+.ex{display:flex;flex-direction:column;gap:8px}.ex h4{margin:2px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ex a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:16px;background:var(--bg);border:1px solid var(--line);transition:.2s}
+.ex a:hover{border-color:var(--c);transform:translateX(4px);background:color-mix(in srgb,var(--c) 8%,var(--bg))}
+.ex a b.k{flex:none;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--c);color:#fff}
+.ex a span{flex:1;font-weight:700;font-size:15px;line-height:1.25}.ex a small{display:block;color:var(--mut);font-weight:600;font-size:13px}.ex a i{font-style:normal;color:var(--c);font-weight:900}
+.card.soon{--c:#8A94BD;opacity:.7;box-shadow:none}.card.soon:hover{transform:none;box-shadow:none}.card.soon .hd{background:var(--bg)}.card.soon .num{background:var(--line);color:var(--mut);box-shadow:none}
+.lock{margin-top:auto;text-align:center;padding:11px;border-radius:16px;border:1.5px dashed var(--line);color:var(--mut);font-weight:700}
+.small-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.small-grid .card .em{font-size:36px}.small-grid .card .num{min-width:54px;height:54px;font-size:18px}
+footer{margin-top:60px;padding:34px 20px 44px;text-align:center;color:var(--mut);border-top:1px solid var(--line);font-size:15px}footer b{color:var(--ink)}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
+<link rel="icon" type="image/svg+xml" href="assets/python-logo.svg">
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
-<header class="hero"><div class="snake">🐍</div><h1>Python for Kids</h1>
-<p>A game-based Python course for kids who finished Scratch. Learn it, practise it, then play a game!</p></header>
+<header class="top">
+ <a class="lg" href="#top"><img class="logo" style="width:32px;height:32px" src="assets/python-logo.svg" alt="">Python for Kids</a>
+ <nav><a href="#how">How it works</a><a href="#lessons">Lessons</a><a href="#soon">Coming soon</a></nav>
+ <span class="who">👦 Esse's course</span>
+</header>
+
+<section class="hero" id="top">
+ <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div>
+ <div class="chip c1"><i>print</i>(<u>"Hi Esse!"</u>)</div>
+ <div class="chip c2">score = <u>10</u></div>
+ <div class="chip c3"><i>type</i>(<u>7</u>)  <span style="opacity:.6"># int</span></div>
+ <div class="chip c4"># a note for humans</div>
+ <div class="in">
+  <img class="logo big" style="width:96px;height:96px;margin:0 auto 10px" src="assets/python-logo.svg" alt="Python">
+  <span class="pill">Scratch ➜ Python</span>
+  <h1>Learn Python.<br><em>Play. Level up.</em></h1>
+  <p class="sub">Short lessons, tiny code you can run right here, and a real game at the end of every lesson.</p>
+  <div class="cta"><a class="btn p" href="1.1-intro-to-python-and-syntax.html">▶ Start Lesson 1.1</a><a class="btn g" href="#lessons">See all lessons ↓</a></div>
+  <div class="stats">
+   <div class="stat"><b>7</b><span>lessons</span></div>
+   <div class="stat"><b>7</b><span>games</span></div>
+   <div class="stat"><b>150+</b><span>questions</span></div>
+   <div class="stat"><b>0</b><span>installs needed</span></div>
+  </div>
+ </div>
+ <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40 C 240 90 480 0 720 30 C 960 60 1200 90 1440 30 L1440 70 L0 70 Z"/></svg>
+</section>
+
 <main class="wrap">
- <section class="mod">
-  <h2>🧱 Module 1: Python Basics</h2>
-  <ol class="tl">
-   <li><a class="les" style="--c:#3D8BFD" href="1.1-intro-to-python-and-syntax.html"><span class="badge">1.1</span><span class="txt"><h3>Intro to Python and Syntax</h3><p>What is Python? Print, quotes, spelling and errors.</p><span class="game">🐛 Game: Bug Squash</span></span><span class="go">Start ▶</span></a></li>
-   <li><a class="les" style="--c:#2FB36B" href="1.2-legal-or-illegal-variable-names.html"><span class="badge">1.2</span><span class="txt"><h3>Legal or Illegal? Variable Names</h3><p>The 5 rules for naming a variable box.</p><span class="game">🚪 Game: Name Gate Runner</span></span><span class="go">Start ▶</span></a></li>
-   <li><a class="les extra" style="--c:#2FB36B" href="1.2.1-variables-quiz.html"><span class="badge">1.2.1</span><span class="txt"><h3>Variables Quiz</h3><p>35 questions about variables, names and types.</p><span class="game">📦 Game: Variable Box Builder</span></span><span class="go">Start ▶</span></a></li>
-   <li><a class="les extra" style="--c:#2FB36B" href="1.2.2-variable-names-practice-time.html"><span class="badge">1.2.2</span><span class="txt"><h3>Variable Names: Practice Time</h3><p>Level-by-level practice on legal names.</p><span class="game">🔧 Game: Name Repair Shop</span></span><span class="go">Start ▶</span></a></li>
-   <li><a class="les" style="--c:#FF8A3D" href="1.3-python-data-types-for-kids.html"><span class="badge">1.3</span><span class="txt"><h3>Python Data Types for Kids</h3><p>int, float, string and more, with animations.</p><span class="game">🌠 Game: Catch &amp; Sort</span></span><span class="go">Start ▶</span></a></li>
-   <li><a class="les extra" style="--c:#FF8A3D" href="1.3.1-data-types-lesson-2.html"><span class="badge">1.3.1</span><span class="txt"><h3>Data Types: Lesson 2</h3><p>Live mini-Python and 31 coding challenges.</p><span class="game">🕵️ Game: Type Detective Match</span></span><span class="go">Start ▶</span></a></li>
-   <li><a class="les" style="--c:#8B5CF6" href="1.4-type-case-and-comments.html"><span class="badge">1.4</span><span class="txt"><h3>type(), Case-Sensitive &amp; Comments</h3><p>What kind is it? Big vs small letters, changing values, notes.</p><span class="game">🦸 Game: Hero Quest (15 stages)</span></span><span class="go">Start ▶</span></a></li>
-  </ol>
-  <p class="soon">🔜 Coming next: numbers &amp; operators · input() · if / else · loops</p>
+ <section class="sec" id="how">
+  <h2 class="rv">Every lesson, 3 steps</h2><p class="lead rv">Same simple recipe every time.</p>
+  <div class="how">
+   <div class="step rv" style="--c:#4C7DFF"><span class="n">1</span><div class="ic">📘</div><h3>Learn</h3><p>Tiny explanations with Scratch comparisons and code you can run.</p></div>
+   <div class="step rv" style="--c:#9B6BFF"><span class="n">2</span><div class="ic">📝</div><h3>Practice</h3><p>Questions that grow from easy to brain-boss, with hints and stars.</p></div>
+   <div class="step rv" style="--c:#FF8A4C"><span class="n">3</span><div class="ic">🎮</div><h3>Play</h3><p>A timed game that makes you think like a programmer.</p></div>
+  </div>
  </section>
- <footer>Every lesson: 📘 Learn → 📝 Practice → 🎮 Game</footer>
+
+ <section class="sec" id="lessons">
+  <h2 class="rv">🧱 Module 1: Python Basics</h2><p class="lead rv">Go in order, or jump to any lesson.</p>
+  <div class="cards">
+
+   <article class="card rv" style="--c:#4C7DFF"><div class="hd"><span class="num">1.1</span><h3>Intro to Python &amp; Syntax</h3><span class="em">👋</span></div>
+    <div class="bd"><p>What is Python? Print, quotes, spelling, case and reading error messages like a detective.</p>
+     <div class="tags"><span>Learn</span><span>Try-it Lab</span><span>15 questions</span></div>
+     <div class="game">🐛<div>Bug Squash<small>Find the bug, pick the fix · 16 levels</small></div></div>
+     <a class="go" href="1.1-intro-to-python-and-syntax.html">Start lesson ▶</a></div></article>
+
+   <article class="card rv" style="--c:#22B573"><div class="hd"><span class="num">1.2</span><h3>Legal or Illegal? Variable Names</h3><span class="em">🚪</span></div>
+    <div class="bd"><p>A variable is a box with a name. Learn the 5 rules for naming it.</p>
+     <div class="tags"><span>Learn</span><span>38 exercises</span></div>
+     <div class="game">🚪<div>Name Gate Runner<small>Legal or illegal gate · 12 levels</small></div></div>
+     <div class="ex"><h4>Extra practice</h4>
+      <a href="1.2.1-variables-quiz.html"><b class="k">1.2.1</b><span>Variables Quiz<small>35 questions · 📦 Variable Box Builder</small></span><i>➜</i></a>
+      <a href="1.2.2-variable-names-practice-time.html"><b class="k">1.2.2</b><span>Names: Practice Time<small>Level practice · 🔧 Name Repair Shop</small></span><i>➜</i></a></div>
+     <a class="go" href="1.2-legal-or-illegal-variable-names.html">Start lesson ▶</a></div></article>
+
+   <article class="card rv" style="--c:#FF8A2B"><div class="hd"><span class="num">1.3</span><h3>Python Data Types for Kids</h3><span class="em">🔢</span></div>
+    <div class="bd"><p>int, float, string and more, explained with animated boxes you can watch.</p>
+     <div class="tags"><span>9 data types</span><span>Animated</span><span>Mini runner</span></div>
+     <div class="game">🌠<div>Catch &amp; Sort<small>Sort falling values · 12 waves</small></div></div>
+     <div class="ex"><h4>Extra practice</h4>
+      <a href="1.3.1-data-types-lesson-2.html"><b class="k">1.3.1</b><span>Data Types: Lesson 2<small>31 challenges · 🕵️ Type Detective Match</small></span><i>➜</i></a></div>
+     <a class="go" href="1.3-python-data-types-for-kids.html">Start lesson ▶</a></div></article>
+
+   <article class="card rv" style="--c:#9B5CFF"><div class="hd"><span class="num">1.4</span><h3>type(), Case-Sensitive &amp; Comments</h3><span class="em">🕵️</span></div>
+    <div class="bd"><p>What kind is it? Big vs small letters, changing values, copies and secret notes.</p>
+     <div class="tags"><span>Revision</span><span>30 questions</span><span>Type the code</span></div>
+     <div class="game">🦸<div>Hero Quest<small>5 worlds, 5 bosses · 15 stages</small></div></div>
+     <a class="go" href="1.4-type-case-and-comments.html">Start lesson ▶</a></div></article>
+  </div>
+ </section>
+
+ <section class="sec" id="soon">
+  <h2 class="rv">🔜 Coming soon</h2><p class="lead rv">The adventure keeps going.</p>
+  <div class="cards small-grid">
+   <article class="card soon rv"><div class="hd"><span class="num">1.5</span><h3>Numbers &amp; Operators</h3><span class="em">➕</span></div><div class="bd"><p>+ − × ÷ with Python.</p><div class="lock">🔒 Locked</div></div></article>
+   <article class="card soon rv"><div class="hd"><span class="num">1.6</span><h3>input()</h3><span class="em">⌨️</span></div><div class="bd"><p>Ask the user a question.</p><div class="lock">🔒 Locked</div></div></article>
+   <article class="card soon rv"><div class="hd"><span class="num">1.7</span><h3>if / else</h3><span class="em">🔀</span></div><div class="bd"><p>Make decisions in code.</p><div class="lock">🔒 Locked</div></div></article>
+   <article class="card soon rv"><div class="hd"><span class="num">1.8</span><h3>Loops</h3><span class="em">🔁</span></div><div class="bd"><p>Repeat things automatically.</p><div class="lock">🔒 Locked</div></div></article>
+  </div>
+ </section>
 </main>
+
+<footer>Made with 💜 for <b>Esse</b> · Learn → Practice → Play</footer>
+
+<script>
+(function(){var els=document.querySelectorAll('.rv');
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+ els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)})})();
+</script>
 </body>
 </html>

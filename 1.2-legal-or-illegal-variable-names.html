@@ -10,8 +10,8 @@
 :root[data-theme="dark"]{--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
-h1,h2,h3,button,.tagc,.stamp{font-family:-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,button,.tagc,.stamp{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
 code{font:500 .95em "SF Mono",Menlo,Consolas,monospace;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:8px;padding:1px 8px}
 .wrap{max-width:980px;margin:0 auto;padding:18px 14px 50px}
 .hero{text-align:center;padding:16px 0 6px}
@@ -43,9 +43,9 @@ h2{font-size:28px;margin:34px 0 10px}
 .inp input{flex:1;min-width:180px;font:500 22px "SF Mono",Menlo,Consolas,monospace;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
 .inp input:focus-visible,button:focus-visible{outline:4px solid #FFC933;outline-offset:2px}
 .inp.ok input{border-color:var(--ok)}.inp.no input{border-color:var(--no)}
-.verd{margin-top:12px;border-radius:16px;padding:12px 16px;font:700 20px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;background:var(--line);transition:.3s}
+.verd{margin-top:12px;border-radius:16px;padding:12px 16px;font:700 20px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;background:var(--line);transition:.3s}
 .verd.ok{background:var(--ok);color:#fff}.verd.no{background:var(--no);color:#fff;animation:shk .4s}
-.verd small{display:block;font:500 16px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+.verd small{display:block;font:500 16px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .tests{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
 .tests li{display:flex;gap:8px;align-items:center}.tests li i{font-style:normal;width:28px;text-align:center}
@@ -53,7 +53,7 @@ h2{font-size:28px;margin:34px 0 10px}
 .pre{background:#14203B;color:#E8EEFF;border-radius:12px;padding:8px 14px;margin-top:10px;font:500 20px "SF Mono",Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
 .btn,.sm{border:0;border-radius:14px;padding:10px 20px;font-size:18px;font-weight:700;cursor:pointer;color:#fff;background:#3D8BFD}
 .sm{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:4px 14px;font-size:16px;font-weight:500}
-.qh{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;font:700 18px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+.qh{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;font:700 18px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
 .lvl{background:var(--c);color:#fff;border-radius:999px;padding:2px 14px}
 .bar{height:12px;border-radius:9px;background:var(--line);margin:10px 0 16px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#3D8BFD,#8B5CF6);border-radius:9px;transition:width .5s}
@@ -69,7 +69,7 @@ h2{font-size:28px;margin:34px 0 10px}
 .fb .btn{margin-top:10px}
 .cf{position:fixed;pointer-events:none;z-index:9;font-size:24px;animation:fly .9s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
-.res{text-align:center}.res .big{font:700 64px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+.res{text-align:center}.res .big{font:700 64px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
 .miss{text-align:left;margin:14px auto;max-width:560px;padding:0;list-style:none}
 .miss li{background:color-mix(in srgb,var(--no) 12%,var(--card));border-radius:12px;padding:8px 14px;margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
@@ -78,12 +78,12 @@ h2{font-size:28px;margin:34px 0 10px}
 .main{min-width:0}
 .side{position:sticky;top:16px;border-radius:30px;padding:18px 14px;color:#fff;background:radial-gradient(120% 70% at 0% 0%,rgba(139,92,246,.55),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(61,139,253,.35),transparent 60%),linear-gradient(170deg,#141a3d,#1e1456);box-shadow:0 20px 54px rgba(20,10,80,.42),inset 0 0 0 1.5px rgba(255,255,255,.13)}
 .brand{display:flex;gap:12px;align-items:center;padding:2px 8px 16px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:16px}
-.brand .mas{font-size:46px}.brand b{font:700 22px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;display:block;line-height:1.1}.brand small{color:#b9c4ff;font-size:14px}
+.brand .mas{font-size:46px}.brand b{font:700 22px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;display:block;line-height:1.1}.brand small{color:#b9c4ff;font-size:14px}
 .tabs{display:flex;flex-direction:column;gap:10px}
 .nv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:rgba(255,255,255,.06);color:#e9edff;border-radius:20px;padding:11px 12px;cursor:pointer;transition:.25s}
 .nv .ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.1);transition:.25s}
-.nv .tx b{display:block;font:700 18px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;line-height:1.15}.nv .tx small{display:block;font:500 13px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;opacity:.75}
-.nv em{margin-left:auto;font:700 13px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;font-style:normal;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.nv .tx b{display:block;font:700 18px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;line-height:1.15}.nv .tx small{display:block;font:500 13px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;opacity:.75}
+.nv em{margin-left:auto;font:700 13px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;font-style:normal;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 10px;white-space:nowrap}
 .nv:hover{background:rgba(255,255,255,.13);transform:translateX(3px)}
 .nv[aria-selected="true"]{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));border-color:rgba(255,255,255,.55);box-shadow:0 12px 28px color-mix(in srgb,var(--c) 55%,transparent);transform:translateX(7px)}
 .nv[aria-selected="true"] .ic{background:rgba(255,255,255,.26);transform:scale(1.08) rotate(-5deg)}
@@ -92,7 +92,7 @@ h2{font-size:28px;margin:34px 0 10px}
 @media(max-width:900px){.shell{display:block;padding:8px}.side{top:6px;z-index:40;padding:8px;border-radius:22px;margin-bottom:12px}.brand,.sidenote{display:none}.tabs{flex-direction:row;overflow-x:auto}.nv{flex:1 0 auto;width:auto;padding:7px 10px}.nv .tx small,.nv em{display:none}.nv .ic{width:36px;height:36px;font-size:20px}.nv[aria-selected="true"],.nv:hover{transform:none}}
 
 .gm{position:relative;border-radius:26px;padding:14px;color:#fff;background:radial-gradient(100% 60% at 0 0,rgba(139,92,246,.5),transparent 60%),linear-gradient(170deg,#141a3d,#1e1456);box-shadow:0 16px 40px rgba(20,10,80,.35);overflow:hidden;user-select:none}
-.gh{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;font:700 19px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+.gh{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;font:700 19px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
 .gh span{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 14px}
 .hrt{letter-spacing:2px}.hrt.hit{animation:shk .4s}
 .arena{position:relative;height:300px;margin:12px 0;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.12));border:2px dashed rgba(255,255,255,.2);overflow:hidden}
@@ -100,7 +100,7 @@ h2{font-size:28px;margin:34px 0 10px}
 .tok{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#8B5CF6;color:#fff;font:500 clamp(22px,5vw,32px) "SF Mono",Menlo,Consolas,monospace;padding:8px 20px;border-radius:16px;white-space:pre;box-shadow:0 0 22px #8B5CF6;z-index:2}
 .tok.L{transition:left .35s,opacity .35s,transform .35s;left:15%;opacity:0;transform:translateX(-50%) scale(.4)}
 .tok.R{transition:left .35s,opacity .35s,transform .35s;left:85%;opacity:0;transform:translateX(-50%) scale(.4)}
-.gt2{position:absolute;bottom:6px;width:46%;text-align:center;font:700 22px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;padding:10px 0;border-radius:16px;opacity:.9}
+.gt2{position:absolute;bottom:6px;width:46%;text-align:center;font:700 22px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;padding:10px 0;border-radius:16px;opacity:.9}
 .gt2.l{left:2%;background:linear-gradient(135deg,#F25C5C,#9b1c3a)}.gt2.r{right:2%;background:linear-gradient(135deg,#2FB36B,#0f7a58)}
 .gt2.glow{animation:glw .5s}@keyframes glw{50%{box-shadow:0 0 40px 10px #fff;transform:scale(1.06)}}
 .arena.shake{animation:shk .4s}
@@ -109,16 +109,18 @@ h2{font-size:28px;margin:34px 0 10px}
 .gb:active{transform:scale(.95)}.gb.l{background:linear-gradient(135deg,#F25C5C,#b02a4a)}.gb.r{background:linear-gradient(135deg,#2FB36B,#0f8a62)}
 .gmsg2{min-height:48px;margin:10px 0 0;text-align:center;font-weight:700;font-size:18px}
 .gov{position:absolute;inset:0;background:rgba(10,12,40,.88);display:grid;place-content:center;text-align:center;padding:20px;z-index:5;gap:8px}
-.gov[hidden]{display:none}.gov .big{font:700 56px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}.gov h3{margin:0;font-size:30px}
+.gov[hidden]{display:none}.gov .big{font:700 56px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}.gov h3{margin:0;font-size:30px}
 .gtool{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
-.wavet{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:700 40px -apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;z-index:3;pointer-events:none;animation:wv 1.2s forwards;text-shadow:0 0 20px #FFC933;color:#FFC933;white-space:nowrap}
+.wavet{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:700 40px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;z-index:3;pointer-events:none;animation:wv 1.2s forwards;text-shadow:0 0 20px #FFC933;color:#FFC933;white-space:nowrap}
 @keyframes wv{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0}}
 </style>
+<link rel="icon" type="image/svg+xml" href="assets/python-logo.svg">
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 <div class="shell">
 <aside class="side">
- <div class="brand"><span class="mas">🚦</span><div><b>Python Lab</b><small>Esse • Lesson 1.2</small></div></div>
+ <div class="brand"><img class="logo" src="assets/python-logo.svg" alt="Python"><div><b>Python Lab</b><small>Esse • Lesson 1.2</small></div></div>
  <nav class="tabs" role="tablist">
   <button class="nv" role="tab" aria-selected="true" data-t="learn" style="--c:#3D8BFD"><span class="ic">📘</span><span class="tx"><b>Learn</b><small>5 name rules</small></span><em>Learn</em></button>
   <button class="nv" role="tab" aria-selected="false" data-t="prac" style="--c:#8B5CF6"><span class="ic">📝</span><span class="tx"><b>Practice</b><small>38 exercises</small></span><em>38</em></button>
@@ -268,5 +270,6 @@ function go(id){document.querySelectorAll('.tabs button').forEach(b=>b.setAttrib
  document.querySelectorAll('.main section').forEach(s=>s.hidden=s.id!==id);window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 </script>
+<script src="nav.js"></script>
 </body>
 </html>
