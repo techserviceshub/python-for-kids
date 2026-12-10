@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esse's Python Lesson 1: Intro to Python and Syntax</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{--bg:#EAF4FF;--card:#fff;--ink:#1F2A44;--mut:#5B6785;--line:#D5E3F7;--ok:#2FB36B;--no:#F25C5C;--int:#3D8BFD;--flt:#2FB36B;--str:#FF8A3D;--pur:#8B5CF6;--yel:#FFC933;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3,button,.fr{font-family:Fredoka,Nunito,system-ui,sans-serif}
+code{font:500 .95em "SF Mono",Menlo,Consolas,monospace;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:8px;padding:1px 8px}
+.mas{font-size:60px;display:inline-block;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(10deg) translateY(-6px)}}
+button:focus-visible,textarea:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+section[hidden]{display:none}
+h2.sec{font-size:26px;margin:26px 0 8px;display:flex;gap:10px;align-items:center}
+h2.sec .n{width:40px;height:40px;border-radius:50%;background:var(--c,var(--int));color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+.card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 18px;margin:12px 0}
+.card.c{border-color:var(--c)}
+.tip{background:color-mix(in srgb,var(--yel) 22%,var(--card));border-left:8px solid var(--yel);border-radius:14px;padding:10px 16px;margin:12px 0}
+.bad{background:color-mix(in srgb,var(--no) 14%,var(--card));border-left:8px solid var(--no);border-radius:14px;padding:10px 16px;margin:12px 0}
+.code{background:#16203f;color:#EAF0FF;border-radius:16px;padding:12px 16px;font:500 20px/1.6 "SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-x:auto;margin:8px 0}
+.code .c{color:#8C9CC6;font-style:italic}.code .s{color:#7BE0A0}.code .f{color:#6FB6FF}.code .n{color:#FF8FA3}
+.btn{border:0;border-radius:14px;padding:10px 20px;font-size:18px;font-weight:700;cursor:pointer;color:#fff;background:var(--c,var(--ok));margin:8px 8px 0 0;transition:.15s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}.btn:disabled{opacity:.4;cursor:default}
+.btn.alt{background:transparent;color:var(--ink);border:3px solid var(--line)}
+.cmp{width:100%;border-collapse:separate;border-spacing:0 8px}
+.cmp td,.cmp th{padding:8px 12px;text-align:left;vertical-align:middle}
+.cmp th{font:700 16px Fredoka;color:var(--mut)}
+.cmp td:first-child{background:#FFB04A;color:#3a2200;border-radius:14px 0 0 14px;font:700 17px Fredoka}
+.cmp td:last-child{background:#16203f;color:#BFF5D2;border-radius:0 14px 14px 0;font:500 18px "SF Mono",Menlo,Consolas,monospace}
+.cmp td.ar{background:none;color:var(--mut);padding:0 2px;font-size:22px;width:36px}
+/* runner */
+.rbox{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px;margin:12px 0}
+.rbox textarea,textarea.ed{width:100%;background:#16203f;color:#EAF0FF;border:3px solid #2c3a6e;border-radius:14px;padding:10px 14px;font:500 19px/1.55 "SF Mono",Menlo,Consolas,monospace;resize:vertical;min-height:70px;tab-size:4}
+.out{background:#0c1226;color:#BFF5D2;border-radius:14px;padding:10px 14px;margin:10px 0 0;font:500 18px/1.5 "SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;min-height:44px}
+.out:empty::before{content:"(the robot's answer shows here 🤖)";color:#7E8FB8;font-style:italic}
+.err{background:color-mix(in srgb,var(--no) 16%,var(--card));border:3px solid var(--no);border-radius:16px;padding:10px 14px;margin-top:10px;font-size:17px}
+.err .et{font:700 18px "SF Mono",Menlo,Consolas,monospace;color:var(--no);word-break:break-word}
+.err .ln{font:500 17px "SF Mono",Menlo,Consolas,monospace;background:#16203f;color:#EAF0FF;border-radius:10px;padding:4px 10px;margin:6px 0;display:block;white-space:pre-wrap}
+.err .cl{background:color-mix(in srgb,var(--yel) 30%,var(--card));border-radius:10px;padding:6px 10px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:16px;cursor:pointer}
+.chip:hover{border-color:var(--pur)}.chip.bd{border-color:var(--no)}
+/* quiz */
+.qbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.qd{width:22px;height:22px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:13px;color:#fff}
+.qd.on{outline:3px solid var(--pur)}.qd.ok{background:var(--ok)}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:620px){.qopts{grid-template-columns:1fr}}
+.qo{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font:500 18px "SF Mono",Menlo,Consolas,monospace;cursor:pointer;text-align:left;white-space:pre-wrap;transition:.15s}
+.qo:hover:not(:disabled){border-color:var(--int);transform:translateY(-2px)}
+.qo.ok{background:var(--ok);border-color:var(--ok);color:#fff}.qo.no{background:var(--no);border-color:var(--no);color:#fff;animation:shk .4s}
+.qtag{display:inline-block;background:var(--pur);color:#fff;border-radius:999px;padding:2px 12px;font:700 14px Fredoka}
+.stars{font-size:34px;letter-spacing:4px}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* ===== premium shell + vertical tabs ===== */
+.shell{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:276px minmax(0,1fr);gap:24px;align-items:start}
+.main{min-width:0}
+.side{position:sticky;top:16px;border-radius:30px;padding:18px 14px;color:#fff;background:radial-gradient(120% 70% at 0% 0%,rgba(139,92,246,.55),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(61,139,253,.35),transparent 60%),linear-gradient(170deg,#141a3d,#1e1456);box-shadow:0 20px 54px rgba(20,10,80,.42),inset 0 0 0 1.5px rgba(255,255,255,.13)}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 8px 16px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:16px}
+.brand .mas{font-size:46px}.brand b{font:700 22px Fredoka;display:block;line-height:1.1}.brand small{color:#b9c4ff;font-size:14px}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.nv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:rgba(255,255,255,.06);color:#e9edff;border-radius:20px;padding:11px 12px;cursor:pointer;transition:.25s}
+.nv .ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.1);transition:.25s}
+.nv .tx b{display:block;font:700 18px Fredoka;line-height:1.15}.nv .tx small{display:block;font:500 13px Nunito;opacity:.75}
+.nv em{margin-left:auto;font:700 13px Fredoka;font-style:normal;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.nv:hover{background:rgba(255,255,255,.13);transform:translateX(3px)}
+.nv[aria-selected="true"]{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));border-color:rgba(255,255,255,.55);box-shadow:0 12px 28px color-mix(in srgb,var(--c) 55%,transparent);transform:translateX(7px)}
+.nv[aria-selected="true"] .ic{background:rgba(255,255,255,.26);transform:scale(1.08) rotate(-5deg)}
+.sidenote{margin-top:16px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.08);font-size:14px;color:#cfd8ff;line-height:1.45}
+.main .hero{text-align:left;padding:6px 0 4px}.main .hero h1{font-size:clamp(28px,4.6vw,44px)}.main .hero p{margin:6px 0 0;max-width:none}
+.score{top:12px}
+@media(max-width:900px){.shell{display:block;padding:8px}.side{top:6px;z-index:40;padding:8px;border-radius:22px;margin-bottom:12px}.brand,.sidenote{display:none}.tabs{flex-direction:row;overflow-x:auto}.nv{flex:1 0 auto;width:auto;padding:7px 10px}.nv .tx small,.nv em{display:none}.nv .ic{width:36px;height:36px;font-size:20px}.nv[aria-selected="true"],.nv:hover{transform:none}.score{top:78px}}
+
+/* game */
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 14px}
+.hud b{font:700 20px Fredoka}.hearts{font-size:26px;letter-spacing:2px}.hearts .lost{filter:grayscale(1);opacity:.35}
+.combo{background:linear-gradient(135deg,#FF8A3D,#F25C5C);color:#fff;border-radius:999px;padding:2px 12px;font:700 16px Fredoka;transition:.2s}
+.combo.hot{animation:pulse .6s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.tbar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#F25C5C,#FFC933,#2FB36B);border-radius:99px;transition:width .1s linear}
+.arena{position:relative;overflow:hidden;border-radius:24px;padding:22px 14px 18px;min-height:430px;background:radial-gradient(80% 90% at 80% 0%,rgba(139,92,246,.35),transparent 60%),linear-gradient(160deg,#0f1634,#1c1b5a);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 14px 36px rgba(20,10,80,.3);color:#fff}
+.arena::before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(2px 2px at 70% 60%,#fff8,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff8,transparent),radial-gradient(1.5px 1.5px at 90% 20%,#fff8,transparent);pointer-events:none}
+.arena.shake{animation:shk .45s}
+#gLines{position:relative;min-height:150px}
+.gl{position:relative;display:flex;align-items:center;gap:6px;margin:18px 0;flex-wrap:wrap;z-index:1}
+.gl .num{color:#7E8FB8;font:500 16px "SF Mono",monospace;width:20px;text-align:right}
+.tk{position:relative;border:0;background:rgba(255,255,255,.07);color:#EAF0FF;border-radius:10px;padding:6px 4px;margin:0 -2px;font:500 clamp(20px,4.6vw,30px) "SF Mono",Menlo,Consolas,monospace;cursor:pointer;white-space:pre;min-width:14px;transition:.15s}
+.tk:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.tk.gap{min-width:30px;border:2px dashed #7E8FB8;background:none;color:#7E8FB8}
+.tk.sp{color:#7E8FB8;background:rgba(255,255,255,.12)}
+.tk.gone{display:none}
+.tk.sel{background:#8B5CF6;box-shadow:0 0 0 3px #fff,0 0 22px #8B5CF6}
+.tk.fx{background:rgba(47,179,107,.35);color:#BFF5D2;cursor:default}
+.tk.bug::after{content:"🐛";position:absolute;left:50%;top:-24px;font-size:26px;transform:translateX(-50%);animation:crawl 1s ease-in-out infinite;pointer-events:none}
+@keyframes crawl{0%,100%{transform:translateX(-80%) rotate(-12deg)}50%{transform:translateX(-20%) rotate(12deg)}}
+.crawler{position:absolute;left:0;font-size:30px;z-index:2;pointer-events:none;animation:wander 6s linear infinite alternate}
+@keyframes wander{from{left:0}to{left:calc(100% - 36px)}}
+.splat{position:absolute;font-size:44px;pointer-events:none;z-index:5;animation:splat .8s ease-out forwards}
+@keyframes splat{0%{transform:scale(.2) rotate(-30deg);opacity:1}40%{transform:scale(1.6) rotate(10deg)}100%{transform:scale(1.1);opacity:0}}
+.cf{position:absolute;top:-14px;width:10px;height:14px;border-radius:3px;z-index:6;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),330px) rotate(720deg);opacity:.2}}
+.say{min-height:56px;margin:10px 0;padding:10px 14px;border-radius:16px;background:var(--card);border:3px solid var(--line)}
+.say.ok{border-color:var(--ok)}.say.no{border-color:var(--no)}
+.tray{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;min-height:52px}
+.fxb{border:0;border-radius:16px;padding:10px 18px;font:700 22px "SF Mono",Menlo,Consolas,monospace;color:#fff;cursor:pointer;background:linear-gradient(135deg,#8B5CF6,#3D8BFD);box-shadow:0 6px 0 #3b2a9a;transition:.12s}
+.fxb:active{transform:translateY(4px);box-shadow:0 2px 0 #3b2a9a}.fxb:disabled{opacity:.35;background:#777;box-shadow:none}
+.ov{position:absolute;inset:0;z-index:10;display:grid;place-items:center;overflow:auto;text-align:center;background:rgba(10,14,40,.88);padding:16px;color:#fff}
+.ov h2{font-size:34px;margin:6px 0}.ov .big{font-size:70px;line-height:1}
+.ov[hidden]{display:none}
+.mute{border:3px solid var(--line);background:var(--card);border-radius:12px;font-size:20px;padding:2px 10px;cursor:pointer;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><span class="mas">🐍</span><div><b>Python Lab</b><small>Esse • Lesson 1</small></div></div>
+ <nav class="tabs" role="tablist">
+  <button class="nv" role="tab" data-t="s1" aria-selected="true" style="--c:#3D8BFD"><span class="ic">👋</span><span class="tx"><b>What is Python?</b><small>Meet the snake</small></span><em>3 min</em></button>
+  <button class="nv" role="tab" data-t="s2" aria-selected="false" style="--c:#8B5CF6"><span class="ic">📏</span><span class="tx"><b>Syntax Rules</b><small>The robot's grammar</small></span><em>8 rules</em></button>
+  <button class="nv" role="tab" data-t="s3" aria-selected="false" style="--c:#2FB36B"><span class="ic">🧪</span><span class="tx"><b>Try It Lab</b><small>Run real code</small></span><em>Play</em></button>
+  <button class="nv" role="tab" data-t="s4" aria-selected="false" style="--c:#FF8A3D"><span class="ic">📝</span><span class="tx"><b>Syntax Questions</b><small>Spot the mistake</small></span><em>15 Qs</em></button>
+  <button class="nv" role="tab" data-t="s5" aria-selected="false" style="--c:#F25C5C"><span class="ic">🎮</span><span class="tx"><b>Game</b><small>Bug Squash!</small></span><em>16 lvls</em></button>
+ </nav>
+ <div class="sidenote">💡 Tip: the computer is a <b>very strict robot</b>. Be neat and it will obey!</div>
+</aside>
+<div class="main">
+
+<!-- ============ TAB 1 ============ -->
+<section id="s1">
+<div class="hero"><span class="mas">🐍</span><h1>What is Python?</h1><p>Hi Esse! You made games in Scratch. Now let's talk to the computer with <b>words</b>!</p></div>
+
+<h2 class="sec"><span class="n" style="--c:#3D8BFD">1</span>A language for computers</h2>
+<div class="card c" style="--c:#3D8BFD">
+🗣️ You speak English. Your friend speaks Spanish.<br>
+🤖 A computer speaks <b>code</b>.<br>
+🐍 <b>Python</b> is one kind of code. It is like <b>giving a robot instructions</b>.<br>
+Tell the robot what to do. The robot does it!
+</div>
+
+<h2 class="sec"><span class="n" style="--c:#FF8A3D">2</span>Why is it called Python?</h2>
+<div class="card c" style="--c:#FF8A3D">
+🐍 It is <b>not</b> named after the snake!<br>
+📺 It is named after a funny TV show: <b>Monty Python</b>. The show is a comedy.<br>
+The person who made Python liked the show. The snake is just the logo. 😄
+</div>
+
+<h2 class="sec"><span class="n" style="--c:#8B5CF6">3</span>Scratch blocks vs Python text</h2>
+<div class="card c" style="--c:#8B5CF6">
+In Scratch you <b>drag colorful blocks</b> 🧱.<br>
+In Python you <b>type words</b> ⌨️. Each line is like one block!
+<table class="cmp">
+<tr><th>Scratch block</th><th></th><th>Python line</th></tr>
+<tr><td>say Hello!</td><td class="ar">➜</td><td>print("Hello!")</td></tr>
+<tr><td>set score to 0</td><td class="ar">➜</td><td>score = 0</td></tr>
+<tr><td>set name to Esse</td><td class="ar">➜</td><td>name = "Esse"</td></tr>
+<tr><td>say (score)</td><td class="ar">➜</td><td>print(score)</td></tr>
+<tr><td>a sticky note 📝</td><td class="ar">➜</td><td># a note for me</td></tr>
+</table>
+</div>
+<div class="tip">🧩 In Scratch, blocks only <b>snap</b> if they fit. In Python there is no snapping. <b>You</b> must type neatly. That is what <b>syntax</b> is about!</div>
+
+<h2 class="sec"><span class="n" style="--c:#2FB36B">4</span>Your very first code!</h2>
+<div class="card">
+Press <b>▶ Run</b>. Then change the words inside the quotes and run again!
+<div data-box='print("Hello, Esse!")
+print("I am learning Python!")'></div>
+</div>
+<div class="card c" style="--c:#2FB36B">
+<b>What you will learn today:</b><br>
+💬 <code>print()</code> = make the computer talk (like <b>say</b>)<br>
+📦 variables = named boxes (like <b>set score to 0</b>)<br>
+📝 comments = notes for people (the computer skips them)<br>
+<button class="btn" style="--c:#8B5CF6" onclick="go('s2')">Next: Syntax Rules ➜</button>
+</div>
+</section>
+
+<!-- ============ TAB 2 ============ -->
+<section id="s2" hidden>
+<div class="hero"><span class="mas">📏</span><h1>Syntax Rules</h1><p>Syntax = the <b>grammar and spelling rules</b> of Python.</p></div>
+<div class="card c" style="--c:#8B5CF6">
+👩‍🏫 Imagine a <b>very strict teacher robot</b>.<br>
+Write a <b>perfect</b> sentence and it says "Good job!" ✅<br>
+Make <b>one tiny mistake</b> and it says "I don't understand!" 🤖❓<br>
+Even one wrong letter! So let's learn the rules. Try every box!
+</div>
+
+<h2 class="sec"><span class="n" style="--c:#3D8BFD">1</span>print() needs brackets</h2>
+<div class="card">
+<code>print</code> is the word. The <b>( )</b> brackets hold what to show. 🎁<br>
+Scratch: <b>say [Hi]</b> ➜ Python: <code>print("Hi")</code>
+<div data-box='print("Hi")'></div>
+<div class="bad">❌ <code>print "Hi"</code> or <code>print("Hi"</code> : a bracket is missing. Every <b>(</b> needs a <b>)</b> friend 👫</div>
+</div>
+
+<h2 class="sec"><span class="n" style="--c:#FF8A3D">2</span>Quotes around words</h2>
+<div class="card">
+Words go inside <b>quote marks</b> <code>" "</code>. Start quote, words, end quote. 🗨️<br>
+Numbers do <b>not</b> need quotes.
+<div data-box='print("Hello")
+print(100)'></div>
+<div class="bad">❌ <code>print("Hello)</code> : the end quote ran away! 🐛</div>
+</div>
+
+<h2 class="sec"><span class="n" style="--c:#2FB36B">3</span>Spelling matters</h2>
+<div class="card">
+<code>print</code> has 5 letters. The robot only knows that exact spelling.
+<div data-box='prnt("Oops")'></div>
+<div class="bad">❌ <code>prnt</code> is a made-up word. The robot says <b>NameError</b>: "I don't know that name!"</div>
+</div>
+
+<h2 class="sec"><span class="n" style="--c:#F25C5C">4</span>CASE: BIG and small letters</h2>
+<div class="card">
+<code>print</code> and <code>Print</code> are <b>different</b> to Python! 🔠<br>
+The word <code>print</code> is always <b>all small</b>.
+<div data-box='Print("Big P!")'></div>
+<div class="tip">💡 Same for your own names: <code>score</code> and <code>Score</code> are two different boxes!</div>
+</div>
+
+<h2 class="sec"><span class="n" style="--c:#8B5CF6">5</span>One instruction per line</h2>
+<div class="card">
+In Scratch, each block is one step. In Python, <b>each line is one step</b>. 📜<br>
+The robot reads from the <b>top to the bottom</b>.
+<div data-box='print("Step 1")
+print("Step 2")
+print("Step 3")'></div>
+</div>
+
+<h2 class="sec"><span class="n" style="--c:#3D8BFD">6</span>No random spaces at the start</h2>
+<div class="card">
+Spaces at the <b>start of a line</b> matter in Python. This is called <b>indentation</b> (say "in-den-TAY-shun"). 📐<br>
+For now the rule is easy: <b>no random spaces at the start!</b>
+<div data-box='    print("Too many spaces!")'></div>
+<div class="bad">❌ The robot says <b>IndentationError</b>: "Why are there spaces at the start?" Delete them!</div>
+</div>
+
+<h2 class="sec"><span class="n" style="--c:#FF8A3D">7</span># Comments: secret notes</h2>
+<div class="card">
+A line that starts with <code>#</code> is a <b>note for people</b>. 📝<br>
+The robot <b>skips</b> it. Like a sticky note on your game!
+<div data-box='# This line is only a note
+print("The robot reads this one")  # notes can go here too'></div>
+</div>
+
+<h2 class="sec"><span class="n" style="--c:#F25C5C">8</span>Reading an Error message 🕵️</h2>
+<div class="card c" style="--c:#F25C5C">
+An <b>error</b> is <b>not</b> bad! It is a <b>clue</b>. The robot is confused and tells you why.<br>
+Detective steps:<br>
+1️⃣ Look at the <b>line number</b>. That is where to look.<br>
+2️⃣ Read the <b>error name</b>.<br>
+3️⃣ Read the <b>message</b> and fix it!
+<table class="cmp">
+<tr><th>Error name</th><th></th><th>Robot means</th></tr>
+<tr><td>SyntaxError</td><td class="ar">➜</td><td>A rule is broken: quote, bracket...</td></tr>
+<tr><td>NameError</td><td class="ar">➜</td><td>I don't know that name (spelling or CASE)</td></tr>
+<tr><td>IndentationError</td><td class="ar">➜</td><td>Spaces at the start of the line</td></tr>
+</table>
+Try it. Press Run and find the clue:
+<div data-box='print("Hello)'></div>
+<button class="btn" style="--c:#2FB36B" onclick="go('s3')">Next: Try It Lab ➜</button>
+</div>
+<h2 style="font-family:Fredoka,sans-serif;font-size:28px;margin:30px 0 10px">⭐ Cheat Sheet</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+<div class="card" style="border-color:#3D8BFD"><b>print("Hi")</b><br>shows words on the screen. Words need quotes!</div>
+<div class="card" style="border-color:#F25C5C"><b>Spelling + case</b><br><code>print</code> works, <code>Print</code> does not.</div>
+<div class="card" style="border-color:#2FB36B"><b>Brackets ( )</b><br>Every <code>(</code> needs its <code>)</code>. Every opening quote needs a closing quote.</div>
+<div class="card" style="border-color:#FF8A3D"><b>One line, one job</b><br>No random spaces at the start of a line.</div>
+<div class="card" style="border-color:#8B5CF6"><b># note</b><br>Python skips it. It is a note for humans.</div>
+<div class="card" style="border-color:#FFC933"><b>Error = clue</b><br>Read the line number and the message. The robot is just confused!</div></div>
+</section>
+
+<!-- ============ TAB 3 ============ -->
+<section id="s3" hidden>
+<div class="hero"><span class="mas">🧪</span><h1>Try It Lab</h1><p>Type code. Press <b>▶ Run</b>. See what happens!</p></div>
+<div class="card">
+<b>Pick an example</b> (✅ works, ❌ has a bug to find):
+<div class="chips" id="presets"></div>
+<textarea class="ed" id="lab" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+<button class="btn" id="labRun">▶ Run</button><button class="btn alt" id="labClear">🧹 Clear</button>
+<pre class="out" id="labOut"></pre>
+</div>
+<div class="tip">🔬 This lab knows: <code>print("words")</code>, <code>print(5)</code>, <code>name = value</code> and <code>#</code> notes. Whole numbers, decimals like <code>2.5</code>, and "words" all work!</div>
+</section>
+
+<!-- ============ TAB 4 ============ -->
+<section id="s4" hidden>
+<div class="hero"><span class="mas">📝</span><h1>Syntax Questions</h1><p>One at a time. Wrong? You get a hint and try again. ⭐</p></div>
+<div class="card" id="quiz"></div>
+</section>
+
+<!-- ============ TAB 5 ============ -->
+<section id="s5" hidden>
+<div class="hero"><span class="mas">🐛</span><h1>Bug Squash</h1><p>Fix the Syntax! Find the 🐛, tap it, then pick the fix.</p></div>
+<div class="hud">
+ <span>Level <b id="gLv">1</b>/16</span>
+ <span class="hearts" id="gHe"></span>
+ <span>⭐ <b id="gSc">0</b></span>
+ <span class="combo" id="gCo">x0</span>
+ <span>🏆 <b id="gBe">0</b></span>
+ <button class="mute" id="gMu" title="Sound on/off">🔊</button>
+</div>
+<div class="tbar"><i id="gTb"></i></div>
+<div class="arena" id="gAr">
+ <div id="gLines"></div>
+ <div class="ov" id="gOv"><div>
+  <div class="big">🐛</div><h2>Bug Squash!</h2>
+  <p>Bugs ate the code! 😱<br>1. Find the broken spot and <b>tap it</b>.<br>2. Pick the <b>right fix</b>.<br>You have 3 ❤️ and a timer ⏱️.</p>
+  <button class="btn" id="gGo" style="--c:#2FB36B;font-size:24px">▶ Start</button>
+ </div></div>
+</div>
+<div class="say" id="gSay">Tap the 🐛 spot!</div>
+<div class="tray" id="gTray"></div>
+</section>
+
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- tabs ---------- */
+function go(id){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));
+ document.querySelectorAll('.main section').forEach(s=>s.hidden=s.id!==id);window.scrollTo({top:0,behavior:'smooth'});
+ G.pause=(id!=='s5')||!G.started;}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+
+/* ---------- mini Python-like runner ---------- */
+function lev(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];}for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const E=(type,msg,clue)=>({type,msg,clue});
+const QCLUE='A quote is missing! Words need a quote at the start AND the end.';
+function stripComment(s){let q=null;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c===q)q=null}else if(c==='"'||c==="'")q=c;else if(c==='#')return s.slice(0,i)}return s}
+function nameErr(n,vars){let hint='';const names=Object.keys(vars).concat(['print']);
+ const same=names.find(x=>x!==n&&x.toLowerCase()===n.toLowerCase());
+ const near=names.find(x=>x!==n&&lev(x,n)<=2);
+ const sug=same||near;if(sug)hint=". Did you mean '"+sug+"'?";
+ return E('NameError',"name '"+n+"' is not defined"+hint,same?"BIG and small letters matter! Try '"+sug+"'.":sug?"Check the spelling. Maybe you meant '"+sug+"'?":"The robot does not know that word. Did you make the box first (like score = 5)?")}
+function evalX(e,vars){e=e.trim();
+ if(!e)throw E('SyntaxError','invalid syntax','Something is missing here.');
+ if(e[0]==='"'||e[0]==="'"){const i=e.indexOf(e[0],1);
+  if(i<0)throw E('SyntaxError','unterminated string literal',QCLUE);
+  if(i!==e.length-1)throw E('SyntaxError','invalid syntax','Something is stuck after the closing quote. Check your quotes.');
+  return {k:'s',v:e.slice(1,i)}}
+ if(/^-?\d+$/.test(e))return {k:'n',v:String(parseInt(e,10))};
+ if(/^-?(\d+\.\d*|\.\d+)$/.test(e)){const n=parseFloat(e);return {k:'n',v:Number.isInteger(n)?n.toFixed(1):String(n)}}
+ if(/^[A-Za-z_]\w*$/.test(e)){if(Object.prototype.hasOwnProperty.call(vars,e))return vars[e];throw nameErr(e,vars)}
+ throw E('SyntaxError','invalid syntax',"The robot can't read this. Check quotes, brackets, spelling and = signs.");}
+function checkQuotes(s){let q=null;for(const c of s){if(q){if(c===q)q=null}else if(c==='"'||c==="'")q=c}
+ if(q)throw E('SyntaxError','unterminated string literal',QCLUE)}
+function splitArgs(s){const a=[];let q=null,cur='';for(const c of s){if(q){cur+=c;if(c===q)q=null}else if(c==='"'||c==="'"){q=c;cur+=c}else if(c===','){a.push(cur);cur=''}else cur+=c}a.push(cur);return a}
+function runLine(raw,vars,out){
+ if(/^\s+\S/.test(raw)&&raw.trim()[0]!=='#')throw E('IndentationError','unexpected indent','There are spaces at the start of the line. Delete them!');
+ const t=stripComment(raw).trim();if(!t)return;
+ checkQuotes(t);
+ let m=t.match(/^([A-Za-z_]\w*)\s*=(?!=)\s*(.*)$/);
+ if(m){if(!m[2].trim())throw E('SyntaxError','invalid syntax','Nothing after the = sign. What goes in the box?');vars[m[1]]=evalX(m[2],vars);return}
+ m=t.match(/^([A-Za-z_]\w*)\s*\(/);
+ if(m){if(m[1]!=='print')throw nameErr(m[1],vars);
+  const body=t.slice(t.indexOf('(')+1);let q=null,d=1,end=-1;
+  for(let i=0;i<body.length;i++){const c=body[i];if(q){if(c===q)q=null}else if(c==='"'||c==="'")q=c;else if(c==='(')d++;else if(c===')'){d--;if(d===0){end=i;break}}}
+  if(end<0)throw E('SyntaxError',"'(' was never closed",'A bracket is missing. Every ( needs a ) friend.');
+  const rest=body.slice(end+1).trim();
+  if(rest){if(rest[0]===')')throw E('SyntaxError',"unmatched ')'",'There is one ) too many. Take it away!');throw E('SyntaxError','invalid syntax','Something is stuck after the bracket. Check your line.')}
+  const inner=body.slice(0,end);
+  if(!inner.trim()){out.push('');return}
+  out.push(splitArgs(inner).map(x=>evalX(x,vars).v).join(' '));return}
+ m=t.match(/^([A-Za-z_]\w*)/);
+ if(m&&m[1]==='print'){if(t.length>5)throw E('SyntaxError',"Missing parentheses in call to 'print'. Did you mean print(...)?",'print needs brackets: print( ). Add ( and ).');return}
+ evalX(t,vars);
+}
+function runPy(src){const vars={},out=[];const lines=src.replace(/\r/g,'').split('\n');
+ for(let i=0;i<lines.length;i++){try{runLine(lines[i],vars,out)}catch(e){if(!e.type)throw e;return {out,err:e,line:i+1,text:lines[i]}}}
+ return {out,err:null}}
+function showRun(res,el){
+ el.textContent=res.out.join('\n');
+ const nx=el.nextElementSibling;if(nx&&nx.classList.contains('err'))nx.remove();
+ if(res.err){const d=document.createElement('div');d.className='err';
+  d.innerHTML='🤖❓ <b>The robot is confused!</b> Find the clue 🔎<span class="ln">Line '+res.line+':  '+esc(res.text.replace(/^\s+/,m=>m.replace(/ /g,'·')))+'</span><div class="et">'+esc(res.err.type)+': '+esc(res.err.msg)+'</div><div class="cl">💡 '+esc(res.err.clue)+'</div>';
+  el.after(d)}
+ else if(res.out.length===0){el.textContent='(the code ran fine, but nothing was printed)'}
+}
+
+/* ---------- inline code boxes ---------- */
+document.querySelectorAll('[data-box]').forEach(d=>{const code=d.dataset.box;
+ d.className='rbox';d.innerHTML='<textarea rows="'+Math.max(2,code.split('\n').length)+'" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">'+esc(code)+'</textarea><button class="btn rb">▶ Run</button><button class="btn alt rs">↺ Reset</button><pre class="out"></pre>';
+ const ta=d.querySelector('textarea'),out=d.querySelector('.out');
+ const clr=()=>{out.textContent='';const n=out.nextElementSibling;if(n&&n.classList.contains('err'))n.remove()};
+ d.querySelector('.rb').onclick=()=>showRun(runPy(ta.value),out);
+ d.querySelector('.rs').onclick=()=>{ta.value=code;clr()};
+});
+
+/* ---------- lab ---------- */
+const PRE=[
+['✅ Hello','print("Hello, Esse!")\nprint("Python is fun")'],
+['✅ Numbers','print(7)\nprint(2.5)\nprint(100)'],
+['✅ Variables','score = 10\nname = "Esse"\nprint(name)\nprint(score)'],
+['✅ Change a box','lives = 3\nprint(lives)\nlives = 2\nprint(lives)'],
+['✅ Comments','# my first program\nprint("Hi!")  # say hi\n# print("I am skipped")'],
+['❌ Missing quote','print("Hello)'],
+['❌ Missing bracket','print("Hello"'],
+['❌ Wrong case','Print("Hi")'],
+['❌ Unknown name','score = 5\nprint(scor)'],
+['❌ Spaces at start','print("Hi")\n    print("Oops")'],
+['❌ No brackets','print "Hi"']];
+PRE.forEach(p=>{const b=document.createElement('button');b.className='chip'+(p[0][0]==='❌'?' bd':'');b.textContent=p[0];
+ b.onclick=()=>{$('#lab').value=p[1];runLab()};$('#presets').appendChild(b)});
+function runLab(){showRun(runPy($('#lab').value),$('#labOut'))}
+$('#labRun').onclick=runLab;
+$('#labClear').onclick=()=>{$('#lab').value='';$('#labOut').textContent='';const n=$('#labOut').nextElementSibling;if(n&&n.classList.contains('err'))n.remove()};
+$('#lab').value=PRE[0][1];
+
+/* ---------- quiz ---------- */
+const Q=[
+{t:'Spot the mistake',q:'Which line has a bug?',o:['print("Hi")','Print("Hi")',"print('Hi')",'print(5)'],a:1,h:'Look at the very first letter!',w:'Python cares about BIG and small letters. print is all small.'},
+{t:'What does it print?',c:'print("Hello")',q:'What shows on the screen?',o:['Hello','"Hello"','print Hello','An error'],a:0,h:'Quotes tell Python where the words start and end. They are not shown.',w:'The quotes are not printed. Only Hello.'},
+{t:'What does it print?',c:'print(7)',q:'What shows on the screen?',o:['"7"','seven','7','An error'],a:2,h:'Numbers do not need quotes.',w:'print(7) shows 7.'},
+{t:'Fill the blank',c:'print__"Hi")',q:'What goes in the blank?',o:['(','[','#','"'],a:0,h:'print needs a bracket friend. The closing one is there already.',w:'print( opens the brackets.'},
+{t:'Spot the mistake',c:'print("Hi"',q:'What is missing?',o:['A closing bracket )','A quote','A # sign','Nothing'],a:0,h:'Count the ( and the ). Do they match?',w:'Every ( needs a ) friend.'},
+{t:'What does it print?',c:'x = 4\nprint(x)',q:'What shows on the screen?',o:['x','4','x = 4','An error'],a:1,h:'x is a box. What is inside the box?',w:'The box x holds 4, so 4 shows.'},
+{t:'What does it print?',c:'name = "Esse"\nprint(name)',q:'What shows on the screen?',o:['name','"Esse"','Esse','An error'],a:2,h:'print(name) shows what is inside the box.',w:'It shows what is inside the box: Esse.'},
+{t:'Spot the mistake',c:'score = 5\nprint(Score)',q:'What is wrong?',o:['Score has a BIG S, but the box is score','print is missing','5 needs quotes','Nothing is wrong'],a:0,h:'Compare the two spellings letter by letter.',w:'score and Score are different names!'},
+{t:'What does it print?',c:'# print("Hi")',q:'What shows on the screen?',o:['Hi','Nothing','An error','# print("Hi")'],a:1,h:'What does # do to a line?',w:'The # turns the line into a note. The robot skips it.'},
+{t:'Fill the blank',c:'__ this is a note',q:'What makes it a note?',o:['!','#','?','='],a:1,h:'It looks like a hashtag.',w:'# starts a comment.'},
+{t:'Spot the mistake',c:' print("Hi")',q:'There is one space before print. What is wrong?',o:['A space at the start of the line','A missing quote','Wrong case','Nothing'],a:0,h:'Look at the very start of the line.',w:'No random spaces at the start!'},
+{t:'What does it print?',c:'print("2 + 2")',q:'What shows on the screen?',o:['4','2 + 2','"2 + 2"','An error'],a:1,h:'Things inside quotes are just words. No math!',w:'Words in quotes are shown exactly as written.'},
+{t:'Spot the mistake',c:'print"Hi"',q:'What is missing?',o:['A # sign','A capital P','Brackets ( )','Nothing'],a:2,h:'print needs its two bracket friends.',w:'print("Hi") needs ( and ).'},
+{t:'Read the clue',c:"NameError: name 'prnt' is not defined",q:'What does the robot mean?',o:['I do not know prnt. Maybe a spelling mistake!','I need more spaces','Python is broken','Add a quote'],a:0,h:'NameError means a name is not known. Is prnt spelled right?',w:'prnt is a misspelling of print.'},
+{t:'Fill the blank',c:'my_score __ 10',q:'Which symbol puts 10 in the box?',o:['#','=','?','()'],a:1,h:'Same as "set my_score to 10" in Scratch.',w:'= puts a value into a box.'}];
+let qi=0,qstars=0,qtries=0,qdone=[];
+function hl(src){return esc(src).replace(/("[^"\n]*"?)|(#.*)|\b(print)\b|(\b\d+(?:\.\d+)?\b)/g,(m,s,c,f,n)=>s?'<span class="s">'+m+'</span>':c?'<span class="c">'+m+'</span>':f?'<span class="f">'+m+'</span>':'<span class="n">'+m+'</span>')}
+function renderQ(){const el=$('#quiz');
+ if(qi>=Q.length){const max=Q.length*3;el.innerHTML='<div style="text-align:center"><div class="mas">🏆</div><h2 class="fr">All done!</h2><div class="stars">'+('⭐'.repeat(Math.round(qstars/max*5))||'🌱')+'</div><p><b>'+qstars+' / '+max+'</b> stars</p><button class="btn" id="qAgain">↺ Play again</button> <button class="btn" style="--c:#F25C5C" onclick="go(\'s5\')">Play Bug Squash 🎮</button></div>';$('#qAgain').onclick=()=>{qi=0;qstars=0;qdone=[];renderQ()};return}
+ const q=Q[qi];qtries=0;
+ const dots='<div class="qbar">'+Q.map((x,i)=>'<span class="qd'+(i===qi?' on':'')+(qdone[i]?' ok':'')+'">'+(qdone[i]?'✓':'')+'</span>').join('')+'</div>';
+ const opts=shuffle(q.o.map((t,i)=>({t,ok:i===q.a})));
+ el.innerHTML=dots+'<span class="qtag">'+q.t+'</span> <span style="color:var(--mut)">Question '+(qi+1)+' of '+Q.length+' • ⭐ '+qstars+'</span><h3 style="margin:10px 0 4px">'+esc(q.q)+'</h3>'+(q.c?'<div class="code">'+hl(q.c)+'</div>':'')+'<div class="qopts" id="qo"></div><div class="say" id="qs" style="display:none"></div><div id="qn"></div>';
+ const box=$('#qo');
+ opts.forEach(o=>{const b=document.createElement('button');b.className='qo';b.textContent=o.t;
+  b.onclick=()=>{const s=$('#qs');s.style.display='block';
+   if(o.ok){b.classList.add('ok');box.querySelectorAll('button').forEach(x=>x.disabled=true);
+    const st=qtries===0?3:qtries===1?2:1;qstars+=st;qdone[qi]=true;s.className='say ok';s.innerHTML='✅ Yes! '+'⭐'.repeat(st)+'<br>'+esc(q.w);
+    $('#qn').innerHTML='<button class="btn" id="qNext">'+(qi===Q.length-1?'See stars 🏆':'Next ➜')+'</button>';$('#qNext').onclick=()=>{qi++;renderQ()}}
+   else{qtries++;b.classList.add('no');b.disabled=true;s.className='say no';s.innerHTML='🤔 Not yet. Hint: '+esc(q.h)}};
+  box.appendChild(b)})}
+renderQ();
+
+/* ---------- game ---------- */
+const AC=window.AudioContext||window.webkitAudioContext;let ac=null;let muted=store.get('py11_mute',false);
+function tone(f,d,type,v,delay,slide){if(muted||!AC)return;try{ac=ac||new AC();if(ac.state==='suspended')ac.resume();
+ const t=ac.currentTime+(delay||0),o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+ if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(v||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const SFX={tap:()=>tone(440,.08,'triangle',.1),
+ pick:()=>tone(520,.1,'triangle',.1),
+ squash:()=>{tone(700,.12,'square',.1,0,200);tone(523,.12,'triangle',.12,.1);tone(784,.18,'triangle',.12,.2)},
+ wrong:()=>{tone(200,.25,'sawtooth',.1,0,100)},
+ level:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.13,i*.1)),
+ over:()=>[400,330,260,180].forEach((f,i)=>tone(f,.3,'sawtooth',.1,i*.22,f*.8)),
+ win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.2,'triangle',.13,i*.12)),
+ tick:()=>tone(900,.05,'square',.05)};
+const FIX=(l,i,f,why)=>({l,i,f,why});
+const DEL=[['','🗑️ Delete it'],[' ','➕ Add a space'],['#','# Add a #']];
+const LV=[
+{lines:[['print','(','"Hello',')']],bugs:[FIX(0,2,['"Hello"','Hello',"'Hello"],'Words need a quote at the start AND the end.')]},
+{lines:[['Print','(','"Hi"',')']],bugs:[FIX(0,0,['print','PRINT','prin'],'print is all small letters. Case matters!')]},
+{lines:[['print','','"Hi"',')']],bugs:[FIX(0,1,['(','[','#'],'print needs an opening bracket (.')]},
+{lines:[['prnt','(','"Hi"',')']],bugs:[FIX(0,0,['print','prints','pront'],'Spelling! The word is print.')]},
+{lines:[['print','(','"Hi"','']],bugs:[FIX(0,3,[')','(','"'],'Every ( needs a ) friend.')]},
+{lines:[['print','(','Hi"',')']],bugs:[FIX(0,2,['"Hi"','Hi','"Hi'],'The start quote ran away!')]},
+{lines:[['print','(','"Hi""',')']],bugs:[FIX(0,2,['"Hi"','"Hi','Hi""'],'One quote too many. Quotes come in pairs.')]},
+{lines:[[' ','print','(','"Hi"',')']],bugs:[FIX(0,0,DEL.map(x=>x.slice()),'No random spaces at the start of a line.')]},
+{lines:[['name','=','"Esse"'],['print','(','nmae',')']],bugs:[FIX(1,2,['name','Name','nam'],'Spell the box name the same way every time.')]},
+{lines:[['score','=','5'],['print','(','Score',')']],bugs:[FIX(1,2,['score','SCORE','scores'],'score and Score are different names. Case matters!')]},
+{lines:[['say hi to Esse'],['print','(','"Hi"',')']],bugs:[FIX(0,0,['# say hi to Esse','"say hi to Esse','// say hi to Esse'],'A # makes a line into a note.')]},
+{lines:[['print','(','"Hi"',')',')']],bugs:[FIX(0,4,[['','🗑️ Delete it'],[')',') Another )'],['(','( Add (']],'One ) too many. Brackets match in pairs.')]},
+{lines:[['print','(','"Hi\'',')']],bugs:[FIX(0,2,['"Hi"',"'Hi","Hi'"],'Start and end quotes must match.')]},
+{lines:[['my cat','=','"Tom"']],bugs:[FIX(0,0,['my_cat','my-cat','my cat!'],'Names cannot have spaces. Use _ instead.')]},
+{lines:[['print','(','"Hi',')'],['Print','(','"Yo"',')']],bugs:[FIX(0,2,['"Hi"','Hi','"Hi'],'Words need a quote at the start AND the end.'),FIX(1,0,['print','PRINT','prin'],'print is all small letters.')]},
+{lines:[['nme','=','"Esse"'],['print','','name',')'],[' ','print','(','"Yay"',')']],bugs:[FIX(0,0,['name','Name','nam'],'The box name must match: name.'),FIX(1,1,['(','[','#'],'print needs an opening bracket (.'),FIX(2,0,DEL.map(x=>x.slice()),'No random spaces at the start of a line.')]}
+];
+const G={lvl:0,hearts:3,score:0,combo:0,t:0,tmax:20,sel:null,cur:[],solved:[],busy:true,over:false,pause:true,started:false,best:store.get('py11_best',0)};
+$('#gBe').textContent=G.best;$('#gMu').textContent=muted?'🔇':'🔊';
+$('#gMu').onclick=()=>{muted=!muted;store.set('py11_mute',muted);$('#gMu').textContent=muted?'🔇':'🔊';if(!muted)SFX.tap()};
+const nrm=f=>typeof f==='string'?{v:f,l:esc(f)}:{v:f[0],l:esc(f[1])};
+function say(t,c){const s=$('#gSay');s.className='say'+(c?' '+c:'');s.innerHTML=t}
+function hud(){$('#gLv').textContent=G.lvl+1;$('#gSc').textContent=G.score;const c=$('#gCo');c.textContent='x'+G.combo;c.className='combo'+(G.combo>=3?' hot':'');
+ $('#gHe').innerHTML=[0,1,2].map(i=>'<span class="'+(i<G.hearts?'':'lost')+'">❤️</span>').join('')}
+function startLevel(){const L=LV[G.lvl];G.sel=null;G.busy=false;G.pause=false;G.started=true;
+ G.cur=L.lines.map(l=>l.slice());G.solved=L.bugs.map(()=>false);
+ G.tmax=Math.max(14,26-Math.floor(G.lvl/2))+(L.bugs.length-1)*10;G.t=G.tmax;$('#gTb').style.width='100%';
+ drawLines();$('#gTray').innerHTML='';hud();
+ say(G.lvl<6?'🐛 Tap the spot where the 🐛 is!':'🙈 The bug is hiding now! Read carefully and tap the broken part.')}
+function bugAt(l,i){return LV[G.lvl].bugs.findIndex((b,k)=>b.l===l&&b.i===i&&!G.solved[k])}
+function drawLines(){const L=LV[G.lvl];const box=$('#gLines');box.innerHTML='';
+ L.lines.forEach((ln,li)=>{const row=document.createElement('div');row.className='gl';row.innerHTML='<span class="num">'+(li+1)+'</span>';
+  ln.forEach((tok,ti)=>{const b=document.createElement('button');b.className='tk';
+   const bi=L.bugs.findIndex(x=>x.l===li&&x.i===ti);const fixed=bi>=0&&G.solved[bi];const cur=G.cur[li][ti];
+   if(fixed){b.classList.add('fx');if(cur==='')b.classList.add('gone')}
+   if(!fixed&&cur==='')b.classList.add('gap');
+   if(!fixed&&cur===' ')b.classList.add('sp');
+   if(!fixed&&G.lvl<6&&bi>=0)b.classList.add('bug');
+   if(!fixed&&G.sel!==null&&G.sel===bi)b.classList.add('sel');
+   b.textContent=cur===''?(fixed?'':'＋'):cur===' '?'␣':cur;
+   b.setAttribute('aria-label',cur===''?'missing piece':cur===' '?'a space':cur);
+   b.dataset.l=li;b.dataset.i=ti;
+   b.onclick=()=>tapTok(li,ti);row.appendChild(b)});
+  box.appendChild(row)});
+ if(G.lvl>=6){const c=document.createElement('div');c.className='crawler';c.textContent='🐛';c.style.top=(Math.random()*70|0)+'%';box.appendChild(c)}}
+function splatAt(el,e){const ar=$('#gAr').getBoundingClientRect(),r=el.getBoundingClientRect();const s=document.createElement('div');s.className='splat';s.textContent=e;
+ s.style.left=(r.left-ar.left+r.width/2-22)+'px';s.style.top=(r.top-ar.top-10)+'px';$('#gAr').appendChild(s);setTimeout(()=>s.remove(),900)}
+function confetti(n){const ar=$('#gAr'),cols=['#FFC933','#F25C5C','#3D8BFD','#2FB36B','#8B5CF6','#FF8A3D'];
+ for(let i=0;i<(n||26);i++){const c=document.createElement('i');c.className='cf';c.style.left=(Math.random()*100)+'%';c.style.background=cols[i%6];c.style.setProperty('--dx',((Math.random()-.5)*160|0)+'px');c.style.animationDelay=(Math.random()*.25)+'s';ar.appendChild(c);setTimeout(()=>c.remove(),1900)}}
+function shakeArena(){const a=$('#gAr');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+function lose(msg){G.hearts--;G.combo=0;SFX.wrong();shakeArena();hud();
+ if(G.hearts<=0){say('💔 '+msg,'no');G.busy=true;setTimeout(()=>gameOver('hearts'),700);return}
+ say('❌ '+msg,'no')}
+function tapTok(l,i){if(G.busy||G.over||G.pause)return;
+ const bi=bugAt(l,i);
+ if(bi<0){if(LV[G.lvl].bugs.some(b=>b.l===l&&b.i===i))return;
+  lose('That part is fine! Look for a missing or wrong quote, bracket, space, letter or #.');return}
+ SFX.tap();G.sel=bi;drawLines();showTray()}
+function showTray(){const b=LV[G.lvl].bugs[G.sel];const tray=$('#gTray');tray.innerHTML='';
+ say('🔧 Nice find! Now pick the <b>fix</b> that makes it right.');
+ shuffle(b.f.map((x,k)=>({x:nrm(x),ok:k===0}))).forEach(o=>{const btn=document.createElement('button');btn.className='fxb';btn.innerHTML=o.x.l;
+  btn.onclick=()=>applyFix(o,btn);tray.appendChild(btn)})}
+function applyFix(o,btn){if(G.busy||G.over||G.pause||G.sel===null)return;const bug=LV[G.lvl].bugs[G.sel];SFX.pick();
+ if(!o.ok){btn.disabled=true;lose('Not that one. '+bug.why);return}
+ const k=G.sel;G.cur[bug.l][bug.i]=o.x.v;G.solved[k]=true;G.sel=null;G.combo++;
+ G.score+=100+Math.ceil(G.t)*3+G.combo*15;SFX.squash();
+ drawLines();const tk=document.querySelector('.tk[data-l="'+bug.l+'"][data-i="'+bug.i+'"]');if(tk&&o.x.v!=='')splatAt(tk,'💥');else splatAt($('#gLines'),'💥');
+ $('#gTray').innerHTML='';hud();
+ if(G.solved.every(Boolean)){G.busy=true;say('✅ Squashed! '+bug.why+' 🎉','ok');confetti();SFX.level();
+  if(G.score>G.best){G.best=G.score;store.set('py11_best',G.best);$('#gBe').textContent=G.best}
+  setTimeout(()=>{if(G.over)return;G.lvl++;if(G.lvl>=LV.length)win();else startLevel()},1600)}
+ else say('✅ Squashed! '+bug.why+'<br>More bugs left! 🐛','ok')}
+function tick(){if(G.busy||G.over||G.pause)return;const before=Math.ceil(G.t);G.t=Math.max(0,G.t-.1);
+ $('#gTb').style.width=(G.t/G.tmax*100)+'%';if(G.t<=5&&Math.ceil(G.t)!==before)SFX.tick();
+ if(G.t<=0)gameOver('time')}
+function ov(html){const o=$('#gOv');o.hidden=false;o.innerHTML='<div>'+html+'</div>'}
+function saveBest(){if(G.score>G.best){G.best=G.score;store.set('py11_best',G.best);$('#gBe').textContent=G.best}}
+function gameOver(why){if(G.over)return;G.over=true;G.busy=true;SFX.over();saveBest();
+ ov('<div class="big">'+(why==='time'?'⏰':'💔')+'</div><h2>'+(why==='time'?"Time's up!":'Game over!')+'</h2><p>'+(why==='time'?'The bugs ate your code! 🐛':'No hearts left. Bugs are tricky!')+'<br>You reached level <b>'+(G.lvl+1)+'</b> with <b>'+G.score+'</b> ⭐<br>Best: <b>'+G.best+'</b></p><button class="btn" id="gAgain" style="--c:#2FB36B;font-size:24px">🔄 Start again</button>');
+ $('#gAgain').onclick=newGame}
+function win(){G.over=true;G.busy=true;SFX.win();confetti(60);saveBest();
+ ov('<div class="big">🏆</div><h2>You squashed every bug!</h2><p>Esse, you are a Syntax Master! 🎉<br>Score: <b>'+G.score+'</b> ⭐ Best: <b>'+G.best+'</b></p><button class="btn" id="gAgain" style="--c:#2FB36B;font-size:24px">🔄 Play again</button>');
+ $('#gAgain').onclick=newGame}
+function newGame(){G.lvl=0;G.hearts=3;G.score=0;G.combo=0;G.over=false;$('#gOv').hidden=true;SFX.tap();startLevel()}
+$('#gGo').onclick=newGame;
+hud();
+setInterval(tick,100);
+</script>
+</body>
+</html>

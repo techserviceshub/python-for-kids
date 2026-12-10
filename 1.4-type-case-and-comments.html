@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esse's Python Lesson 3: type(), Case & Comments</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{--bg:#EAF4FF;--card:#fff;--ink:#1F2A44;--mut:#5B6785;--line:#D5E3F7;--ok:#2FB36B;--no:#F25C5C;--int:#3D8BFD;--flt:#2FB36B;--str:#FF8A3D;--pur:#8B5CF6;--yel:#FFC933;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}}
+:root[data-theme="dark"]{--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3,button,.fr{font-family:Fredoka,Nunito,system-ui,sans-serif}
+code{font:500 .95em "SF Mono",Menlo,Consolas,monospace;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:8px;padding:1px 8px}
+.wrap{max-width:960px;margin:0 auto;padding:14px 14px 60px}
+.hero{text-align:center;padding:10px 0 4px}
+.hero h1{font-size:clamp(30px,6.5vw,52px);margin:0;line-height:1.1}
+.hero p{margin:6px auto 0;color:var(--mut);max-width:38em}
+.mas{font-size:60px;display:inline-block;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(10deg) translateY(-6px)}}
+/* top tabs */
+button:focus-visible,input:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+section[hidden]{display:none}
+h2.sec{font-size:28px;margin:30px 0 10px;display:flex;gap:10px;align-items:center}
+h2.sec .n{width:40px;height:40px;border-radius:50%;background:var(--c,var(--int));color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+.card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px;margin:12px 0}
+.card.c{border-color:var(--c)}
+.tip{background:color-mix(in srgb,var(--yel) 22%,var(--card));border-left:8px solid var(--yel);border-radius:14px;padding:10px 16px;margin:12px 0}
+/* code */
+pre.code{margin:0;background:#14203B;color:#E8EEFF;border-radius:14px;padding:12px 16px;font:500 19px/1.65 "SF Mono",Menlo,Consolas,monospace;overflow-x:auto;tab-size:4}
+.code .c{color:#7E8FB8;font-style:italic}.code .d{color:#7E9CB8;font-style:italic}.code .s{color:#7BE0A0}.code .f{color:#6FB6FF}.code .n{color:#FF8FA3}
+/* types */
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.t{border-radius:18px;padding:12px 14px;color:#fff;font-size:17px}
+.t b{font:700 24px Fredoka}.t code{background:rgba(0,0,0,.25);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ch{border-radius:12px;padding:2px 12px;font:500 17px "SF Mono",Menlo,Consolas,monospace;color:#fff}
+.ch.g{background:var(--ok)}.ch.r{background:var(--no)}.ch.g::before{content:"✓ "}.ch.r::before{content:"✗ "}
+/* stepper */
+.stp{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+@media(max-width:700px){.stp{grid-template-columns:1fr}}
+.ln{display:flex;gap:8px;padding:1px 6px;border-radius:8px;border-left:5px solid transparent;transition:.25s}
+.ln i{font-style:normal;color:#5d6e99;width:1.2em;flex:none;text-align:right}
+.ln.next{background:rgba(255,201,51,.2);border-left-color:var(--yel)}
+.ln.done{opacity:.55}
+.lbl{font:700 15px Fredoka;color:var(--mut);margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.vars{display:flex;flex-wrap:wrap;gap:12px;min-height:96px;align-items:flex-start;background:color-mix(in srgb,var(--int) 8%,var(--card));border-radius:16px;padding:10px}
+.vb{min-width:84px;text-align:center}
+.vb .nm{background:var(--vc);color:#fff;font:700 17px Fredoka;border-radius:10px 10px 0 0;padding:1px 10px;display:block}
+.vb .vl{border:3px solid var(--vc);border-radius:0 0 14px 14px;background:var(--card);font:700 28px Fredoka;padding:4px 12px;color:var(--vc)}
+.vb .ty{font:500 12px Nunito;color:var(--mut);margin-top:2px}
+.vb.pop .vl{animation:pop .55s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+.con{background:#0B1226;color:#E8EEFF;border-radius:14px;padding:10px 14px;min-height:64px;font:500 18px/1.5 "SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap}
+.con .er{color:#FF8FA3}
+.note{margin-top:10px;background:var(--card);border:3px dashed var(--pur);border-radius:14px;padding:8px 14px;min-height:46px}
+.btn{border:0;border-radius:14px;padding:10px 20px;font-size:18px;font-weight:700;cursor:pointer;color:#fff;background:var(--c,var(--ok));margin:10px 8px 0 0;transition:.15s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}.btn:disabled{opacity:.4;cursor:default}
+.btn.alt{background:transparent;color:var(--ink);border:3px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.sum div{background:var(--card);border:3px solid var(--c);border-radius:18px;padding:12px 16px}
+.sum b{font:700 21px Fredoka;color:var(--c)}
+/* questions */
+.score{position:sticky;top:62px;z-index:25;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:6px 14px;text-align:center;font:700 18px Fredoka;margin:6px 0 10px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lv button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:10px 8px;cursor:pointer;font-size:17px;line-height:1.25}
+.lv button b{display:block;font-size:19px}
+.lv button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.dots button{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Fredoka;cursor:pointer}
+.dots button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.dots button.star{background:var(--yel);border-color:var(--yel);color:#3a2d00}
+.dots button.cur{outline:4px solid var(--c);outline-offset:2px}
+.kind{display:inline-block;font:700 15px Fredoka;border-radius:10px;padding:2px 12px;background:var(--c);color:#fff;margin-bottom:8px}
+.qt{font-size:23px;margin:12px 0;line-height:1.35}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font:500 19px "SF Mono",Menlo,Consolas,monospace;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center;transition:.15s}
+.opt .ot{white-space:pre-wrap}
+.opt .ab{flex:none;width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font:700 16px Fredoka;color:var(--ink)}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--int)}
+.opt.good{background:var(--ok);border-color:var(--ok);color:#fff}.opt.bad{background:var(--no);border-color:var(--no);color:#fff;animation:shk .4s}
+.opt.good .ab,.opt.bad .ab{background:rgba(255,255,255,.3);color:#fff}
+.opt.tf{font-family:Fredoka;font-size:22px;justify-content:center}
+@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.inp{display:flex;gap:10px;flex-wrap:wrap}
+.inp input{flex:1;min-width:160px;font:500 22px "SF Mono",Menlo,Consolas,monospace;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.fb{margin-top:12px;border-radius:14px;padding:10px 14px;font-weight:700;display:none}
+.fb.ok{display:block;background:color-mix(in srgb,var(--ok) 22%,var(--card));border:3px solid var(--ok)}
+.fb.no{display:block;background:color-mix(in srgb,var(--no) 18%,var(--card));border:3px solid var(--no)}
+.fb small{display:block;font-weight:500;font-size:17px;margin-top:2px}
+.win{text-align:center;font-size:24px;border-color:var(--yel)}
+/* ===== GAME ===== */
+.gm{--sky:linear-gradient(#5ec8ff,#c9f0ff);--ground:linear-gradient(#58c15a,#2f8d3e);--acc:#3dd68c;position:relative;color:#fff;border-radius:28px;padding:14px;overflow:hidden;
+ background:linear-gradient(160deg,#141a3d,#26145f);box-shadow:0 14px 40px rgba(20,10,80,.45);min-height:700px;user-select:none}
+.gm.w1{--sky:linear-gradient(#2b1b55,#6a3fb5 70%,#9b6bd8);--ground:linear-gradient(#4a3a78,#2b1f4d);--acc:#c58bff}
+.gm.w2{--sky:linear-gradient(#5a1608,#e4571d 65%,#ffb347);--ground:linear-gradient(#4a1f10,#240e07);--acc:#ff9a3d}
+.gm.w4{--sky:linear-gradient(#050816,#1a1f5c 70%,#3b2a8a);--ground:linear-gradient(#3a3f66,#1b1e38);--acc:#5ef0ff}
+.gm.w3{--sky:linear-gradient(#2f6bff,#8fd0ff 70%,#fff2c9);--ground:linear-gradient(#fff,#d6e6ff);--acc:#ffd23d}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.hb{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 14px;font:700 17px Fredoka;backdrop-filter:blur(4px)}
+.hb.grow{flex:1;min-width:150px}
+.hud button{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;width:40px;height:36px;cursor:pointer;font-size:18px}
+.pg{display:flex;gap:6px;margin:0 0 8px;justify-content:center}
+.pg i{flex:1;max-width:30px;height:10px;border-radius:9px;background:rgba(255,255,255,.2);transition:.4s}
+.pg i.boss{background:rgba(255,120,120,.3)}
+.pg i.on{background:var(--acc)}.pg i.cur{background:#fff;box-shadow:0 0 12px #fff}
+.arena{position:relative;height:250px;border-radius:22px;overflow:hidden;background:var(--sky);border:3px solid rgba(255,255,255,.25)}
+.ground{position:absolute;left:0;right:0;bottom:0;height:54px;background:var(--ground);border-top:4px solid rgba(255,255,255,.35)}
+.cloud{position:absolute;font-size:54px;opacity:.85;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(1100px)}}
+.deco{position:absolute;bottom:44px;opacity:.9;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
+.char{position:absolute;bottom:36px;line-height:1;font-size:86px;filter:drop-shadow(0 10px 6px rgba(0,0,0,.4))}
+.hero1{left:9%;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.foew{position:absolute;right:8%;bottom:36px;text-align:center;width:130px}
+.foew .name{font:700 15px Fredoka;background:rgba(0,0,0,.45);border-radius:999px;padding:0 10px;display:inline-block}
+.hp{height:12px;border-radius:9px;background:rgba(0,0,0,.45);overflow:hidden;margin:4px 14px;border:2px solid rgba(255,255,255,.5)}
+.hp i{display:block;height:100%;background:linear-gradient(90deg,#ff5d5d,#ffb347);transition:width .5s}
+.foe{display:block;font-size:92px;line-height:1;animation:bob 1.3s ease-in-out infinite;filter:drop-shadow(0 10px 6px rgba(0,0,0,.4))}
+.foew.boss .foe{font-size:110px}
+.foew.enter{animation:enter .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes enter{from{transform:translateX(220px);opacity:0}}
+.hit .foe{animation:hit .55s}
+@keyframes hit{20%{transform:translateX(18px) rotate(10deg);filter:brightness(2.5)}60%{transform:translateX(-10px)}}
+.die .foe{animation:die .8s forwards}
+@keyframes die{to{transform:translateY(-90px) rotate(540deg) scale(0);opacity:0}}
+.hero1.lunge{animation:lunge .5s}
+@keyframes lunge{40%{transform:translateX(60px) scale(1.12)}}
+.hero1.hurt{animation:hurt .5s}
+@keyframes hurt{20%{transform:translateX(-18px) rotate(-12deg);filter:brightness(2) saturate(0)}60%{transform:translateX(8px)}}
+.fx{position:absolute;font-size:44px;z-index:5;pointer-events:none}
+.qp{margin-top:12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:22px;padding:14px}
+.tmr{position:relative;height:24px;border-radius:12px;background:rgba(255,255,255,.15);overflow:hidden;margin-bottom:10px}.tmr b{position:absolute;inset:0;text-align:center;font:700 15px/24px Fredoka;color:#10122e;text-shadow:0 0 4px #fff}.tmr.low{animation:lowt .5s infinite}@keyframes lowt{50%{box-shadow:0 0 0 4px rgba(255,80,80,.7)}}.gm.shake{animation:gshk .6s}@keyframes gshk{20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.tmr i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3dd68c,#ffd23d,#ff6b6b)}
+.gm .qt{font-size:22px;margin:10px 0}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:620px){.gopts{grid-template-columns:1fr}.char{font-size:64px}.foe{font-size:70px}.foew.boss .foe{font-size:84px}.arena{height:210px}}
+.gm .opt{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;min-height:58px}
+.gm .opt .ab{background:rgba(255,255,255,.25);color:#fff}
+.gm .opt:hover:not(:disabled){border-color:var(--acc);background:rgba(255,255,255,.18)}
+.gm .opt.good{background:var(--ok);border-color:#9bffc4}.gm .opt.bad{background:#c93b3b;border-color:#ff9a9a}
+.gfb{min-height:26px;margin-top:10px;font-weight:700}
+.gfb small{display:block;font-weight:500;opacity:.92}
+.gnext{border:0;background:var(--acc);color:#10122e;font:700 20px Fredoka;border-radius:14px;padding:10px 26px;cursor:pointer;margin-top:8px;box-shadow:0 5px 0 rgba(0,0,0,.3);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.ov{position:absolute;inset:0;background:rgba(10,12,40,.82);backdrop-filter:blur(7px);display:grid;place-items:center;z-index:50;padding:14px;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.ov .panel{max-width:520px;width:100%;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:2px solid rgba(255,255,255,.3);border-radius:28px;padding:24px 20px;animation:pan .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pan{from{transform:scale(.6);opacity:0}}
+.panel .big{font-size:76px;line-height:1}.panel h2{margin:6px 0;font-size:34px}.panel p{margin:6px 0;color:#dfe6ff}
+.panel .gnext{animation:none;margin-top:14px}
+.starrow{font-size:46px;letter-spacing:6px}
+.conf{position:absolute;top:-20px;font-size:26px;z-index:60;pointer-events:none}
+/* ===== premium shell + vertical tabs ===== */
+.shell{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:276px minmax(0,1fr);gap:24px;align-items:start}
+.main{min-width:0}
+.side{position:sticky;top:16px;border-radius:30px;padding:18px 14px;color:#fff;background:radial-gradient(120% 70% at 0% 0%,rgba(139,92,246,.55),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(61,139,253,.35),transparent 60%),linear-gradient(170deg,#141a3d,#1e1456);box-shadow:0 20px 54px rgba(20,10,80,.42),inset 0 0 0 1.5px rgba(255,255,255,.13)}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 8px 16px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:16px}
+.brand .mas{font-size:46px}.brand b{font:700 22px Fredoka;display:block;line-height:1.1}.brand small{color:#b9c4ff;font-size:14px}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.nv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:rgba(255,255,255,.06);color:#e9edff;border-radius:20px;padding:11px 12px;cursor:pointer;transition:.25s}
+.nv .ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.1);transition:.25s}
+.nv .tx b{display:block;font:700 18px Fredoka;line-height:1.15}.nv .tx small{display:block;font:500 13px Nunito;opacity:.75}
+.nv em{margin-left:auto;font:700 13px Fredoka;font-style:normal;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.nv:hover{background:rgba(255,255,255,.13);transform:translateX(3px)}
+.nv[aria-selected="true"]{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));border-color:rgba(255,255,255,.55);box-shadow:0 12px 28px color-mix(in srgb,var(--c) 55%,transparent);transform:translateX(7px)}
+.nv[aria-selected="true"] .ic{background:rgba(255,255,255,.26);transform:scale(1.08) rotate(-5deg)}
+.sidenote{margin-top:16px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.08);font-size:14px;color:#cfd8ff;line-height:1.45}
+.main .hero{text-align:left;padding:6px 0 4px}.main .hero h1{font-size:clamp(28px,4.6vw,44px)}.main .hero p{margin:6px 0 0;max-width:none}
+.score{top:12px}
+@media(max-width:900px){.shell{display:block;padding:8px}.side{top:6px;z-index:40;padding:8px;border-radius:22px;margin-bottom:12px}.brand,.sidenote{display:none}.tabs{flex-direction:row;overflow-x:auto}.nv{flex:1 0 auto;width:auto;padding:7px 10px}.nv .tx small,.nv em{display:none}.nv .ic{width:36px;height:36px;font-size:20px}.nv[aria-selected="true"],.nv:hover{transform:none}.score{top:78px}}
+.bl{background:rgba(255,201,51,.22);border-bottom:3px dashed #FFC933;border-radius:4px;color:#FFC933;padding:0 2px}
+.gk{display:inline-block;font:700 14px Fredoka;border-radius:999px;padding:1px 12px;margin-right:10px;background:rgba(255,255,255,.18);vertical-align:2px}.gk.in{background:#ff8a3d}
+.gopts.typing{grid-template-columns:1fr}
+.ginp{display:flex;gap:10px;align-items:center}.ginp .pr{font:700 24px "SF Mono",Menlo,Consolas,monospace;color:var(--acc)}
+.ginp input{flex:1;min-width:0;background:#0B1226;color:#fff;border:3px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 14px;font:500 22px "SF Mono",Menlo,Consolas,monospace}
+.ginp input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 35%,transparent)}
+.ginp input.good{border-color:#3dd68c;background:#12351f}.ginp input.bad{border-color:#ff6b6b;animation:shk .4s}
+.gcast{border:0;background:var(--acc);color:#10122e;font:700 20px Fredoka;border-radius:14px;padding:12px 20px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.3)}.gcast:disabled{opacity:.4}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><span class="mas">🐍</span><div><b>Python Lab</b><small>Esse • Lesson 3</small></div></div>
+ <nav class="tabs" role="tablist">
+  <button class="nv" role="tab" aria-selected="true" data-t="rev" style="--c:#3D8BFD"><span class="ic">📘</span><span class="tx"><b>Revision</b><small>type() · case · comments</small></span><em>Learn</em></button>
+  <button class="nv" role="tab" aria-selected="false" data-t="que" style="--c:#8B5CF6"><span class="ic">📝</span><span class="tx"><b>30 Questions</b><small>3 levels</small></span><em id="bdq">0/30</em></button>
+  <button class="nv" role="tab" aria-selected="false" data-t="game" style="--c:#FF8A3D"><span class="ic">🎮</span><span class="tx"><b>Hero Quest</b><small>15 stages</small></span><em id="bdg">🏆 0</em></button>
+ </nav>
+ <div class="sidenote">💡 Tip: read the code <b>line by line</b> and draw the boxes!</div>
+</aside>
+<main class="main">
+<div class="hero"><h1>Be a Python Detective! 🕵️</h1><p><code>type()</code> · Case-Sensitive · Changing Values · Comments</p></div>
+
+<!-- ============ TAB 1: REVISION ============ -->
+<section id="rev">
+<h2 class="sec" style="--c:#3D8BFD"><span class="n">1</span>Remember: Variables</h2>
+<div class="card c" style="--c:#3D8BFD">In Scratch you used <b>set [score] to 0</b>. In Python we write <code>score = 0</code>.<br>
+A variable is a <b>box with a name</b>. The <b>name</b> is on the label. The <b>value</b> is what's inside!
+<pre class="code" style="margin-top:10px"><span class="f">score</span> = <span class="n">0</span>
+<span class="f">pet</span> = <span class="s">"cat"</span></pre></div>
+
+<h2 class="sec" style="--c:#2FB36B"><span class="n">2</span>Remember: Legal Names</h2>
+<div class="grid2">
+<div class="card c" style="--c:#2FB36B"><b>✅ Legal (allowed)</b>
+<div class="chips"><span class="ch g">score</span><span class="ch g">my_score</span><span class="ch g">star2</span><span class="ch g">_coins</span></div>
+Letters, numbers and <code>_</code> are OK.</div>
+<div class="card c" style="--c:#F25C5C"><b>❌ Illegal (not allowed)</b>
+<div class="chips"><span class="ch r">2star</span><span class="ch r">my score</span><span class="ch r">my-score</span><span class="ch r">score!</span></div>
+No number first, no spaces, no <code>- ! $</code>.</div></div>
+
+<h2 class="sec" style="--c:#FF8A3D"><span class="n">3</span>Remember: 3 Data Types</h2>
+<div class="types">
+<div class="t" style="background:var(--int)"><b>🔢 int</b><br>whole numbers<br><code>7</code> <code>-3</code> <code>100</code></div>
+<div class="t" style="background:var(--flt)"><b>🌊 float</b><br>numbers with a dot<br><code>2.5</code> <code>3.0</code></div>
+<div class="t" style="background:var(--str)"><b>🔤 str</b><br>text in quotes<br><code>"Esse"</code> <code>"5"</code></div></div>
+
+<h2 class="sec" style="--c:#8B5CF6"><span class="n">4</span>NEW: <code style="font-size:.8em">type()</code> is a Detective 🕵️</h2>
+<div class="card c" style="--c:#8B5CF6"><code>type()</code> looks inside a box and tells you <b>what KIND of data</b> is there. We put it inside <code>print()</code> so we can <b>see</b> the answer. Press <b>Run next line</b> again and again!</div>
+<div id="s-type"></div>
+<div class="tip">💡 <b>Trick:</b> <code>7</code> is a number but <code>"7"</code> in quotes is <b>text</b>. The quotes change the type!</div>
+
+<h2 class="sec" style="--c:#F25C5C"><span class="n">5</span>NEW: Python is Case-Sensitive 🔠</h2>
+<div class="card c" style="--c:#F25C5C"><b>Big letters and small letters are different!</b> <code>age</code> and <code>Age</code> are <b>two different boxes</b>. Python is very strict, it reads every letter exactly.</div>
+<div id="s-case"></div>
+
+<h2 class="sec" style="--c:#3D8BFD"><span class="n">6</span>NEW: What if I change a value? 🔄</h2>
+<div class="card c" style="--c:#3D8BFD">A box holds <b>only one thing</b>. If you put a new value in, the <b>old one is thrown away</b>. The <b>newest value wins!</b></div>
+<div id="s-re"></div>
+<div class="card c" style="--c:#FF8A3D;margin-top:18px"><b>🧠 Think harder:</b> when we write <code>b = a</code>, box <code>b</code> gets a <b>copy</b>. It does <b>not</b> follow <code>a</code> later!</div>
+<div id="s-copy"></div>
+
+<h2 class="sec" style="--c:#2FB36B"><span class="n">7</span>NEW: Comments = Secret Notes 📝</h2>
+<div class="card c" style="--c:#2FB36B">A <b>comment</b> is a note for humans. <b>Python skips it</b> and does not run it. Press <b>▶ Run</b> to see what Python really does.</div>
+<div class="grid2" id="cm"></div>
+<div class="tip">💡 <b>Docstring</b> = a note inside <code>""" triple quotes """</code> that can use many lines. Real Python programmers use it to explain code. (Careful: if you <code>print()</code> it, it will show up!)</div>
+
+<h2 class="sec" style="--c:#8B5CF6"><span class="n">8</span>Cheat Sheet ⭐</h2>
+<div class="sum">
+<div style="--c:#8B5CF6"><b>type(x)</b><br>tells the kind: int, float or str</div>
+<div style="--c:#F25C5C"><b>Case-sensitive</b><br><code>Age</code> ≠ <code>age</code></div>
+<div style="--c:#3D8BFD"><b>Newest wins</b><br><code>a = 30</code> then <code>a = 40</code> → a is 40</div>
+<div style="--c:#FF8A3D"><b>b = a is a copy</b><br>later changes to a don't move b</div>
+<div style="--c:#2FB36B"><b>#</b><br>one-line comment</div>
+<div style="--c:#2FB36B"><b>""" """</b><br>many-line note (docstring)</div></div>
+<p style="text-align:center;margin-top:24px"><button class="btn" style="--c:#8B5CF6" onclick="go('que')">Ready! Go to the 30 Questions ➜</button></p>
+</section>
+
+<!-- ============ TAB 2: QUESTIONS ============ -->
+<section id="que" hidden>
+<div class="score" id="qscore"></div>
+<div class="lv" id="qlv"></div>
+<div class="dots" id="qdots"></div>
+<div class="card c" id="qcard"></div>
+<div class="card win" id="qwin" hidden>🏆 WOW Esse! You solved all 30 questions!<br>Now go play the <b>Hero Quest Game</b> 🎮<br>
+<button class="btn" style="--c:#FF8A3D" onclick="go('game')">Play the Game ➜</button></div>
+</section>
+
+<!-- ============ TAB 3: GAME ============ -->
+<section id="game" hidden>
+<div class="gm" id="gm">
+ <div class="hud"><div class="hb grow" id="hWorld"></div><div class="hb" id="hHearts"></div><div class="hb">⭐ <b id="hScore">0</b></div><div class="hb" id="hCombo"></div><button id="mute" title="Sound on/off">🔊</button></div>
+ <div class="pg" id="pg"></div>
+ <div class="arena" id="arena"><div class="ground"></div><div class="char hero1" id="hero">🦸</div>
+  <div class="foew" id="foew"><span class="name" id="foeName"></span><div class="hp"><i id="hpbar" style="width:100%"></i></div><span class="foe" id="foe"></span></div></div>
+ <div class="qp">
+  <div class="tmr" title="Time left"><i id="tbar"></i><b id="tlbl">⏱</b></div>
+  <pre class="code" id="gCode"></pre>
+  <div class="qt" id="gQ"></div>
+  <div class="gopts" id="gOpts"></div>
+  <div class="gfb" id="gFb"></div>
+  <button class="gnext" id="gNext" hidden>Next ▶</button>
+ </div>
+ <div class="ov" id="ov"></div>
+</div>
+</section>
+</main></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+function hl(src){return src.replace(/("""[\s\S]*?""")|(#.*)|("[^"\n]*"|'[^'\n]*')|\b(print|type)\b|(\b\d+(?:\.\d+)?\b)|(_{2,})|([\s\S])/g,
+ (m,d,c,s,f,n,u)=>d?`<span class="d">${esc(m)}</span>`:c?`<span class="c">${esc(m)}</span>`:s?`<span class="s">${esc(m)}</span>`:f?`<span class="f">${esc(m)}</span>`:n?`<span class="n">${esc(m)}</span>`:u?`<span class="bl">${esc(m)}</span>`:esc(m));}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function go(id){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));
+ document.querySelectorAll('.main section').forEach(s=>s.hidden=s.id!==id);window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+
+/* ---------- sound ---------- */
+let AC=null,muted=false;
+function tone(f,d=.15,type='sine',delay=0,vol=.15){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;const t=AC.currentTime+delay;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={ok(){tone(660,.12,'triangle');tone(880,.18,'triangle',.1)},bad(){tone(160,.3,'sawtooth',0,.12)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',i*.13))},hit(){tone(300,.1,'square',0,.1);tone(500,.1,'square',.08,.1)}};
+
+/* ---------- STEPPER (tab 1) ---------- */
+const TC={int:'var(--int)',float:'var(--flt)',str:'var(--str)'};
+function stepper(host,cfg){
+ const el=document.getElementById(host);let idx=-1;
+ el.innerHTML=`<div class="card"><div class="stp"><div><p class="lbl">Code</p><pre class="code" data-c></pre></div>
+ <div><p class="lbl">Variable boxes</p><div class="vars" data-v></div><p class="lbl" style="margin-top:10px">Output</p><div class="con" data-o></div></div></div>
+ <div class="note" data-n>👆 Press the green button to run the first line.</div>
+ <button class="btn" data-b>▶ Run next line</button><button class="btn alt" data-r>↺ Start again</button></div>`;
+ const C=el.querySelector('[data-c]'),V=el.querySelector('[data-v]'),O=el.querySelector('[data-o]'),N=el.querySelector('[data-n]'),B=el.querySelector('[data-b]'),R=el.querySelector('[data-r]');
+ function draw(changed=[]){
+  C.innerHTML=cfg.code.map((l,i)=>`<div class="ln ${i===idx+1?'next':''} ${i<=idx?'done':''}"><i>${i+1}</i><span>${hl(l)}</span></div>`).join('');
+  const st=idx>=0?cfg.steps[idx].vars:[];
+  V.innerHTML=st.length?st.map(([n,v,t])=>`<div class="vb ${changed.includes(n)?'pop':''}" style="--vc:${TC[t]}"><span class="nm">${esc(n)}</span><div class="vl">${esc(String(v))}</div><div class="ty">${t}</div></div>`).join(''):'<span style="color:var(--mut)">(no boxes yet)</span>';
+  let out='';for(let i=0;i<=idx;i++){const s=cfg.steps[i];if(s.out)out+=(s.err?'<span class="er">':'<span>')+esc(s.out)+'</span>\n'}
+  O.innerHTML=out;
+  N.innerHTML=idx>=0?md(cfg.steps[idx].note):'👆 Press the green button to run the first line.';
+  B.disabled=idx>=cfg.steps.length-1;
+ }
+ B.onclick=()=>{const prev=idx>=0?cfg.steps[idx].vars:[];idx++;const ch=cfg.steps[idx].vars.filter(([n,v])=>{const p=prev.find(q=>q[0]===n);return !p||p[1]!==v}).map(x=>x[0]);draw(ch);if(cfg.steps[idx].err)sfx.bad();else sfx.hit()};
+ R.onclick=()=>{idx=-1;draw()};draw();
+}
+stepper('s-type',{code:['x = 7','print(type(x))','y = 2.5','print(type(y))','z = "7"','print(type(z))'],steps:[
+ {vars:[['x',7,'int']],note:'Box **x** now holds **7**, a whole number.'},
+ {vars:[['x',7,'int']],out:"<class 'int'>",note:'`type(x)` peeked in the box: it is an **int**!'},
+ {vars:[['x',7,'int'],['y',2.5,'float']],note:'Box **y** holds **2.5**, a number with a dot.'},
+ {vars:[['x',7,'int'],['y',2.5,'float']],out:"<class 'float'>",note:'It has a dot, so Python says **float**.'},
+ {vars:[['x',7,'int'],['y',2.5,'float'],['z','"7"','str']],note:'Look at the quotes around **"7"**!'},
+ {vars:[['x',7,'int'],['y',2.5,'float'],['z','"7"','str']],out:"<class 'str'>",note:'Quotes make it **text** (str), even though it looks like a number. 🤯'}]});
+stepper('s-case',{code:['age = 6','Age = 9','print(age)','print(Age)','print(AGE)'],steps:[
+ {vars:[['age',6,'int']],note:'Box **age** (small letters) holds 6.'},
+ {vars:[['age',6,'int'],['Age',9,'int']],note:'**Age** (big A) is a **NEW different box**. Now we have two boxes!'},
+ {vars:[['age',6,'int'],['Age',9,'int']],out:'6',note:'Prints what is in **age**: 6.'},
+ {vars:[['age',6,'int'],['Age',9,'int']],out:'9',note:'Prints what is in **Age**: 9.'},
+ {vars:[['age',6,'int'],['Age',9,'int']],out:"NameError: name 'AGE' is not defined",err:1,note:'Python looked for a box named **AGE** and found nothing. **Error!** Letters must match exactly.'}]});
+stepper('s-re',{code:['a = 30','a = 40','print(a)'],steps:[
+ {vars:[['a',30,'int']],note:'Box **a** holds **30**.'},
+ {vars:[['a',40,'int']],note:'The old 30 is **thrown away**. Box a now holds **40**. Newest wins!'},
+ {vars:[['a',40,'int']],out:'40',note:'Prints **40**. (30 is gone forever.)'}]});
+stepper('s-copy',{code:['a = 5','b = a','a = 10','print(b)'],steps:[
+ {vars:[['a',5,'int']],note:'a holds 5.'},
+ {vars:[['a',5,'int'],['b',5,'int']],note:'`b = a` means: **copy** what is in a into b. Both hold 5.'},
+ {vars:[['a',10,'int'],['b',5,'int']],note:'a changes to 10. But b is **still 5**. b kept its own copy!'},
+ {vars:[['a',10,'int'],['b',5,'int']],out:'5',note:'Prints **5**. b did not follow a. 🧠'}]});
+/* comments demos */
+[{t:'One-line comment',c:'# I am a comment. Python skips me!\nprint("Hello Esse")   # me too!',o:'Hello Esse',n:'Everything after **#** is skipped.'},
+ {t:'Many lines with #',c:'# Game: Space Race\n# Made by: Esse\n# Date: today\nprint("Ready!")',o:'Ready!',n:'Each line needs its **own #**.'},
+ {t:'Docstring (triple quotes)',c:'"""\nLesson: Comments\nAuthor: Esse\nThis note has many lines!\n"""\nprint("Go!")',o:'Go!',n:'One pair of **""" """** holds many lines. Python ignores it.'},
+ {t:'Careful! print() shows it',c:'print("""Roses are red\nViolets are blue""")',o:'Roses are red\nViolets are blue',n:'Inside **print()** the text is NOT a comment, so it shows!'}
+].forEach(d=>{const w=document.createElement('div');w.className='card';w.innerHTML=`<b>${d.t}</b><pre class="code" style="margin:8px 0">${hl(d.c)}</pre><div class="con" style="min-height:48px;display:none"></div><div class="note" style="display:none"></div><button class="btn" style="--c:#2FB36B">▶ Run</button>`;
+ const [,,o,n,b]=[...w.children];b.onclick=()=>{o.style.display=n.style.display='block';o.textContent=d.o;n.innerHTML=md(d.n);sfx.ok()};$('#cm').appendChild(w)});
+
+/* ---------- 30 QUESTIONS ---------- */
+const Q=(lv,k,code,q,o,a,h,e)=>({lv,k,code,q,o,a,h,e});
+const TFO=['True ✅','False ❌'];
+const QS=[
+/* LEVEL 1 */
+Q(1,'mc','x = 7\nprint(type(x))','What will Python print?',["<class 'int'>","<class 'float'>","<class 'str'>","7"],0,'7 is a whole number. No dot, no quotes.','**int** means whole number. `type()` tells the kind of data.'),
+Q(1,'mc','pet = "cat"\nprint(type(pet))','What will Python print?',["<class 'str'>","<class 'int'>","<class 'float'>","cat"],0,'Look at the quotes!','Words inside quotes are a **str** (string).'),
+Q(1,'mc','price = 2.5\nprint(type(price))','What will Python print?',["<class 'float'>","<class 'int'>","<class 'str'>","2.5"],0,'Does it have a dot?','A number with a dot is a **float**.'),
+Q(1,'mc','a = 30\na = 40\nprint(a)','What does Python print?',["30","40","70","Error"],1,'A box holds only one thing. The newest value wins.','**40**. The new value replaced the old one.'),
+Q(1,'mc','a = 30\na = 40','After ONLY the first line, what was inside `a`?',["30","40","0","Nothing"],0,'Read just line 1.','Line 1 put **30** in the box. Line 2 came later and replaced it.'),
+Q(1,'tf','Name = "Esse"\nname = "Zoe"','True or False: Python thinks `Name` and `name` are the SAME variable.',TFO,1,'Is a big N the same as a small n?','**False!** Python is case-sensitive, so these are two different boxes.'),
+Q(1,'mc','','Which line is a **one-line comment**?',["# this is a note","// this is a note","this is a note","<!-- note -->"],0,'In Python, comments start with a hashtag.','**#** starts a comment. Python skips it.'),
+Q(1,'mc','score = 10\nprint(Score)','What happens?',["It prints 10","It prints Score","Python shows an error","It prints nothing"],2,'Is `Score` the same as `score`?','`Score` (big S) was never created, so Python gives a **NameError**.'),
+Q(1,'mc','x = "5"','What type is `x`?',["str","int","float","number"],0,'Look at the quotes around 5.','Quotes make it **text (str)**, even if it looks like a number.'),
+Q(1,'in','fruit = "apple"','Type the name of the function that tells us the KIND of data inside `fruit`. (Just the word!)',null,'type','It starts with t and has 4 letters.','**type()** is our detective function!'),
+/* LEVEL 2 */
+Q(2,'mc','x = 5\ny = x\nx = 9\nprint(y)','What does Python print?',["5","9","14","Error"],0,'y took a copy of x on line 2. What was x then?','y copied **5**. Changing x later does not change y.'),
+Q(2,'in','a = 10\na = a + 5\nprint(a)','What number does Python print? (type it)',null,'15','Take the old a (10), add 5, put it back into a.','**15**. First a + 5 = 15, then 15 goes back into a.'),
+Q(2,'mc','age = 6\nAge = 7\nprint(age)','What does Python print?',["6","7","13","Error"],0,'age and Age are two different boxes.','`age` is **6**. `Age` is a separate box holding 7.'),
+Q(2,'mc','n = 3.0\nprint(type(n))','What does Python print?',["<class 'int'>","<class 'float'>","<class 'str'>","3"],1,'Is there a dot?','`3.0` has a dot, so it is a **float**, even though it looks like 3.'),
+Q(2,'mc','','Which is the correct way to write a **2-line comment** using `#`?',["# line one\n# line two","# line one\nline two","// line one\n// line two","line one # line two"],0,'Every comment line needs its own hashtag.','Put **#** at the start of **each** line.'),
+Q(2,'tf','"""\nI am a note.\nI have two lines!\n"""','True or False: triple quotes `""" """` can hold a note across many lines (we call it a docstring).',TFO,0,'Look at the code above.','**True!** Triple quotes can hold many lines.'),
+Q(2,'mc','# a = 100\na = 5\nprint(a)','What does Python print?',["100","5","105","Error"],1,'Python skips the line that starts with #.','The first line is a comment. So a is **5**.'),
+Q(2,'mc','name = "Esse"\nprint(type(name))\nname = 12\nprint(type(name))','What TWO lines does Python print?',["<class 'str'>\n<class 'int'>","<class 'int'>\n<class 'int'>","<class 'str'>\n<class 'str'>","<class 'int'>\n<class 'str'>"],0,'First name holds text, then it holds a number.','First **str**, then the box changed to 12, so **int**.'),
+Q(2,'mc','a = 30\nb = 40\nprint(b)\na = 50\nprint(a)','What TWO lines does Python print?',["40\n50","30\n50","40\n30","30\n40"],0,'Follow line by line. Does changing a touch b?','b stays 40. a changes to 50. Prints **40** then **50**.'),
+Q(2,'mc','Score = 5\nprint(score)','Python shows an error. Which fix works?',["Write print(Score) with a big S","Write print(SCORE)","Write print(score) again","Add spaces: print( score )"],0,'The names must match letter by letter.','Names must match **exactly**, big and small letters too.'),
+/* LEVEL 3 */
+Q(3,'in','a = 1\nb = 2\na = b\nprint(a, b)','What does Python print? (type the two numbers with a space)',null,'2 2','`a = b` means: put what is in b INTO a.','a becomes 2, b stays 2. So **2 2**.'),
+Q(3,'mc','x = 4\nprint(type(x + 1.5))','What does Python print?',["<class 'int'>","<class 'float'>","<class 'str'>","5.5"],1,'What is 4 + 1.5? Does the answer have a dot?','4 + 1.5 = 5.5, which has a dot, so it is a **float**.'),
+Q(3,'mc','x = 10\nx = "ten"\nprint(type(x))','What does Python print?',["<class 'int'>","<class 'str'>","<class 'float'>","Error"],1,'What is in x at the very end?','A box can change its kind! The last value is text, so **str**.'),
+Q(3,'mc','a = 5\nb = a\nb = b + 1\nprint(a, b)','What does Python print?',["5 6","6 6","5 5","6 5"],0,'b has its own copy. Only b gets +1.','a stays **5**. b becomes 5 + 1 = **6**.'),
+Q(3,'mc','# print("Hi")\nprint("Bye")\n"""\nprint("Oops")\n"""','What does Python print?',["Bye","Hi\nBye","Bye\nOops","Hi\nBye\nOops"],0,'Hashtag line is skipped. Triple-quote note is skipped too.','Only **Bye** runs. The other two are notes.'),
+Q(3,'mc','msg = "Hi"\nMsg = "Bye"\nprint(msg, Msg)','What does Python print?',["Hi Bye","Bye Bye","Hi Hi","Error"],0,'Two different boxes!','msg = Hi, Msg = Bye. Prints **Hi Bye**.'),
+Q(3,'in','x = 2\nx = x * 3\nx = x + 1\nprint(x)','What number does Python print? (type it)',null,'7','Go line by line: 2, then ?, then ?','2 → 2 × 3 = 6 → 6 + 1 = **7**.'),
+Q(3,'mc','a = 3\nb = 4\nc = a\na = b\nb = c\nprint(a, b)','What does Python print?',["4 3","3 4","4 4","3 3"],0,'Write the boxes after each line. c is a helper box!','c saved the old 3. So a = 4 and b = 3. It is a **swap**! 🔁'),
+Q(3,'tf','print(type(7))\nprint(type("7"))','True or False: both lines print the SAME thing.',TFO,1,'One has quotes, one does not.','**False!** First is int, second is str.'),
+Q(3,'mc','','Which name is **legal** AND a **different** variable from `Age`?',["age","2age","my age","Age"],0,'Legal = no number first, no spaces. Different = not exactly the same letters.','`age` (small a) is legal and different from `Age` (big A).')
+];
+const LV=[{n:1,t:'Warm-up',i:'🌱',c:'#2FB36B'},{n:2,t:'Thinker',i:'🧠',c:'#3D8BFD'},{n:3,t:'Brain Boss',i:'🔥',c:'#F25C5C'}];
+const st=store.get('esse_l3_q',{});QS.forEach((q,i)=>q.id=i);
+let cur=0,orders={};
+const levelOf=lv=>QS.filter(q=>q.lv===lv);
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9.]/g,'')}
+function renderQ(){
+ const q=QS[cur],c=LV[q.lv-1],S=st[q.id]||{};
+ const stars=QS.filter(x=>st[x.id]&&st[x.id].star).length,solved=QS.filter(x=>st[x.id]&&st[x.id].done).length;
+ $('#qscore').textContent=`⭐ Stars: ${stars} / 30   •   ✅ Solved: ${solved} / 30`;$('#bdq').textContent=solved+'/30';
+ $('#qlv').innerHTML=LV.map(l=>{const L=levelOf(l.n),d=L.filter(x=>st[x.id]&&st[x.id].done).length;return `<button role="tab" data-l="${l.n}" aria-selected="${l.n===q.lv}" style="--c:${l.c}"><b>${l.i} Level ${l.n}</b>${l.t}<br>${d}/10</button>`}).join('');
+ $('#qlv').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=levelOf(+b.dataset.l)[0].id;renderQ()});
+ $('#qdots').innerHTML=levelOf(q.lv).map((x,i)=>{const s=st[x.id]||{};return `<button class="${s.done?(s.star?'star':'done'):''} ${x.id===cur?'cur':''}" style="--c:${c.c}" data-i="${x.id}">${i+1}</button>`}).join('');
+ $('#qdots').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;renderQ()});
+ const card=$('#qcard');card.style.setProperty('--c',c.c);
+ const kind=q.k==='mc'?'Pick one':q.k==='tf'?'True or False':'Type your answer';
+ let h=`<span class="kind">${c.i} Level ${q.lv} • Question ${q.id-levelOf(q.lv)[0].id+1} • ${kind}</span>`;
+ if(q.code)h+=`<pre class="code">${hl(q.code)}</pre>`;
+ h+=`<div class="qt">${md(q.q)}</div>`;
+ if(q.k==='in')h+=`<div class="inp"><input id="qin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here..." ${S.done?'disabled':''}><button class="btn" id="qchk" style="--c:${c.c};margin:0" ${S.done?'disabled':''}>Check ✔</button></div>`;
+ else h+=`<div class="opts" id="qo"></div>`;
+ h+=`<div class="fb" id="qfb"></div><div id="qnav"></div>`;card.innerHTML=h;
+ const fb=$('#qfb');
+ const showOk=()=>{fb.className='fb ok';fb.innerHTML=`🎉 ${S.star?'Perfect, first try! ⭐':'Correct!'}<small>${md(q.e)}</small>`;
+  const last=QS.every(x=>st[x.id]&&st[x.id].done);const nx=cur<QS.length-1;
+  $('#qnav').innerHTML=nx?`<button class="btn" style="--c:${c.c}" id="qnx">Next question ➜</button>`:'';
+  if(nx)$('#qnx').onclick=()=>{cur++;renderQ()};
+  $('#qwin').hidden=!last};
+ const wrong=()=>{(st[q.id]=st[q.id]||{}).tries=((st[q.id]||{}).tries||0)+1;store.set('esse_l3_q',st);fb.className='fb no';fb.innerHTML=`Not yet, try again! 💪<small>Hint: ${md(q.h)}</small>`;sfx.bad()};
+ const right=()=>{const s=st[q.id]=st[q.id]||{};s.star=!(s.tries>0);s.done=true;store.set('esse_l3_q',st);sfx.ok();S.done=true;S.star=s.star;renderQ()};
+ if(q.k==='in'){
+  const inp=$('#qin'),go_=()=>{if(!inp.value.trim())return;norm(inp.value)===norm(q.a)?right():wrong()};
+  $('#qchk')&&($('#qchk').onclick=go_);inp.onkeydown=e=>{if(e.key==='Enter')go_()};
+  if(S.done){inp.value=q.a}else setTimeout(()=>inp.focus({preventScroll:true}),50);
+ }else{
+  const ord=orders[q.id]||(orders[q.id]=q.k==='tf'?[0,1]:shuffle([0,1,2,3]));
+  ord.forEach((oi,pos)=>{const b=document.createElement('button');b.className='opt'+(q.k==='tf'?' tf':'');
+   b.innerHTML=(q.k==='tf'?'':`<span class="ab">${'ABCD'[pos]}</span>`)+'<span class="ot"></span>';b.lastChild.textContent=q.o[oi];
+   if(S.done){b.disabled=true;if(oi===q.a)b.classList.add('good')}
+   b.onclick=()=>{if(oi===q.a){b.classList.add('good');right()}else{b.classList.add('bad');b.disabled=true;wrong()}};$('#qo').appendChild(b)});
+ }
+ if(S.done)showOk();else $('#qwin').hidden=!QS.every(x=>st[x.id]&&st[x.id].done);
+}
+renderQ();
+
+/* ---------- GAME (15 stages: pick answers + type code) ---------- */
+sfx.over=()=>{[420,350,280,190].forEach((f,i)=>tone(f,.32,'sawtooth',i*.22,.14))};
+sfx.tick=()=>tone(950,.05,'square',0,.06);
+const GQ=(c,q,o,h,e)=>({k:'mc',c,q,o,h,e});                       // o[0] is the correct answer (shuffled on screen)
+const GI=(c,q,a,h,e,ph)=>({k:'in',c,q,a:Array.isArray(a)?a:[a],h,e,ph}); // typed answer
+const WORLDS=[
+ {name:'Whispering Forest',icon:'🌲',cloud:'☁️',foes:[['🐛','Bug Larva'],['🐌','Slow Snail']],boss:['🐻','Bug Bear'],deco:['🌲','🌳','🍄','🌼'],
+  qs:[GQ('x = 8\nprint(type(x))','What does it print?',["<class 'int'>","<class 'float'>","<class 'str'>","8"],'Whole number, no dot, no quotes.','8 is a whole number: **int**.'),
+      GI('a = 20\n____(a)','Python must SHOW what is in `a`. Type the missing function name.','print','It is the function that shows things on the screen.','`print()` shows things on the screen.','function name'),
+      GI('','Write the line that makes a variable called `score` hold the number 10.','score = 10','Name, then =, then the value.','`score = 10` puts 10 in the box named score.','type the full line')]},
+ {name:'Crystal Cave',icon:'💎',cloud:'✨',foes:[['🦇','Code Bat'],['🕷️','Typo Spider']],boss:['🐍','Snake King'],deco:['💎','🔮','🪨','✨'],
+  qs:[GQ('','Which is a LEGAL variable name?',["my_score","my score","3score","my-score"],'No spaces, no dashes, no number first.','Letters, numbers and **_** are fine: `my_score`.'),
+      GI('__ I am a note, Python skips me!\nprint("Hi")','Type the ONE symbol that starts a one-line comment.','#','It is the hashtag key.','**#** starts a comment. Python skips that line.','one symbol'),
+      GI('','Write the full line that prints the word Hello.','print("Hello")','print, brackets, and quotes around Hello.','`print("Hello")` shows Hello. Quotes mean it is text.','type the full line')]},
+ {name:'Lava Volcano',icon:'🌋',cloud:'🔥',foes:[['🔥','Fire Sprite'],['👹','Logic Ogre']],boss:['🦖','Lava Rex'],deco:['🌋','🔥','🪨','💥'],
+  qs:[GQ('x = 3\nx = x + 2\nprint(x)','What does it print?',["5","3","2","32"],'Old x is 3. Add 2.','3 + 2 = **5**.'),
+      GI('n = 2.0\nprint(____(n))','Fill the blank so Python tells us the KIND of data inside `n`.','type','The detective function! 4 letters.','`type(n)` tells the kind of data: float.','function name'),
+      GQ('a = 4\nb = a\na = 9\nprint(b)','What does it print?',["4","9","13","Error"],'b copied a before a changed.','b kept its copy: **4**.')]},
+ {name:'Sky Castle',icon:'🏰',cloud:'☁️',foes:[['👻','Ghost Glitch'],['🤖','Robo Bug']],boss:['🐉','Dragon of Bugs'],deco:['🏰','☁️','⭐','🌈'],
+  qs:[GI('x = 10\nx = "ten"\nprint(type(x))','What kind does Python show? Type only one word: int, float or str.',['str',"<class 'str'>"],'What is the LAST thing put in x?','The last value is text: **str**.','int, float or str'),
+      GQ('score = 5\nScore = score + 1\nprint(score, Score)','What does it print?',["5 6","6 6","5 5","6 5"],'score and Score are different boxes.','score = 5, Score = 5 + 1 = 6: **5 6**.'),
+      GI('a = 2\nb = a\nb = b * 5\na = a + b\nprint(a, b)','What does it print? Type the two numbers with a space.','12 10','Do b first: 2 × 5. Then a + b.','b = 10, then a = 2 + 10 = 12: **12 10**.','two numbers')]},
+ {name:'Space Station',icon:'🚀',cloud:'⭐',foes:[['🛸','Alien Drone'],['👽','Glitch Alien']],boss:['🤖','Mega Bug Bot'],deco:['🪐','🛰️','⭐','🌙'],
+  qs:[GI('Score = 5\nprint(score)','Python shows an error! Type the corrected print line.','print(Score)','Names must match letter by letter, big and small!','`print(Score)` matches the name exactly.','type the full line'),
+      GQ('# a = 100\n"""\na = 200\n"""\na = 300\nprint(a)','What does it print?',["300","100","200","Error"],'Two notes, one real line.','Both top parts are notes. a is **300**.'),
+      GI('a = 3\nb = 4\nc = a\na = b\nb = c\nprint(a, b)','What does it print? Type the two numbers with a space.','4 3','c saves the old a. Write the boxes after every line!','It is a swap: **4 3**.','two numbers')]}
+];
+const PRAISE=['Boom! 💥','Awesome!','Python wizard! 🧙','Nailed it!','Brain power! 🧠','Superstar! 🌟'];
+const TOTAL=15,MAXH=3;
+const g={s:0,hearts:MAXH,score:0,combo:0,mist:0,locked:false,stars:[],tm:null,t0:0,limit:20,lastSec:99};
+const gm=$('#gm'),ov=$('#ov');
+const best=()=>store.get('esse_l3_best2',0);
+const W_=()=>WORLDS[g.s/3|0],IN=()=>g.s%3;
+const lim=q=>{const n=q.c?q.c.split('\n').length:1;return (n>=5?35:n>=3?25:20)+(q.k==='in'?15:0)};
+const setBest=()=>{const b=$('#bdg');if(b)b.textContent='🏆 '+best()};
+function hud(){const w=W_();$('#hWorld').textContent=`${w.icon} Stage ${g.s+1}/${TOTAL} · ${w.name}`;
+ $('#hHearts').textContent='❤️'.repeat(g.hearts)+'🖤'.repeat(MAXH-g.hearts);$('#hScore').textContent=g.score;
+ $('#hCombo').textContent=g.combo>1?`🔥 x${g.combo}`:'🔥 combo';
+ $('#pg').innerHTML=Array.from({length:TOTAL},(_,i)=>`<i class="${i%3===2?'boss':''} ${i<g.s?'on':''} ${i===g.s?'cur':''}"></i>`).join('');}
+$('#mute').onclick=e=>{muted=!muted;e.target.textContent=muted?'🔇':'🔊'};
+function panel(h){ov.style.display='grid';ov.innerHTML=`<div class="panel">${h}</div>`}
+function closePanel(){ov.style.display='none';ov.innerHTML=''}
+function stopTimer(){clearInterval(g.tm);g.tm=null}
+function newGame(){stopTimer();g.s=0;g.hearts=MAXH;g.score=0;g.combo=0;g.mist=0;g.stars=[];g.locked=false;startWorld(0)}
+function startScreen(){stopTimer();gm.className='gm';g.s=0;g.hearts=MAXH;g.score=0;g.combo=0;g.stars=[];hud();setBest();
+ panel(`<div class="big">🦸</div><h2>Python Hero Quest</h2>
+ <p>Hi <b>Esse</b>! <b>15 stages</b>, 5 worlds and 5 big bosses 🐛👑</p>
+ <p>👀 Some stages: <b>pick</b> the right answer.<br>⌨️ Some stages: <b>type the code</b> yourself!<br>(Be careful: big and small letters matter!)</p>
+ <p>⏱ Every stage has a countdown.<br><b>Time's up = GAME OVER</b>, start again from Stage 1!<br>❤️ You also have 3 hearts. A wrong answer costs 1.</p>
+ <p>🏆 Best score: <b>${best()}</b></p><button class="gnext" id="go">Start Quest ▶</button>`);
+ $('#go').onclick=()=>{tone(440,.1);newGame()}}
+function scene(w){gm.className='gm w'+w;const ar=$('#arena');ar.querySelectorAll('.cloud,.deco').forEach(x=>x.remove());
+ const W=WORLDS[w];
+ for(let i=0;i<3;i++){const c=document.createElement('span');c.className='cloud';c.textContent=W.cloud;c.style.top=(10+i*28)+'px';c.style.animationDuration=(24+i*9)+'s';c.style.animationDelay=(-i*8)+'s';ar.insertBefore(c,ar.firstChild)}
+ for(let i=0;i<7;i++){const d=document.createElement('span');d.className='deco';d.textContent=W.deco[i%W.deco.length];d.style.left=(i*14+Math.random()*6)+'%';d.style.fontSize=(34+Math.random()*30)+'px';d.style.bottom=(40+Math.random()*10)+'px';ar.insertBefore(d,$('#hero'))}}
+function startWorld(w){stopTimer();g.mist=0;scene(w);hud();
+ panel(`<div class="big">${WORLDS[w].icon}</div><h2>World ${w+1} of 5</h2><p style="font-size:24px"><b>${WORLDS[w].name}</b></p><p>Beat 2 small bugs, then the boss <b>${WORLDS[w].boss[0]} ${WORLDS[w].boss[1]}</b>!</p><button class="gnext" id="go">Let's go! ⚔️</button>`);
+ $('#go').onclick=()=>{closePanel();loadQ()}}
+function foeInfo(){const W=W_(),i=IN();return i<2?{e:W.foes[i][0],n:W.foes[i][1],boss:0}:{e:W.boss[0],n:W.boss[1],boss:1}}
+const nn=s=>s.replace(/[\s,]+/g,'').replace(/'/g,'"');
+function loadQ(){const q=W_().qs[IN()],f=foeInfo();g.q=q;g.locked=false;hud();
+ const fw=$('#foew');fw.className='foew'+(f.boss?' boss':'');void fw.offsetWidth;fw.classList.add('enter');
+ $('#foe').textContent=f.e;$('#foeName').textContent=(f.boss?'👑 ':'')+f.n;$('#hpbar').style.width='100%';
+ $('#gCode').style.display=q.c?'block':'none';$('#gCode').innerHTML=hl(q.c);
+ $('#gQ').innerHTML=`<span class="gk ${q.k}">${q.k==='in'?'⌨️ TYPE THE CODE':'👀 PICK THE ANSWER'}</span>`+md(q.q);
+ $('#gFb').innerHTML='';$('#gNext').hidden=true;
+ const box=$('#gOpts');box.innerHTML='';box.classList.toggle('typing',q.k==='in');
+ if(q.k==='in'){
+  box.innerHTML=`<div class="ginp"><span class="pr">&gt;&gt;&gt;</span><input id="gin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(q.ph||'type here...')}"><button class="gcast" id="gcast">Cast ⚡</button></div>`;
+  const inp=$('#gin');
+  const sub=()=>{if(g.locked)return;const v=inp.value;if(!v.trim())return;
+   const exact=q.a.some(a=>nn(a)===nn(v)),loose=!exact&&q.a.some(a=>nn(a).toLowerCase()===nn(v).toLowerCase());
+   if(exact){inp.disabled=true;inp.classList.add('good');$('#gcast').disabled=true;hit()}
+   else{inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');miss(loose?'Almost! Check your BIG and small letters. Python is case-sensitive! 🔠':q.h);inp.select()}};
+  $('#gcast').onclick=sub;inp.onkeydown=e=>{if(e.key==='Enter')sub()};setTimeout(()=>inp.focus({preventScroll:true}),450);
+ }else{
+  shuffle(q.o.map((t,i)=>({t,ok:i===0}))).forEach((o,pos)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="ab">${'ABCD'[pos]}</span><span class="ot"></span>`;b.lastChild.textContent=o.t;
+   b.onclick=()=>{if(g.locked)return;if(o.ok){b.classList.add('good');hit()}else{b.classList.add('bad');b.disabled=true;miss(g.q.h)}};box.appendChild(b)});
+ }
+ startTimer(q)}
+function startTimer(q){stopTimer();g.limit=lim(q);g.t0=performance.now();g.lastSec=99;const bar=$('#tbar'),lb=$('#tlbl'),tm=$('.tmr');tm.classList.remove('low');
+ const tick=()=>{const left=g.limit-(performance.now()-g.t0)/1000;
+  if(left<=0){bar.style.width='0%';lb.textContent='⏱ 0s';if(!g.locked)over('time');return}
+  bar.style.width=(left/g.limit*100)+'%';const sec=Math.ceil(left);lb.textContent='⏱ '+sec+'s';
+  tm.classList.toggle('low',left<=5);if(left<=5&&sec!==g.lastSec){g.lastSec=sec;sfx.tick()}};
+ tick();g.tm=setInterval(tick,100)}
+function fly(from,to,ch,dur=450){const ar=$('#arena'),a=ar.getBoundingClientRect(),f=from.getBoundingClientRect(),t=to.getBoundingClientRect();
+ const s=document.createElement('span');s.className='fx';s.textContent=ch;s.style.left=(f.left-a.left+f.width/2-20)+'px';s.style.top=(f.top-a.top+f.height/3)+'px';ar.appendChild(s);
+ const dx=t.left-f.left;s.animate([{transform:'translateX(0) scale(.6) rotate(0)'},{transform:`translateX(${dx}px) scale(1.4) rotate(360deg)`}],{duration:dur,easing:'ease-in'}).onfinish=()=>s.remove()}
+function confetti(n=40){const em=['🎉','⭐','✨','🎊','💎','🪙'];for(let i=0;i<n;i++){const c=document.createElement('span');c.className='conf';c.textContent=em[i%em.length];c.style.left=Math.random()*100+'%';gm.appendChild(c);
+ c.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${gm.offsetHeight+60}px) rotate(${Math.random()*720}deg)`,opacity:.9}],{duration:1600+Math.random()*1600,delay:Math.random()*500,easing:'ease-in'}).onfinish=()=>c.remove()}}
+function miss(hint){g.hearts--;g.combo=0;g.mist++;sfx.bad();hud();
+ const h=$('#hero');h.classList.remove('hurt');void h.offsetWidth;h.classList.add('hurt');fly($('#foe'),h,'💢',350);
+ if(g.hearts<=0){over('hearts');return}
+ $('#gFb').innerHTML=`❌ Oops! Think again.<small>💡 ${md(hint)}</small>`}
+function hit(){if(g.locked)return;g.locked=true;stopTimer();document.querySelectorAll('#gOpts .opt').forEach(b=>b.disabled=true);
+ const left=Math.max(0,g.limit-(performance.now()-g.t0)/1000);
+ const bonus=Math.round(50*left/g.limit);g.combo++;const cb=Math.min(50,(g.combo-1)*10);const typed=g.q.k==='in'?30:0;const gain=100+bonus+cb+typed;g.score+=gain;
+ sfx.ok();const h=$('#hero');h.classList.remove('lunge');void h.offsetWidth;h.classList.add('lunge');fly(h,$('#foe'),'✨');
+ setTimeout(()=>{sfx.hit();const fw=$('#foew');$('#hpbar').style.width='0%';fw.classList.remove('hit');void fw.offsetWidth;fw.classList.add('hit');
+  setTimeout(()=>{fw.classList.remove('hit');fw.classList.add('die')},350);hud()},430);
+ $('#gFb').innerHTML=`✅ ${PRAISE[Math.random()*PRAISE.length|0]} <b>+${gain}</b> <small>⚡ speed +${bonus}${cb?'  🔥 combo +'+cb:''}${typed?'  ⌨️ typing +30':''}<br>${md(g.q.e)}</small>`;
+ const nb=$('#gNext');nb.hidden=false;nb.textContent=IN()===2?'Defeat the boss! 💥':'Next ▶';nb.onclick=next;setTimeout(()=>nb.focus({preventScroll:true}),500)}
+function next(){$('#gNext').hidden=true;if(IN()<2){g.s++;loadQ()}else worldDone()}
+function worldDone(){const s=g.mist===0?3:g.mist<=1?2:1;g.stars.push(s);sfx.win();confetti();const bonus=g.hearts<MAXH;if(bonus)g.hearts++;hud();
+ const last=g.s===TOTAL-1;
+ panel(`<div class="big">🎁</div><h2>${W_().boss[1]} defeated!</h2><div class="starrow">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div><p>${s===3?'PERFECT world, zero mistakes!':s===2?'Great job!':'You made it! Practice makes perfect.'}</p><p>${bonus?'Treasure chest: <b>+1 ❤️</b>':'Hearts are full!'}</p><button class="gnext" id="go">${last?'See my results 🏆':'Next world ➜'}</button>`);
+ $('#go').onclick=()=>{if(last)finish();else{g.s++;startWorld(g.s/3|0)}}}
+function over(kind){g.locked=true;stopTimer();sfx.over();gm.classList.remove('shake');void gm.offsetWidth;gm.classList.add('shake');
+ const t=kind==='time';
+ panel(`<div class="big">${t?'⏰':'😵'}</div><h2 style="color:#ff8a8a">${t?"TIME'S UP!":'GAME OVER!'}</h2>
+ <p style="font-size:22px">${t?'The bug ate your answer! 🐛':'The bugs got all your hearts! 💔'}</p>
+ <p>You reached <b>Stage ${g.s+1} of ${TOTAL}</b> with <b>${g.score}</b> points.</p><p>Don't worry, every great coder gets bugs. Let's start again from Stage 1!</p>
+ <button class="gnext" id="go">Start again 🔁</button>`);
+ $('#go').onclick=()=>{tone(440,.1);newGame()}}
+function finish(){confetti(80);const max=3000+9*30,pc=g.score/max,rank=pc>=.8?['Python Legend','🏆']:pc>=.6?['Code Master','🥇']:pc>=.4?['Python Hero','🦸']:['Bug Hunter','🔎'];
+ const nb=g.score>best();if(nb)store.set('esse_l3_best2',g.score);setBest();const tot=g.stars.reduce((a,b)=>a+b,0);
+ panel(`<div class="big">${rank[1]}</div><h2>${rank[0]}!</h2><p style="font-size:26px">Score: <b>${g.score}</b> ${nb?'🎉 New best!':''}</p><div class="starrow" style="font-size:32px">⭐ ${tot} / 15</div><p>You beat all 15 stages and 5 bosses, Esse! Amazing logic thinking! 🧠</p><button class="gnext" id="go">Play again 🔁</button>`);
+ $('#go').onclick=startScreen}
+startScreen();
+</script>
+</body>
+</html>

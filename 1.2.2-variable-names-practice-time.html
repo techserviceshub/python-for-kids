@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Variable Names: Practice Time!</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{--bg:#EAF4FF;--card:#fff;--ink:#1F2A44;--mut:#5B6785;--line:#D5E3F7;--ok:#2FB36B;--no:#F25C5C;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}}
+:root[data-theme="dark"]{--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3,button,.lvl{font-family:Fredoka,Nunito,system-ui,sans-serif}
+code{font:500 .95em Menlo,Consolas,monospace;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:8px;padding:1px 8px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 50px}
+.hero{text-align:center}.hero h1{font-size:clamp(30px,7vw,50px);margin:6px 0}.mas{font-size:60px}
+.box{background:var(--card);border-radius:22px;border:3px solid var(--line);padding:18px;margin:14px 0}
+.mission{border-color:#FF8A3D}.mission h2{margin:0 0 8px;color:#FF8A3D}
+.mission ol{margin:0;padding-left:22px}.mission li{margin:6px 0}
+details{margin-top:10px}summary{cursor:pointer;font-weight:700}
+.qh{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;font:700 18px Fredoka,sans-serif}
+.lvl{color:#fff;border-radius:999px;padding:2px 14px}
+.bar{height:12px;border-radius:9px;background:var(--line);margin:10px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3D8BFD,#8B5CF6);transition:width .5s}
+.kind{display:inline-block;font:700 15px Fredoka,sans-serif;border-radius:10px;padding:2px 10px;background:var(--line);margin-bottom:6px}
+.qt{font-size:25px;margin:0 0 14px;line-height:1.35}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;font-size:20px;font-weight:500;cursor:pointer}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:#3D8BFD}
+.opt code{background:none;font-size:1.1em;padding:0}
+.opt.good{background:var(--ok);border-color:var(--ok);color:#fff}.opt.bad{background:var(--no);border-color:var(--no);color:#fff;animation:shk .4s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.inp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:22px}
+.inp input{flex:1;min-width:170px;font:500 22px Menlo,Consolas,monospace;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:4px solid #FFC933;outline-offset:2px}
+.pre{background:#14203B;color:#E8EEFF;border-radius:12px;padding:8px 14px;margin-top:10px;font:500 20px Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.btn{border:0;border-radius:14px;padding:10px 20px;font-size:18px;font-weight:700;cursor:pointer;color:#fff;background:#3D8BFD}
+.btn.alt{background:#8B5CF6}
+.fb{margin-top:14px;border-radius:16px;padding:12px 16px;background:color-mix(in srgb,#3D8BFD 12%,var(--card))}
+.fb.g{background:color-mix(in srgb,var(--ok) 22%,var(--card))}.fb.b{background:color-mix(in srgb,var(--no) 18%,var(--card))}
+.fb .btn{margin:10px 8px 0 0}
+.res{text-align:center}.res .big{font:700 64px Fredoka,sans-serif}
+.miss{text-align:left;margin:14px auto;max-width:600px;padding:0;list-style:none}
+.miss li{background:color-mix(in srgb,var(--no) 12%,var(--card));border-radius:12px;padding:8px 14px;margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+/* ===== premium shell + vertical tabs ===== */
+.shell{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:276px minmax(0,1fr);gap:24px;align-items:start}
+.main{min-width:0;max-width:900px}
+.side{position:sticky;top:16px;border-radius:30px;padding:18px 14px;color:#fff;background:radial-gradient(120% 70% at 0% 0%,rgba(139,92,246,.55),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(61,139,253,.35),transparent 60%),linear-gradient(170deg,#141a3d,#1e1456);box-shadow:0 20px 54px rgba(20,10,80,.42),inset 0 0 0 1.5px rgba(255,255,255,.13)}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 8px 16px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:16px}
+.brand .mas{font-size:46px}.brand b{font:700 22px Fredoka;display:block;line-height:1.1}.brand small{color:#b9c4ff;font-size:14px}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.nv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:rgba(255,255,255,.06);color:#e9edff;border-radius:20px;padding:11px 12px;cursor:pointer;transition:.25s}
+.nv .ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.1);transition:.25s}
+.nv .tx b{display:block;font:700 18px Fredoka;line-height:1.15}.nv .tx small{display:block;font:500 13px Nunito;opacity:.75}
+.nv em{margin-left:auto;font:700 13px Fredoka;font-style:normal;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.nv:hover{background:rgba(255,255,255,.13);transform:translateX(3px)}
+.nv[aria-selected="true"]{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));border-color:rgba(255,255,255,.55);box-shadow:0 12px 28px color-mix(in srgb,var(--c) 55%,transparent);transform:translateX(7px)}
+.nv[aria-selected="true"] .ic{background:rgba(255,255,255,.26);transform:scale(1.08) rotate(-5deg)}
+.sidenote{margin-top:16px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.08);font-size:14px;color:#cfd8ff;line-height:1.45}
+.main .hero{text-align:left;padding:6px 0 4px}.main .hero h1{font-size:clamp(28px,4.6vw,44px)}
+section[hidden]{display:none}
+@media(max-width:900px){.shell{display:block;padding:8px}.side{top:6px;z-index:40;padding:8px;border-radius:22px;margin-bottom:12px}.brand,.sidenote{display:none}.tabs{flex-direction:row;overflow-x:auto}.nv{flex:1 0 auto;width:auto;padding:7px 10px}.nv .tx small,.nv em{display:none}.nv .ic{width:36px;height:36px;font-size:20px}.nv[aria-selected="true"],.nv:hover{transform:none}}
+/* ===== Name Repair Shop ===== */
+.gm{position:relative;overflow:hidden;border-radius:26px;border:3px solid var(--line);background:var(--card);padding:14px}
+.gh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font:700 18px Fredoka}
+.gh span{background:var(--bg);border-radius:999px;padding:3px 12px}
+.tm{height:12px;border-radius:9px;background:var(--line);margin:10px 0;overflow:hidden}.tm i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2FB36B,#FFC933,#F25C5C);background-size:300% 100%;transition:width .25s linear}
+.bench{position:relative;border-radius:20px;padding:16px;background:linear-gradient(160deg,#7a5230,#4b2f17);color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.12)}
+.bench .tag{font:700 15px Fredoka;opacity:.85}
+.nm{min-height:70px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:10px;border-radius:14px;background:rgba(0,0,0,.28)}
+.ch{font:700 26px Menlo,Consolas,monospace;min-width:38px;height:46px;border-radius:10px;background:#FFF3D6;color:#3b2410;border:0;cursor:pointer;box-shadow:0 4px 0 #c79a52;transition:.15s}
+.ch:hover{transform:translateY(-3px);background:#ffd7d7}
+.ch.bd{background:#ffb3b3}
+.pop{animation:pop .3s}@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tl{border:0;border-radius:12px;padding:8px 14px;font-size:16px;font-weight:700;cursor:pointer;color:#fff;background:#8B5CF6}
+.tl.o{background:#FF8A3D}.tl.r{background:#6b7280}
+.kp{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.kp button{font:700 18px Menlo,Consolas,monospace;width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.kp button:hover{border-color:#3D8BFD;transform:translateY(-2px)}
+.mach{margin-top:12px;border-radius:20px;padding:14px;text-align:center;background:linear-gradient(160deg,#24315f,#141a3d);color:#fff}
+.go{border:0;border-radius:18px;padding:14px 30px;font:700 28px Fredoka;color:#fff;cursor:pointer;background:linear-gradient(135deg,#FF8A3D,#E0559B);box-shadow:0 8px 0 #9b3466,0 14px 24px rgba(224,85,155,.4);transition:.1s}
+.go:active{transform:translateY(5px);box-shadow:0 3px 0 #9b3466}
+.msg{min-height:30px;margin-top:10px;font:700 19px Fredoka}
+.mach.run .gear{animation:spin .6s linear infinite}.gear{display:inline-block;font-size:34px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mach.ok{box-shadow:0 0 0 4px #2FB36B,0 0 30px #2FB36B}.mach.no{box-shadow:0 0 0 4px #F25C5C;animation:shk .4s}
+.shake{animation:shk .4s}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx b{position:absolute;font-size:24px;animation:fly 1.1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.ov{position:absolute;inset:0;background:rgba(10,15,40,.88);color:#fff;display:grid;place-content:center;text-align:center;padding:20px;z-index:5;border-radius:23px}
+.ov h2{font-size:40px;margin:0}.ov[hidden]{display:none}
+.mt{float:right;border:0;background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:18px}
+</style></head><body><div class="shell">
+<aside class="side">
+ <div class="brand"><span class="mas">🧩</span><div><b>Name Lab</b><small>Esse • Variable names</small></div></div>
+ <nav class="tabs" role="tablist">
+  <button class="nv" role="tab" aria-selected="true" data-t="mis" style="--c:#FF8A3D"><span class="ic">🎯</span><span class="tx"><b>Mission</b><small>rules &amp; goals</small></span><em>Start</em></button>
+  <button class="nv" role="tab" aria-selected="false" data-t="pra" style="--c:#3D8BFD"><span class="ic">📝</span><span class="tx"><b>Practice</b><small>7 levels</small></span><em id="bdp">0/0</em></button>
+  <button class="nv" role="tab" aria-selected="false" data-t="game" style="--c:#8B5CF6"><span class="ic">🎮</span><span class="tx"><b>Game</b><small>Name Repair Shop</small></span><em id="bdg">🏆 0</em></button>
+ </nav>
+ <div class="sidenote">💡 Tip: letters, numbers and _ only. Never start with a number!</div>
+</aside>
+<main class="main">
+<section id="mis"><header class="hero"><div class="mas">🧩</div><h1>Variable Names: Practice Time!</h1></header><div class="box mission"><h2>🎯 Your mission, Esse!</h2>
+<ol>
+<li>Read each question slowly. Some questions are <b>🔘 Multiple choice</b>: tap the answer you think is right.</li>
+<li>Some are <b>✍️ Create your own</b>: <u>type</u> a variable name in the box and press <b>Check</b>. Python’s Name Gate will tell you if it is allowed!</li>
+<li>If you are wrong, don’t worry. Read the hint and try again. Mistakes help us learn!</li>
+<li>Get a ⭐ star when you are right on the <b>first try</b>. Let’s collect them all!</li></ol>
+<details><summary>📜 Need a reminder? Open the 5 name rules</summary>
+<ol><li>Start with a letter or _ (never a number)</li><li>No spaces (use _ instead)</li><li>Only letters, numbers and _ (no - ! $ @ .)</li><li>Not a Python keyword (like for, if, class)</li><li>Capital letters matter: <code>age</code> and <code>Age</code> are different</li></ol></details></div>
+</section>
+<section id="pra" hidden><div class="box" id="qz"></div></section>
+<section id="game" hidden><div class="hero"><h1>🔧 Name Repair Shop</h1><p>Fix each broken name so Python says YES! Tap a tile to remove it.</p></div>
+<div class="gm" id="gm">
+ <div class="gh"><span id="gj">Job 1/14</span><span id="gs">⭐ 0</span><span id="gc">🔥 0</span><span id="gt">⏱ 40</span><span id="gl">❤️❤️❤️</span><button class="mt" id="gmu" aria-label="Sound on or off">🔊</button></div>
+ <div class="tm"><i id="gb"></i></div>
+ <div class="bench"><div class="tag">🛠️ Workbench: broken name</div><div class="nm" id="gn" aria-live="polite"></div>
+  <div class="tools"><button class="tl" id="tu">␣ - → _</button><button class="tl o" id="tb">⌫ Back</button><button class="tl r" id="tr">↺ Reset</button><button class="tl o" data-pre="my_">+ my_</button><button class="tl o" data-pre="the_">+ the_</button><button class="tl o" data-suf="_1">+ _1</button></div>
+  <div class="tag">Add at: <button class="tl" id="tp">the end</button></div>
+  <div class="kp" id="kp"></div></div>
+ <div class="mach" id="mc"><button class="go" id="gt2">Test it! 🔬</button><div class="msg" id="gm2">Fix the name, then press Test it!</div><span class="gear">⚙️</span></div>
+ <div class="fx" id="fx"></div>
+ <div class="ov" id="ov" hidden><div><h2 id="ot">Game over</h2><p id="op"></p><button class="go" id="ag2">Start again ↻</button></div></div>
+</div>
+</section>
+</main></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const KW='False None True and as assert break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' ');
+const chk=n=>!n?{ok:false,r:0,m:'Type a name first!'}
+:KW.includes(n)?{ok:false,r:5,m:`“${n}” is a Python keyword. Python already uses it!`}
+:/^\d/.test(n)?{ok:false,r:2,m:'A name can’t start with a number.'}
+:/\s/.test(n)?{ok:false,r:3,m:'No spaces allowed! Use _ instead.'}
+:/[^A-Za-z0-9_]/.test(n)?{ok:false,r:4,m:'Only letters, numbers and _ are allowed. Symbols like - ! $ @ . are not.'}
+:{ok:true,r:1,m:'Legal! It starts with a letter or _ and uses only letters, numbers and _.'};
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const ex=o=>o.map(n=>`<code>${esc(n)}</code> ${chk(n).ok?'✅ legal':'❌ '+esc(chk(n).m)}`).join('<br>');
+const LV=[['Pick the legal name','#3D8BFD'],['Create legal names','#FF8A3D'],['Legal or illegal?','#8B5CF6'],['Break the rules!','#E0559B'],['Fix it!','#14B8C4'],['Brain teasers','#3D8BFD'],['Real projects','#FF8A3D']];
+const Q=[];
+const mc=(lv,q,o,a,w,p={})=>{let c=o.map((x,i)=>[x,i==a]);if(!p.ns)c=sh(c);Q.push({lv,q,o:c.map(x=>x[0]),a:c.findIndex(x=>x[1]),w,code:p.code})};
+const ty=(lv,q,e,f)=>Q.push({lv,q,e,f,ty:1});
+const lp=(l,x,y)=>mc(0,'Which one is a <b>legal</b> variable name?',[l,x,y],0,ex([l,x,y]),{code:1});
+const lo=(lv,n)=>mc(2,`Is <code>${esc(n)}</code> a legal variable name?`,['✅ Legal','❌ Illegal'],chk(n).ok?0:1,ex([n]),{ns:1});
+const R=['It starts with a number','It has a space','It has a special symbol','It is a Python keyword'];
+const wy=n=>mc(3,`Why is <code>${esc(n)}</code> illegal?`,R,chk(n).r-2,ex([n]),{ns:1});
+const L=n=>chk(n).ok,bad=n=>'That name is illegal. '+chk(n).m;
+const lg=(f,m)=>n=>!L(n)?bad(n):f(n)?true:m;
+const il=(r,w)=>n=>{const c=chk(n);return c.ok?'That name is actually legal! Try to break a rule.':c.r==r?true:'It is illegal, but for a different reason. '+w};
+/* Level 1 */
+lp('my_pet','my pet','my-pet');lp('score2','2score','score$');lp('_box','5box','box!');lp('Apple','for','red apple');lp('toy_car','toy car','toy.car');lp('level_1','1_level','level 1');
+/* Level 2 */
+ty(1,'Type <b>any</b> legal variable name.','apple',lg(()=>1));
+ty(1,'Type a legal name that <b>starts with an underscore</b> ( _ ).','_hidden',lg(n=>n[0]=='_','It must start with _ !'));
+ty(1,'Type a legal name made of <b>two words joined by _</b>.','my_toy',lg(n=>/^[A-Za-z]+_[A-Za-z]+$/.test(n),'Use two words with one _ in the middle, like word_word.'));
+ty(1,'Type a legal name with a <b>number inside</b> (but not at the start!).','score2',lg(n=>/\d/.test(n),'Add a number somewhere after the first letter.'));
+ty(1,'Type a legal name that has a <b>CAPITAL letter</b>.','Dog',lg(n=>/[A-Z]/.test(n),'Use at least one capital letter.'));
+/* Level 3 */
+['age','my age','3rd','_x','while','Hello_World'].forEach(n=>lo(2,n));
+/* Level 4 */
+['4kids','my cat','top-score','if'].forEach(wy);
+ty(3,'Type a name that is illegal because it has a <b>space</b>.','my cat',il(3,'Break the SPACE rule only.'));
+ty(3,'Type a name that is illegal because it <b>starts with a number</b>.','7dogs',il(2,'It must start with a number.'));
+ty(3,'Type a name that is illegal because it has a <b>special symbol</b> like - or !','my-cat',il(4,'Use a symbol, but no spaces and don’t start with a number.'));
+ty(3,'Type a <b>Python keyword</b> (a special word Python already uses).','for',il(5,'Try a word that starts a loop or a decision, like for or if.'));
+/* Level 5 */
+mc(4,'Oh no! <code>my toy</code> is illegal. Which one fixes it?',['my_toy','my-toy','my toy!'],0,ex(['my_toy','my-toy','my toy!']),{code:1});
+mc(4,'Oh no! <code>2cool</code> is illegal. Which one fixes it?',['cool2','2-cool','2 cool'],0,ex(['cool2','2-cool','2 cool']),{code:1});
+ty(4,'<code>my best friend</code> is illegal. Type a <b>legal fix</b> that keeps the words best and friend.','best_friend',lg(n=>/best/i.test(n)&&/friend/i.test(n),'Keep both words, best and friend.'));
+ty(4,'<code>9lives</code> is illegal. Fix it and keep the word <b>lives</b>.','lives9',lg(n=>/lives/i.test(n),'Keep the word lives in your name.'));
+ty(4,'<code>class</code> is a keyword. Make a legal name that <b>contains “class”</b> but is more than just class.','my_class',lg(n=>/class/i.test(n)&&n!='class','Include the word class plus something more.'));
+/* Level 6 */
+mc(5,'Are <code>age</code> and <code>Age</code> the same variable?',['Yes, the same box','No, two different boxes'],1,'Python is case-sensitive. A capital letter makes a brand new name.',{ns:1});
+mc(5,'You wrote <code>score = 10</code>. What happens with <code>print(Score)</code>?',['It prints 10','Python says Score is not defined','It prints 0'],1,'<code>Score</code> and <code>score</code> are different names.');
+mc(5,'Which is the best name for a pet’s name?',['pet_name','PET NAME','pet-name'],0,ex(['pet_name','PET NAME','pet-name']));
+mc(5,'Can a name start with an underscore, like <code>_x</code>?',['Yes, it is legal','No, never'],0,'A name can start with a letter or _. Starting with a number is the problem.',{ns:1});
+/* Level 7 */
+ty(6,'You want a box for your <b>age</b>. Create a legal name that includes the word age.','my_age',lg(n=>/age/i.test(n),'Include the word age.'));
+ty(6,'A box for your <b>favorite color</b>. Create a legal name that includes the word color.','fav_color',lg(n=>/color/i.test(n),'Include the word color.'));
+ty(6,'Create a legal name for a toy with <b>at least 8 characters</b>.','toy_robot',lg(n=>n.length>=8,'Make it longer: 8 or more characters.'));
+
+let i=0,sc=0,st=0,done=0,tr=0,miss=[];const qz=$('#qz');
+function ren(){const q=Q[i],L=LV[q.lv];done=0;tr=0;
+qz.innerHTML=`<div class="qh"><span class="lvl" style="background:${L[1]}">Level ${q.lv+1}: ${L[0]}</span><span>${i+1} / ${Q.length}</span><span>⭐ ${sc}</span><span>🔥 ${st}</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><span class="kind">${q.ty?'✍️ Create your own':'🔘 Multiple choice'}</span><h3 class="qt">${q.q}</h3>`+(q.ty?`<div class="inp"><code>name =</code><input id="ti" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="type here" aria-label="Type a variable name"><button class="btn" id="cb">Check ✓</button></div><div class="pre" id="pv">… = 5</div>`:`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${q.code?`<code>${esc(o)}</code>`:esc(o)}</button>`).join('')}</div>`)+'<div class="fb" id="fb" hidden></div>';
+if(q.ty){const t=$('#ti');t.oninput=()=>$('#pv').textContent=(t.value||'…')+' = 5';t.focus()}}
+const nxt=l=>`<button class="btn" id="nx">${l}</button>`;
+function fin(){const p=Math.round(sc/Q.length*100),b=p>=90?['🏆','Name Master!']:p>=70?['🥇','Great job!']:p>=50?['🥈','Good try!']:['🌱','Keep growing!'];
+qz.innerHTML=`<div class="res"><div class="big">${b[0]}</div><h3 style="font-size:30px;margin:4px 0">${b[1]}</h3><p>You got <b>${sc}</b> ⭐ out of <b>${Q.length}</b> (${p}%)</p>${miss.length?`<p><b>Let’s review:</b></p><ul class="miss">${miss.map(m=>`<li>${m}</li>`).join('')}</ul>`:'<p>Not one mistake! 🎉</p>'}<button class="btn" id="ag">↻ Play again</button></div>`}
+function check(){if(done)return;const q=Q[i],n=$('#ti').value,f=$('#fb');f.hidden=false;
+ if(!n.trim()){f.className='fb b';f.innerHTML='✍️ Please write a name in the box first!';return}
+ const r=q.f(n);
+ if(r===true){done=1;$('#ti').disabled=true;if(!tr){sc++;st++}else st=0;f.className='fb g';f.innerHTML=`<b>${tr?'🎉 You got it!':st>2?`🔥 ${st} in a row!`:'🎉 Correct!'}</b><div><code>${esc(n)}</code> is a great answer. ${chk(n).ok?chk(n).m:''}</div>${nxt(i==Q.length-1?'See my results 🏆':'Next →')}`;$('#nx').focus()}
+ else{tr++;f.className='fb b';f.innerHTML=`<b>Not yet, try again!</b><div>${esc(r)}</div>`+(tr>=3?`<div>💡 Example: <code>${esc(q.e)}</code></div><button class="btn alt" id="sk">Skip →</button>`:'')}}
+qz.onclick=e=>{const id=e.target.id;
+ if(id=='ag'){i=sc=st=0;miss=[];ren();return}
+ if(id=='nx'){i++;i<Q.length?ren():fin();return}
+ if(id=='cb'){check();return}
+ if(id=='sk'){st=0;miss.push(Q[i].q.replace(/<\/?b>/g,'')+' ➜ example: <b>'+esc(Q[i].e)+'</b>');i++;i<Q.length?ren():fin();return}
+ const b=e.target.closest('.opt');if(!b||done)return;done=1;
+ const q=Q[i],ok=+b.dataset.j==q.a,o=qz.querySelectorAll('.opt');
+ o.forEach(x=>x.disabled=true);o[q.a].classList.add('good');if(!ok)b.classList.add('bad');
+ if(ok){sc++;st++}else{st=0;miss.push(q.q.replace(/<\/?b>/g,'')+' ➜ <b>'+esc(q.o[q.a])+'</b>')}
+ const f=$('#fb');f.hidden=false;f.className='fb '+(ok?'g':'b');f.innerHTML=`<b>${ok?(st>2?`🔥 ${st} in a row!`:'🎉 Correct!'):'Oops, not this time.'}</b><div>${q.w}</div>${nxt(i==Q.length-1?'See my results 🏆':'Next →')}`;$('#nx').focus()};
+qz.onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='ti')check()};
+ren();
+function badge(){const e=$('#bdp');if(e)e.textContent=Math.min(i+1,Q.length)+'/'+Q.length}
+qz.addEventListener('click',()=>setTimeout(badge,0));
+badge();
+/* ===== Name Repair Shop ===== */
+(function(){
+const G=s=>document.getElementById(s);
+const JOBS=['my score','2cats','my-pet','Score!','for','best friend','9lives','top-score','class','my cool toy','3d-cube','while','hello world!','1st_place-winner'];
+const TL=[40,40,38,36,36,34,34,32,32,30,30,28,28,26];
+let ji,sc,cb,hp,tl,cur,front,run,mute=false,tmr,best=0,AC=null,busy;
+try{best=+localStorage.getItem('esse_repair_best')||0}catch(e){}
+const bd=()=>G('bdg').textContent='🏆 '+best;bd();
+function snd(f,d,t,v){if(mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=v||.12;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const seq=(a,d,t)=>a.forEach((f,k)=>setTimeout(()=>snd(f,d,t),k*d*800));
+function fx(em,n){const b=G('fx');for(let k=0;k<n;k++){const e=document.createElement('b');e.textContent=em[k%em.length];e.style.left='50%';e.style.top='55%';e.style.setProperty('--dx',(Math.random()*500-250)+'px');e.style.setProperty('--dy',(Math.random()*-300-20)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');b.appendChild(e);setTimeout(()=>e.remove(),1200)}}
+function legal(n){if(!n)return[false,'The name is empty. Add some letters!'];
+ if(KW.includes(n))return[false,'“'+n+'” is a Python keyword. Pick a different word!'];
+ if(/^\d/.test(n))return[false,'A name cannot start with a number. Add a letter first!'];
+ if(/\s/.test(n))return[false,'No spaces! Use _ instead.'];
+ if(/[^A-Za-z0-9_]/.test(n))return[false,'Only letters, numbers and _ are allowed. Remove the symbol!'];
+ return[true,'Legal! Python loves it!']}
+function draw(){const e=G('gn');e.innerHTML=cur.length?[...cur].map((c,k)=>`<button class="ch${/[A-Za-z0-9_]/.test(c)?'':' bd'}" data-k="${k}" aria-label="remove ${c==' '?'space':c}">${c==' '?'␣':c.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</button>`).join(''):'<span style="opacity:.7">(empty)</span>'}
+function hud(){G('gj').textContent='Job '+(ji+1)+'/'+JOBS.length;G('gs').textContent='⭐ '+sc;G('gc').textContent='🔥 '+cb;G('gt').textContent='⏱ '+Math.ceil(tl);G('gl').textContent='❤️'.repeat(hp)+'🖤'.repeat(3-hp);G('gb').style.width=Math.max(0,tl/TL[ji]*100)+'%'}
+function load(){cur=JOBS[ji];tl=TL[ji];busy=0;G('mc').className='mach';G('gm2').textContent='Fix the name, then press Test it!';draw();hud()}
+function over(why){run=0;clearInterval(tmr);if(sc>best){best=sc;try{localStorage.setItem('esse_repair_best',best)}catch(e){}}bd();
+ G('ot').textContent=why=='time'?'⏰ Time is up!':'💔 No hearts left!';G('op').textContent='Your score: '+sc+'   Best: '+best;G('ov').hidden=false;seq([400,300,200,120],.25,'sawtooth')}
+function win(){run=0;clearInterval(tmr);if(sc>best){best=sc;try{localStorage.setItem('esse_repair_best',best)}catch(e){}}bd();
+ G('ot').textContent='🏆 Shop Master!';G('op').textContent='All jobs fixed! Score: '+sc+'   Best: '+best;G('ov').hidden=false;fx(['🎉','⭐','✨','🎊'],40);seq([523,659,784,1047],.2)}
+function start(){ji=0;sc=0;cb=0;hp=3;run=1;G('ov').hidden=true;load();clearInterval(tmr);tmr=setInterval(()=>{if(!run||busy||G("game").hidden)return;tl-=.25;hud();if(tl<=0)over('time')},250)}
+function test(){if(!run||busy)return;busy=1;const m=G('mc'),r=legal(cur);m.className='mach run';G('gm2').textContent='Testing…';snd(300,.3,'square',.06);
+ setTimeout(()=>{if(r[0]){cb++;sc+=100+Math.ceil(tl)*3+cb*25;m.className='mach ok';G('gm2').textContent='✅ '+r[1];fx(['🎉','⭐','✨','🎊'],26);seq([523,659,784],.12);hud();
+  setTimeout(()=>{ji++;if(ji>=JOBS.length)win();else load()},1100)}
+ else{cb=0;hp--;m.className='mach no';G('gm2').textContent='❌ '+r[1];fx(['💥','⚡'],10);G('gn').classList.add('shake');setTimeout(()=>G('gn').classList.remove('shake'),400);snd(160,.35,'sawtooth');hud();
+  if(hp<=0)setTimeout(()=>over('hearts'),900);else setTimeout(()=>{m.className='mach';busy=0},900)}},700)}
+function add(t){if(!run||busy)return;cur=front?t+cur:cur+t;draw();snd(660,.08,'triangle',.08)}
+G('gn').onclick=e=>{const b=e.target.closest('.ch');if(!b||!run||busy)return;const k=+b.dataset.k;cur=cur.slice(0,k)+cur.slice(k+1);draw();snd(260,.1,'square',.06)};
+G('tu').onclick=()=>{if(!run||busy)return;cur=cur.replace(/[ -]/g,'_');draw();snd(500,.1)};
+G('tb').onclick=()=>{if(!run||busy)return;cur=cur.slice(0,-1);draw();snd(260,.1,'square',.06)};
+G('tr').onclick=()=>{if(!run||busy)return;cur=JOBS[ji];draw()};
+G('tp').onclick=()=>{front=!front;G('tp').textContent=front?'the front':'the end'};
+document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{if(!run||busy)return;cur=b.dataset.pre+cur;draw();snd(660,.08,'triangle',.08)});
+document.querySelectorAll('[data-suf]').forEach(b=>b.onclick=()=>{if(!run||busy)return;cur=cur+b.dataset.suf;draw();snd(660,.08,'triangle',.08)});
+G('kp').innerHTML='abcdefghijklmnopqrstuvwxyz0123456789_'.split('').map(c=>`<button data-c="${c}">${c}</button>`).join('');
+G('kp').onclick=e=>{const b=e.target.closest('button');if(b)add(b.dataset.c)};
+G('gt2').onclick=test;G('ag2').onclick=start;
+G('gmu').onclick=()=>{mute=!mute;G('gmu').textContent=mute?'🔇':'🔊'};
+function go(id){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));
+ document.querySelectorAll('.main section').forEach(s=>s.hidden=s.id!==id);window.scrollTo({top:0,behavior:'smooth'});if(id=='game'&&!run&&G('ov').hidden&&ji===undefined)start()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+front=false;ji=undefined;
+})();
+
+</script></body></html>

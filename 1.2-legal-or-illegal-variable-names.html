@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Legal or Illegal? Python Variable Names</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{--bg:#EAF4FF;--card:#fff;--ink:#1F2A44;--mut:#5B6785;--line:#D5E3F7;--ok:#2FB36B;--no:#F25C5C;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}}
+:root[data-theme="dark"]{--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3,button,.tagc,.stamp{font-family:Fredoka,Nunito,system-ui,sans-serif}
+code{font:500 .95em "SF Mono",Menlo,Consolas,monospace;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:8px;padding:1px 8px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 50px}
+.hero{text-align:center;padding:16px 0 6px}
+.hero h1{font-size:clamp(32px,7vw,54px);margin:0;line-height:1.1}
+.hero p{margin:8px auto 0;max-width:36em;color:var(--mut)}
+.mas{font-size:64px;display:inline-block;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(10deg) translateY(-6px)}}
+h2{font-size:28px;margin:34px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rule{background:var(--card);border:3px solid var(--c);border-radius:22px;padding:16px;animation:rise .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--n)*.12s)}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.9)}}
+.rule h3{margin:0 0 10px;font-size:21px;display:flex;gap:10px;align-items:center}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ch{border-radius:12px;padding:3px 12px;font:500 17px "SF Mono",Menlo,Consolas,monospace;color:#fff}
+.ch.g{background:var(--ok)}.ch.r{background:var(--no)}
+.ch.g::before{content:"✓ "}.ch.r::before{content:"✗ "}
+.box{background:var(--card);border-radius:22px;border:3px solid var(--line);padding:18px}
+.gate{position:relative;height:130px;background:color-mix(in srgb,#3D8BFD 10%,var(--card));border-radius:18px;overflow:hidden}
+.door{position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:76px}
+.tagc{position:absolute;left:2%;top:50%;margin-top:-24px;background:#8B5CF6;color:#fff;font-size:24px;padding:6px 18px;border-radius:12px;white-space:nowrap;transition:left 1s ease,opacity .8s,transform .8s}
+.tagc.near{left:34%}.tagc.pass{left:80%;opacity:0;transform:scale(.4)}
+.tagc.fail{animation:bump .8s forwards}
+@keyframes bump{30%{left:26%;transform:rotate(-14deg)}60%{left:20%;transform:rotate(10deg)}100%{left:2%;transform:none}}
+.stamp{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:22px;font-weight:700;opacity:0;transition:.3s;white-space:nowrap}
+.stamp.show{opacity:1}
+.gmsg{min-height:52px;margin:10px 0 0;text-align:center;font-weight:700}
+.inp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:22px}
+.inp input{flex:1;min-width:180px;font:500 22px "SF Mono",Menlo,Consolas,monospace;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.inp input:focus-visible,button:focus-visible{outline:4px solid #FFC933;outline-offset:2px}
+.inp.ok input{border-color:var(--ok)}.inp.no input{border-color:var(--no)}
+.verd{margin-top:12px;border-radius:16px;padding:12px 16px;font:700 20px Fredoka,sans-serif;background:var(--line);transition:.3s}
+.verd.ok{background:var(--ok);color:#fff}.verd.no{background:var(--no);color:#fff;animation:shk .4s}
+.verd small{display:block;font:500 16px Nunito,sans-serif}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tests{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px}
+.tests li{display:flex;gap:8px;align-items:center}.tests li i{font-style:normal;width:28px;text-align:center}
+.try{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pre{background:#14203B;color:#E8EEFF;border-radius:12px;padding:8px 14px;margin-top:10px;font:500 20px "SF Mono",Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.btn,.sm{border:0;border-radius:14px;padding:10px 20px;font-size:18px;font-weight:700;cursor:pointer;color:#fff;background:#3D8BFD}
+.sm{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:4px 14px;font-size:16px;font-weight:500}
+.qh{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;font:700 18px Fredoka,sans-serif}
+.lvl{background:var(--c);color:#fff;border-radius:999px;padding:2px 14px}
+.bar{height:12px;border-radius:9px;background:var(--line);margin:10px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3D8BFD,#8B5CF6);border-radius:9px;transition:width .5s}
+.qt{font-size:25px;margin:0 0 14px;line-height:1.35}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;font-size:20px;font-weight:500;cursor:pointer;transition:transform .15s}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:#3D8BFD}
+.opt code{background:none;font-size:1.1em;padding:0}
+.opt.good{background:var(--ok);border-color:var(--ok);color:#fff;animation:pop .5s}
+.opt.bad{background:var(--no);border-color:var(--no);color:#fff;animation:shk .4s}
+@keyframes pop{40%{transform:scale(1.08)}}
+.fb{margin-top:14px;border-radius:16px;padding:12px 16px;background:color-mix(in srgb,#3D8BFD 12%,var(--card));animation:rise .4s both}
+.fb .btn{margin-top:10px}
+.cf{position:fixed;pointer-events:none;z-index:9;font-size:24px;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+.res{text-align:center}.res .big{font:700 64px Fredoka,sans-serif}
+.miss{text-align:left;margin:14px auto;max-width:560px;padding:0;list-style:none}
+.miss li{background:color-mix(in srgb,var(--no) 12%,var(--card));border-radius:12px;padding:8px 14px;margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+/* ===== premium shell + vertical tabs ===== */
+.shell{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:276px minmax(0,1fr);gap:24px;align-items:start}
+.main{min-width:0}
+.side{position:sticky;top:16px;border-radius:30px;padding:18px 14px;color:#fff;background:radial-gradient(120% 70% at 0% 0%,rgba(139,92,246,.55),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(61,139,253,.35),transparent 60%),linear-gradient(170deg,#141a3d,#1e1456);box-shadow:0 20px 54px rgba(20,10,80,.42),inset 0 0 0 1.5px rgba(255,255,255,.13)}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 8px 16px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:16px}
+.brand .mas{font-size:46px}.brand b{font:700 22px Fredoka;display:block;line-height:1.1}.brand small{color:#b9c4ff;font-size:14px}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.nv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:rgba(255,255,255,.06);color:#e9edff;border-radius:20px;padding:11px 12px;cursor:pointer;transition:.25s}
+.nv .ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.1);transition:.25s}
+.nv .tx b{display:block;font:700 18px Fredoka;line-height:1.15}.nv .tx small{display:block;font:500 13px Nunito;opacity:.75}
+.nv em{margin-left:auto;font:700 13px Fredoka;font-style:normal;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.nv:hover{background:rgba(255,255,255,.13);transform:translateX(3px)}
+.nv[aria-selected="true"]{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));border-color:rgba(255,255,255,.55);box-shadow:0 12px 28px color-mix(in srgb,var(--c) 55%,transparent);transform:translateX(7px)}
+.nv[aria-selected="true"] .ic{background:rgba(255,255,255,.26);transform:scale(1.08) rotate(-5deg)}
+.sidenote{margin-top:16px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.08);font-size:14px;color:#cfd8ff;line-height:1.45}
+.main .hero{text-align:left;padding:6px 0 4px}.main .hero h1{font-size:clamp(28px,4.6vw,44px)}.main .hero p{margin:6px 0 0;max-width:none}
+@media(max-width:900px){.shell{display:block;padding:8px}.side{top:6px;z-index:40;padding:8px;border-radius:22px;margin-bottom:12px}.brand,.sidenote{display:none}.tabs{flex-direction:row;overflow-x:auto}.nv{flex:1 0 auto;width:auto;padding:7px 10px}.nv .tx small,.nv em{display:none}.nv .ic{width:36px;height:36px;font-size:20px}.nv[aria-selected="true"],.nv:hover{transform:none}}
+
+.gm{position:relative;border-radius:26px;padding:14px;color:#fff;background:radial-gradient(100% 60% at 0 0,rgba(139,92,246,.5),transparent 60%),linear-gradient(170deg,#141a3d,#1e1456);box-shadow:0 16px 40px rgba(20,10,80,.35);overflow:hidden;user-select:none}
+.gh{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;font:700 19px Fredoka,sans-serif}
+.gh span{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 14px}
+.hrt{letter-spacing:2px}.hrt.hit{animation:shk .4s}
+.arena{position:relative;height:300px;margin:12px 0;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.12));border:2px dashed rgba(255,255,255,.2);overflow:hidden}
+.arena::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed rgba(255,255,255,.25)}
+.tok{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#8B5CF6;color:#fff;font:500 clamp(22px,5vw,32px) "SF Mono",Menlo,Consolas,monospace;padding:8px 20px;border-radius:16px;white-space:pre;box-shadow:0 0 22px #8B5CF6;z-index:2}
+.tok.L{transition:left .35s,opacity .35s,transform .35s;left:15%;opacity:0;transform:translateX(-50%) scale(.4)}
+.tok.R{transition:left .35s,opacity .35s,transform .35s;left:85%;opacity:0;transform:translateX(-50%) scale(.4)}
+.gt2{position:absolute;bottom:6px;width:46%;text-align:center;font:700 22px Fredoka;padding:10px 0;border-radius:16px;opacity:.9}
+.gt2.l{left:2%;background:linear-gradient(135deg,#F25C5C,#9b1c3a)}.gt2.r{right:2%;background:linear-gradient(135deg,#2FB36B,#0f7a58)}
+.gt2.glow{animation:glw .5s}@keyframes glw{50%{box-shadow:0 0 40px 10px #fff;transform:scale(1.06)}}
+.arena.shake{animation:shk .4s}
+.gctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gb{border:0;border-radius:18px;padding:16px;font-size:22px;font-weight:700;color:#fff;cursor:pointer;transition:transform .12s}
+.gb:active{transform:scale(.95)}.gb.l{background:linear-gradient(135deg,#F25C5C,#b02a4a)}.gb.r{background:linear-gradient(135deg,#2FB36B,#0f8a62)}
+.gmsg2{min-height:48px;margin:10px 0 0;text-align:center;font-weight:700;font-size:18px}
+.gov{position:absolute;inset:0;background:rgba(10,12,40,.88);display:grid;place-content:center;text-align:center;padding:20px;z-index:5;gap:8px}
+.gov[hidden]{display:none}.gov .big{font:700 56px Fredoka}.gov h3{margin:0;font-size:30px}
+.gtool{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.wavet{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:700 40px Fredoka;z-index:3;pointer-events:none;animation:wv 1.2s forwards;text-shadow:0 0 20px #FFC933;color:#FFC933;white-space:nowrap}
+@keyframes wv{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><span class="mas">🚦</span><div><b>Python Lab</b><small>Esse • Lesson 1.2</small></div></div>
+ <nav class="tabs" role="tablist">
+  <button class="nv" role="tab" aria-selected="true" data-t="learn" style="--c:#3D8BFD"><span class="ic">📘</span><span class="tx"><b>Learn</b><small>5 name rules</small></span><em>Learn</em></button>
+  <button class="nv" role="tab" aria-selected="false" data-t="prac" style="--c:#8B5CF6"><span class="ic">📝</span><span class="tx"><b>Practice</b><small>38 exercises</small></span><em>38</em></button>
+  <button class="nv" role="tab" aria-selected="false" data-t="game" style="--c:#FF8A3D"><span class="ic">🎮</span><span class="tx"><b>Game</b><small>Name Gate Runner</small></span><em id="bdgm">🏆 0</em></button>
+ </nav>
+ <div class="sidenote">💡 Tip: letters, numbers and _ only, and never start with a number!</div>
+</aside>
+<main class="main">
+<section id="learn">
+<div class="hero"><div class="mas">🚦</div><h1>Legal or Illegal?</h1><p>A variable name is the label on your box. Python has rules for labels, just like school has rules! Learn them, then beat 38 exercises.</p></div>
+<h2>1. The 5 Name Rules</h2>
+<div class="cards" id="rules"></div>
+
+<h2>2. Watch the Name Gate</h2>
+<div class="box"><div class="gate"><div class="tagc" id="gt"></div><div class="stamp" id="gs"></div><div class="door">🚪</div></div><p class="gmsg" id="gm"></p></div>
+
+<h2>3. Try your own name!</h2>
+<div class="box">
+<div class="inp" id="ip"><code>name?</code><input id="ck" value="my age" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type a variable name"></div>
+<div class="try" id="tr"></div>
+<div class="verd" id="vd"></div>
+<ul class="tests" id="ts"></ul>
+<div class="pre" id="pv"></div>
+</div>
+
+</section>
+<section id="prac" hidden>
+<h2>4. Exercises</h2>
+<div class="box" id="qz"></div>
+</section>
+<section id="game" hidden>
+<h2>🎮 Name Gate Runner</h2>
+<div class="gm" id="gm2">
+ <div class="gh"><span id="gl"></span><span id="gsc"></span><span id="gcb"></span><span class="hrt" id="ghp"></span><span id="gbest"></span></div>
+ <div class="arena" id="arena"><div class="gt2 l">❌ ILLEGAL</div><div class="gt2 r">✅ LEGAL</div></div>
+ <div class="gctl"><button class="gb l" id="gbl">⬅ ILLEGAL</button><button class="gb r" id="gbr">LEGAL ➡</button></div>
+ <p class="gmsg2" id="gfb">Names fall down. Send each one to the right gate! Keys: ⬅ illegal, ➡ legal.</p>
+ <div class="gtool"><button class="sm" id="gmute"></button></div>
+ <div class="gov" id="gov"><div id="govt"><div class="big">🚦</div><h3>Ready, Esse?</h3></div><p id="govs">3 hearts. 12 levels. Names get faster!</p><div><button class="btn" id="gstart">▶ Start</button> <button class="btn" id="gagain" hidden style="background:#FF8A3D">↻ Start again</button></div></div>
+</div>
+</section>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const KW='False None True and as assert break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' ');
+const chk=n=>!n?{ok:false,r:0,m:'Type a name first!'}
+:KW.includes(n)?{ok:false,r:5,m:`“${n}” is a Python keyword. Python already uses it!`}
+:/^\d/.test(n)?{ok:false,r:2,m:'A name can’t start with a number.'}
+:/\s/.test(n)?{ok:false,r:3,m:'No spaces allowed! Use _ instead.'}
+:/[^A-Za-z0-9_]/.test(n)?{ok:false,r:4,m:'Only letters, numbers and _ are allowed. Symbols like - ! $ @ . are not.'}
+:{ok:true,r:1,m:'Legal! It starts with a letter or _ and uses only letters, numbers and _.'};
+const w=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* rules */
+const RU=[['Start with a letter or _','#3D8BFD',['name','_score'],['1name']],['No spaces','#FF8A3D',['my_name'],['my name']],['Only letters, numbers and _','#8B5CF6',['score2','top_10'],['my-score','$money']],['Not a Python keyword','#E0559B',['my_class','for_fun'],['class','for']],['Capital letters matter!','#14B8C4',['age','Age'],[]]];
+$('#rules').innerHTML=RU.map((r,i)=>`<div class="rule" style="--c:${r[1]};--n:${i}"><h3><span class="num">${i+1}</span>${r[0]}</h3><div class="chips">${r[2].map(x=>`<span class="ch g">${x}</span>`).join('')}${r[3].map(x=>`<span class="ch r">${x}</span>`).join('')}</div>${i==4?'<p style="margin:10px 0 0"><code>age</code> and <code>Age</code> are both legal, but they are two different boxes!</p>':''}</div>`).join('');
+
+/* gate */
+(async()=>{const L=['my_age','2fast','score1','my age','for','_secret','best-friend','Dog'],gt=$('#gt'),gs=$('#gs'),gm=$('#gm');let i=0;
+for(;;){const n=L[i++%L.length],c=chk(n);gt.className='tagc';gt.textContent=n;gs.className='stamp';gm.textContent='';
+await w(500);gt.classList.add('near');await w(1200);
+gs.textContent=c.ok?'✅ LEGAL':'❌ ILLEGAL';gs.style.color=c.ok?'var(--ok)':'var(--no)';gs.classList.add('show');gm.textContent=c.m;
+await w(500);gt.classList.add(c.ok?'pass':'fail');await w(2600)}})();
+
+/* checker */
+const TS=[['Starts with a letter or _',n=>/^[A-Za-z_]/.test(n)],['No spaces',n=>!/\s/.test(n)],['Only letters, numbers and _',n=>!/[^\sA-Za-z0-9_]/.test(n)],['Not a Python keyword',n=>!KW.includes(n)]];
+const ck=$('#ck');
+const upd=()=>{const n=ck.value,c=chk(n),e=!n;
+$('#vd').className='verd '+(e?'':c.ok?'ok':'no');$('#vd').innerHTML=e?'Type a name above 👆':`${c.ok?'✅ Legal!':'❌ Illegal!'}<small>${esc(c.m)}</small>`;
+$('#ip').className='inp '+(e?'':c.ok?'ok':'no');
+$('#ts').innerHTML=TS.map(t=>`<li><i>${e?'⚪':t[1](n)?'✅':'❌'}</i>${t[0]}</li>`).join('');
+$('#pv').innerHTML=`${esc(n||'…')} = 5`};
+ck.oninput=upd;
+$('#tr').innerHTML='<span>Quick tries:</span>'+['my_age','2fast','my age','for','Score','user-name'].map(x=>`<button class="sm">${x}</button>`).join('');
+$('#tr').onclick=e=>{if(e.target.matches('.sm')){ck.value=e.target.textContent;upd()}};upd();
+
+/* exercises */
+const LV=[{n:'Pick the legal name',c:'#3D8BFD'},{n:'Legal or illegal?',c:'#FF8A3D'},{n:'Why is it illegal?',c:'#8B5CF6'},{n:'Fix it!',c:'#E0559B'},{n:'Tricky bonus',c:'#14B8C4'}];
+const ex=o=>o.map(n=>`<code>${esc(n)}</code> ${chk(n).ok?'✅ legal':'❌ '+esc(chk(n).m)}`).join('<br>');
+const Q=[];
+[['my_age','my age','my-age'],['score1','1score','score!'],['_secret','2fast','fun$'],['apple','class','red apple'],['Pet_Name','pet-name','pet name'],['total','for','9lives'],['dog2','2dogs','dog 2'],['user_name','user@name','user name'],['cat_count','if','cat.count'],['happy','True','happy!'],['myBox','my box','my#box'],['x','while','x y']].forEach(([l,x,y],i)=>{const o=[x,y];o.splice(i%3,0,l);Q.push({lv:0,q:'Which one is a <b>legal</b> variable name?',o,a:i%3,code:1,w:ex(o)})});
+['name','first name','2nd','_hidden','hello!','total_score','return','Score','my-dog','level3','$money','is_happy'].forEach(n=>Q.push({lv:1,q:`Is <code>${esc(n)}</code> a legal variable name?`,o:['✅ Legal','❌ Illegal'],a:chk(n).ok?0:1,w:ex([n])}));
+const R=['It starts with a number','It has a space','It has a special symbol','It is a Python keyword'];
+['3cats','my toy','best-friend','import','a+b','1st_place'].forEach(n=>Q.push({lv:2,q:`Why is <code>${esc(n)}</code> illegal?`,o:R,a:chk(n).r-2,w:ex([n])}));
+[['my toy',['my-toy','my_toy','my toy!'],1],['5stars',['stars5','5-stars','5 stars'],0],['class',['class!','class_room','class room'],1],['best friend!',['best_friend','best-friend','best friend'],0]].forEach(([n,o,a])=>Q.push({lv:3,q:`Oh no! <code>${esc(n)}</code> is illegal. Which one fixes it?`,o,a,code:1,w:ex(o)}));
+Q.push({lv:4,q:'Are <code>age</code> and <code>Age</code> the same variable?',o:['Yes, the same box','No, two different boxes'],a:1,w:'Python is case-sensitive. A capital letter makes a brand new name.'},
+{lv:4,q:'You wrote <code>score = 10</code>. What happens with <code>print(Score)</code>?',o:['It prints 10','Python says Score is not defined','It prints 0'],a:1,w:'<code>Score</code> is a different name from <code>score</code>, so Python can’t find that box.'},
+{lv:4,q:'Which is the best name for a pet’s name?',o:['pet_name','PET NAME','pet-name'],a:0,w:'Small letters with _ between words is the Python way. The other two are illegal!'},
+{lv:4,q:'Can a name start with an underscore, like <code>_x</code>?',o:['Yes, it is legal','No, never'],a:0,w:'A name can start with a letter or _. Starting with a number is the problem.'});
+
+let i=0,sc=0,st=0,done=0,miss=[];const qz=$('#qz');
+function ren(){const q=Q[i],L=LV[q.lv];done=0;
+qz.innerHTML=`<div class="qh"><span class="lvl" style="background:${L.c}">Level ${q.lv+1}: ${L.n}</span><span>${i+1} / ${Q.length}</span><span>⭐ ${sc}</span><span>🔥 ${st}</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><h3 class="qt">${q.q}</h3><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${q.code?`<code>${esc(o)}</code>`:esc(o)}</button>`).join('')}</div><div class="fb" id="fb" hidden></div>`}
+function conf(x,y){for(let k=0;k<12;k++){const s=document.createElement('span');s.className='cf';s.textContent=['⭐','🎉','✨','💛','🟢'][k%5];s.style.cssText=`left:${x}px;top:${y}px;--dx:${(Math.random()-.5)*260}px;--dy:${-80-Math.random()*140}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+function fin(){const p=Math.round(sc/Q.length*100),b=p>=90?['🏆','Name Master!']:p>=70?['🥇','Great job!']:p>=50?['🥈','Good try!']:['🌱','Keep growing!'];
+qz.innerHTML=`<div class="res"><div class="big">${b[0]}</div><h3 style="font-size:30px;margin:4px 0">${b[1]}</h3><p>You got <b>${sc}</b> out of <b>${Q.length}</b> (${p}%)</p>${miss.length?`<p><b>Let’s review:</b></p><ul class="miss">${miss.map(m=>`<li>${m}</li>`).join('')}</ul>`:'<p>Not one mistake! 🎉</p>'}<button class="btn" id="ag">↻ Play again</button></div>`;if(p>=70)conf(innerWidth/2,innerHeight/2)}
+qz.onclick=e=>{
+ if(e.target.id=='ag'){i=sc=st=0;miss=[];ren();return}
+ if(e.target.id=='nx'){i++;i<Q.length?ren():fin();return}
+ const b=e.target.closest('.opt');if(!b||done)return;done=1;
+ const q=Q[i],j=+b.dataset.j,ok=j==q.a,o=qz.querySelectorAll('.opt');
+ o.forEach(x=>x.disabled=true);o[q.a].classList.add('good');if(!ok)b.classList.add('bad');
+ if(ok){sc++;st++;conf(e.clientX,e.clientY)}else{st=0;miss.push(q.q.replace(/<\/?b>/g,'')+' ➜ <b>'+esc(q.o[q.a])+'</b>')}
+ const f=$('#fb');f.hidden=false;f.innerHTML=`<b>${ok?(st>2?`🔥 ${st} in a row!`:'🎉 Correct!'):'Oops, not this time.'}</b><div>${q.w}</div><button class="btn" id="nx">${i==Q.length-1?'See my results 🏆':'Next →'}</button>`;$('#nx').focus()};
+ren();
+
+/* ===== Name Gate Runner ===== */
+const WV=[['age','2fast','my_dog','my age','Score'],['_x','class','best-friend','pet1','9lives'],['Dog','dog','for','user name','total_2'],['if','my.name','_','score!','Apple'],['my_Name','$cash','3d','while','game_over'],['x y','happy_face','True','a-b','level10'],['__init','100','number_1','not','my#id'],['Cat_Count','hi!','return','top 10','_2nd'],['myBox','my box','import','a+b','fun_time'],['None','x1','1x','p@ss','Python'],['is_ok','else','my-name','NAME','name2'],['try','_9','end.','super_hero','final score']];
+const LC=['#3D8BFD','#FF8A3D','#8B5CF6','#E0559B','#14B8C4'];
+let gS={lv:0,k:0,sc:0,cb:0,hp:3,on:0,t0:0,dur:6000,tok:null,mute:0,best:0,busy:0};
+try{gS.best=+localStorage.getItem('nameGateBest')||0}catch(e){}
+try{gS.mute=localStorage.getItem('nameGateMute')=='1'?1:0}catch(e){}
+let AC=null;
+function tone(f,d,ty,v,at){if(gS.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+(at||0),o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sGood=()=>{tone(660,.12,'triangle');tone(880,.15,'triangle',.15,.1)},sBad=()=>{tone(180,.3,'sawtooth',.14)},sUp=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.15,i*.1)),sOver=()=>[400,330,260,180].forEach((f,i)=>tone(f,.3,'sawtooth',.14,i*.22));
+const G=id=>document.getElementById(id);
+function gHud(){G('gl').textContent='Level '+(gS.lv+1)+' / '+WV.length;G('gsc').textContent='⭐ '+gS.sc;G('gcb').textContent='🔥 x'+gS.cb;G('ghp').textContent='❤️'.repeat(gS.hp)+'🖤'.repeat(3-gS.hp);G('gbest').textContent='🏆 '+gS.best;G('bdgm').textContent='🏆 '+gS.best}
+function gConf(){const a=G('gm2').getBoundingClientRect();for(let k=0;k<18;k++){const s=document.createElement('span');s.className='cf';s.textContent=['⭐','🎉','✨','💛','🟢','🎈'][k%6];s.style.cssText=`left:${a.left+a.width/2}px;top:${a.top+a.height/2}px;--dx:${(Math.random()-.5)*380}px;--dy:${-120-Math.random()*200}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+function gStart(){gS.lv=0;gS.k=0;gS.sc=0;gS.cb=0;gS.hp=3;gS.on=1;G('gov').hidden=true;G('gfb').textContent='Send each name to the right gate!';gHud();gBanner();setTimeout(gNext,900)}
+function gBanner(){const b=document.createElement('div');b.className='wavet';b.textContent='🚦 Level '+(gS.lv+1);G('arena').appendChild(b);setTimeout(()=>b.remove(),1250)}
+function gNext(){if(!gS.on)return;if(gS.k>=5){gS.lv++;gS.k=0;if(gS.lv>=WV.length){return gEnd(1)}sUp();gConf();gBanner();gHud();return setTimeout(gNext,1100)}
+ const n=WV[gS.lv][gS.k],el=document.createElement('div');el.className='tok';el.textContent=n;G('arena').appendChild(el);
+ gS.tok={n,el,ok:chk(n).ok};gS.dur=Math.max(2200,6500-gS.lv*380);gS.t0=performance.now();gS.busy=0;requestAnimationFrame(gTick)}
+function gTick(now){const t=gS.tok;if(!t||!gS.on)return;
+ if(G('game').hidden){gS.t0+=now-(gS.last||now);gS.last=now;return requestAnimationFrame(gTick)}gS.last=now;
+ const f=(now-gS.t0)/gS.dur,h=G('arena').clientHeight-t.el.offsetHeight-64;t.el.style.top=Math.min(f,1)*Math.max(h,0)+'px';
+ if(f>=1){gAns(null);return}requestAnimationFrame(gTick)}
+function gAns(side){const t=gS.tok;if(!t||gS.busy||!gS.on)return;gS.busy=1;gS.tok=null;gS.last=0;
+ const c=chk(t.n),ok=side===null?null:(side==='r')===t.ok,fb=G('gfb');
+ if(ok){gS.cb++;gS.sc+=10+Math.min(gS.cb,10)*2+gS.lv*2;sGood();fb.innerHTML='✅ '+(t.ok?'Legal!':'Illegal!')+' '+(gS.cb>2?'🔥 Combo x'+gS.cb+'!':'Nice!');const g=document.querySelector(side=='r'?'.gt2.r':'.gt2.l');g.classList.remove('glow');void g.offsetWidth;g.classList.add('glow')}
+ else{gS.cb=0;gS.hp--;sBad();const a=G('arena');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');const h=G('ghp');h.classList.remove('hit');void h.offsetWidth;h.classList.add('hit');
+  fb.innerHTML=(side===null?'⏰ Too slow! ':'❌ Oops! ')+'<code>'+esc(t.n)+'</code> is '+(t.ok?'legal. '+esc(c.m):'illegal. '+esc(c.m))}
+ if(side)t.el.classList.add(side==='r'?'R':'L');else t.el.style.opacity=0;
+ setTimeout(()=>t.el.remove(),400);gS.k++;gHud();
+ if(gS.hp<=0)return setTimeout(()=>gEnd(0),600);setTimeout(gNext,ok?350:1500)}
+function gEnd(win){gS.on=0;gS.tok=null;if(gS.sc>gS.best){gS.best=gS.sc;try{localStorage.setItem('nameGateBest',gS.best)}catch(e){}}
+ win?(sUp(),gConf()):sOver();gHud();G('gov').hidden=false;G('gstart').hidden=true;G('gagain').hidden=false;
+ G('govt').innerHTML=win?'<div class="big">🏆</div><h3>You beat all 12 levels! Name Master!</h3>':'<div class="big">💥</div><h3>Game over! Good try, Esse!</h3>';
+ G('govs').textContent='Score '+gS.sc+' • Best '+gS.best+' • reached level '+Math.min(gS.lv+1,WV.length)}
+G('gbl').onclick=()=>gAns('l');G('gbr').onclick=()=>gAns('r');G('gstart').onclick=gStart;G('gagain').onclick=gStart;
+document.addEventListener('keydown',e=>{if(G('game').hidden||!gS.on)return;if(e.key=='ArrowLeft'){e.preventDefault();gAns('l')}else if(e.key=='ArrowRight'){e.preventDefault();gAns('r')}});
+function gMuteUi(){G('gmute').textContent=gS.mute?'🔇 Sound off':'🔊 Sound on'}
+G('gmute').onclick=()=>{gS.mute=gS.mute?0:1;try{localStorage.setItem('nameGateMute',gS.mute)}catch(e){}gMuteUi()};gMuteUi();gHud();
+function go(id){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));
+ document.querySelectorAll('.main section').forEach(s=>s.hidden=s.id!==id);window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+</script>
+</body>
+</html>
