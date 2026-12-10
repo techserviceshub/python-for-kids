@@ -3,7 +3,7 @@
 A hands-on, game-based Python course for young learners who have finished **Scratch**.
 Every lesson is a single offline-friendly HTML page: **Learn → Practice → Game**.
 
-🌐 **Live course:** https://techserviceshub.github.io/python-for-kids/
+🌐 **Live course:** https://techserviceshub.github.io/python-for-kids/index.html
 
 ---
 
