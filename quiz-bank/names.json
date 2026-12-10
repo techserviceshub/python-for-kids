@@ -1,0 +1,1884 @@
+{
+ "id": "names",
+ "title": "Variable Names & Case",
+ "icon": "🏷️",
+ "lesson": "1.2",
+ "color": "#F25C5C",
+ "blurb": "Legal and illegal names, and big vs small letters (case-sensitive)",
+ "order": 4,
+ "questions": [
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which name is LEGAL?",
+   "o": [
+    "lives_left",
+    "pet-name",
+    "my-score",
+    "level#2"
+   ],
+   "a": 0,
+   "why": "`lives_left` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one is a legal variable name?",
+   "o": [
+    "9lives",
+    "pet_name",
+    "my score",
+    "big-ball"
+   ],
+   "a": 1,
+   "why": "`pet_name` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Esse wants a box name. Which name is allowed?",
+   "o": [
+    "@home",
+    "score!",
+    "Dog",
+    "pet-name"
+   ],
+   "a": 2,
+   "why": "`Dog` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Pick the name Python will accept.",
+   "o": [
+    "star*",
+    "@home",
+    "my score",
+    "bananas"
+   ],
+   "a": 3,
+   "why": "`bananas` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Esse makes a box for her pet. Which name works?",
+   "o": [
+    "my_score",
+    "@home",
+    "best friend",
+    "my score"
+   ],
+   "a": 0,
+   "why": "`my_score` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Time for the Name Gate! Which name goes through the LEGAL gate?",
+   "o": [
+    "pet-name",
+    "star2",
+    "my score",
+    "level#2"
+   ],
+   "a": 1,
+   "why": "`star2` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which name can Python use for a box?",
+   "o": [
+    "name:",
+    "3d",
+    "red_ball",
+    "cat!"
+   ],
+   "a": 2,
+   "why": "`red_ball` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which of these is a good, legal name?",
+   "o": [
+    "9lives",
+    "3d",
+    "level#2",
+    "_coins"
+   ],
+   "a": 3,
+   "why": "`_coins` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which name follows all 5 rules?",
+   "o": [
+    "x",
+    "score!",
+    "@home",
+    "cat!"
+   ],
+   "a": 0,
+   "why": "`x` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which name passes the Name Gate?",
+   "o": [
+    "level#2",
+    "player_one",
+    "big-ball",
+    "x y"
+   ],
+   "a": 1,
+   "why": "`player_one` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Esse is making a game. Which box name is allowed?",
+   "o": [
+    "1st_place",
+    "score!",
+    "apple",
+    "@home"
+   ],
+   "a": 2,
+   "why": "`apple` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Choose the name with no rule broken.",
+   "o": [
+    "@home",
+    "star*",
+    "high score",
+    "score"
+   ],
+   "a": 3,
+   "why": "`score` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which label can go on a Python box?",
+   "o": [
+    "snack",
+    "my.name",
+    "score!",
+    "level#2"
+   ],
+   "a": 0,
+   "why": "`snack` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "One name is legal. Which one?",
+   "o": [
+    "my-pet",
+    "_a",
+    "my-score",
+    "@home"
+   ],
+   "a": 1,
+   "why": "`_a` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which name is OK to use in Python?",
+   "o": [
+    "my score",
+    "7up",
+    "t_rex",
+    "high score"
+   ],
+   "a": 2,
+   "why": "`t_rex` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Find the name that is legal.",
+   "o": [
+    "lives left",
+    "x y",
+    "level#2",
+    "fish3"
+   ],
+   "a": 3,
+   "why": "`fish3` uses only letters, numbers and `_`, and does not start with a number. The others break a rule."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which name is ILLEGAL?",
+   "o": [
+    "9lives",
+    "t_rex",
+    "level_2",
+    "cat"
+   ],
+   "a": 0,
+   "why": "`9lives` is illegal because it starts with a number. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one can NOT be a variable name?",
+   "o": [
+    "a1b2",
+    "2cats",
+    "star2",
+    "_coins"
+   ],
+   "a": 1,
+   "why": "`2cats` is illegal because it starts with a number. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which name will Python NOT accept?",
+   "o": [
+    "snack",
+    "fish3",
+    "a+b",
+    "Esse"
+   ],
+   "a": 2,
+   "why": "`a+b` is illegal because it has a symbol. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Spot the bad name!",
+   "o": [
+    "_",
+    "lives_left",
+    "pet_name",
+    "coin$"
+   ],
+   "a": 3,
+   "why": "`coin$` is illegal because it has a symbol. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Esse makes a box for her toys. Which name breaks a rule?",
+   "o": [
+    "@home",
+    "_a",
+    "fish3",
+    "my_score"
+   ],
+   "a": 0,
+   "why": "`@home` is illegal because it has a symbol. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Name Gate time! Which name must go to the ILLEGAL gate?",
+   "o": [
+    "player_one",
+    "big-ball",
+    "star2",
+    "_"
+   ],
+   "a": 1,
+   "why": "`big-ball` is illegal because it has a symbol. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which name can Python NOT use for a box?",
+   "o": [
+    "red_ball",
+    "age",
+    "my.name",
+    "blue"
+   ],
+   "a": 2,
+   "why": "`my.name` is illegal because it has a symbol. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "One of these breaks a name rule. Which one?",
+   "o": [
+    "lives_left",
+    "JUMP",
+    "x",
+    "cat!"
+   ],
+   "a": 3,
+   "why": "`cat!` is illegal because it has a symbol. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which name is NOT allowed?",
+   "o": [
+    "pet-name",
+    "a1b2",
+    "_a",
+    "age"
+   ],
+   "a": 0,
+   "why": "`pet-name` is illegal because it has a symbol. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Find the illegal name.",
+   "o": [
+    "blue",
+    "1st_place",
+    "level_2",
+    "star2"
+   ],
+   "a": 1,
+   "why": "`1st_place` is illegal because it starts with a number. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which label can NOT go on a Python box?",
+   "o": [
+    "star2",
+    "high_score",
+    "7up",
+    "_a"
+   ],
+   "a": 2,
+   "why": "`7up` is illegal because it starts with a number. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is a bad variable name?",
+   "o": [
+    "JUMP",
+    "player_one",
+    "star2",
+    "my-score"
+   ],
+   "a": 3,
+   "why": "`my-score` is illegal because it has a symbol. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which name would give Python trouble?",
+   "o": [
+    "star*",
+    "my_score",
+    "t_rex",
+    "JUMP"
+   ],
+   "a": 0,
+   "why": "`star*` is illegal because it has a symbol. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which name does NOT follow the 5 rules?",
+   "o": [
+    "cat",
+    "$money",
+    "bananas",
+    "age"
+   ],
+   "a": 1,
+   "why": "`$money` is illegal because it has a symbol. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which name is wrong?",
+   "o": [
+    "player_one",
+    "level_2",
+    "level#2",
+    "cat"
+   ],
+   "a": 2,
+   "why": "`level#2` is illegal because it has a symbol. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which name is NOT OK in Python?",
+   "o": [
+    "JUMP",
+    "Dog",
+    "player_one",
+    "fish?"
+   ],
+   "a": 3,
+   "why": "`fish?` is illegal because it has a symbol. The other names follow the rules."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why is `2star` an illegal name?",
+   "o": [
+    "It starts with a number",
+    "It has a space",
+    "It has a symbol",
+    "It is too short"
+   ],
+   "a": 0,
+   "why": "Names may only have letters, numbers and `_`, and cannot start with a number."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why is `my score` an illegal name?",
+   "o": [
+    "It starts with a number",
+    "It has a space",
+    "It has a capital letter",
+    "It has a number"
+   ],
+   "a": 1,
+   "why": "Names may only have letters, numbers and `_`, and cannot start with a number."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why is `my-score` an illegal name?",
+   "o": [
+    "It has a space",
+    "It starts with a number",
+    "It has a - symbol",
+    "It has an underscore"
+   ],
+   "a": 2,
+   "why": "Names may only have letters, numbers and `_`, and cannot start with a number."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why is `score!` an illegal name?",
+   "o": [
+    "It has a space",
+    "It starts with a number",
+    "It is too long",
+    "It has a ! symbol"
+   ],
+   "a": 3,
+   "why": "Names may only have letters, numbers and `_`, and cannot start with a number."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why is `9lives` an illegal name?",
+   "o": [
+    "It starts with a number",
+    "It has a symbol",
+    "It has an underscore",
+    "It has a space"
+   ],
+   "a": 0,
+   "why": "Names may only have letters, numbers and `_`, and cannot start with a number."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why is `best friend` an illegal name?",
+   "o": [
+    "It has a symbol",
+    "It has a space",
+    "It starts with a number",
+    "It has a capital letter"
+   ],
+   "a": 1,
+   "why": "Names may only have letters, numbers and `_`, and cannot start with a number."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why is `$money` an illegal name?",
+   "o": [
+    "It starts with a number",
+    "It has a space",
+    "It has a $ symbol",
+    "It has an underscore"
+   ],
+   "a": 2,
+   "why": "Names may only have letters, numbers and `_`, and cannot start with a number."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why is `1st_place` an illegal name?",
+   "o": [
+    "It has an underscore",
+    "It has a space",
+    "It has a ! symbol",
+    "It starts with a number"
+   ],
+   "a": 3,
+   "why": "Names may only have letters, numbers and `_`, and cannot start with a number."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why is `ice cream` an illegal name?",
+   "o": [
+    "It has a space",
+    "It has a - symbol",
+    "It starts with a number",
+    "It is a number"
+   ],
+   "a": 0,
+   "why": "Names may only have letters, numbers and `_`, and cannot start with a number."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why is `coin$` an illegal name?",
+   "o": [
+    "It has a space",
+    "It has a $ symbol",
+    "It starts with a number",
+    "It has a number"
+   ],
+   "a": 1,
+   "why": "Names may only have letters, numbers and `_`, and cannot start with a number."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How can we fix the illegal name `my score`?",
+   "o": [
+    "my-score",
+    "my score!",
+    "my_score",
+    "2my_score"
+   ],
+   "a": 2,
+   "why": "Use `_` instead of a space."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How can we fix the illegal name `my-score`?",
+   "o": [
+    "my score",
+    "my+score",
+    "my_score!",
+    "my_score"
+   ],
+   "a": 3,
+   "why": "A `-` is a symbol. Use `_` instead."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How can we fix the illegal name `2star`?",
+   "o": [
+    "star2",
+    "2_star",
+    "2-star",
+    "star 2"
+   ],
+   "a": 0,
+   "why": "Move the number to the end, so it does not start the name."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How can we fix the illegal name `score!`?",
+   "o": [
+    "score?",
+    "score",
+    "score$",
+    "score !"
+   ],
+   "a": 1,
+   "why": "Take away the symbol."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How can we fix the illegal name `high score`?",
+   "o": [
+    "high-score",
+    "high.score",
+    "high_score",
+    "highscore!"
+   ],
+   "a": 2,
+   "why": "Swap the space for an underscore."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How can we fix the illegal name `1st_place`?",
+   "o": [
+    "1st place",
+    "1st-place",
+    "1_place!",
+    "first_place"
+   ],
+   "a": 3,
+   "why": "A number cannot start a name. Use the word first."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How can we fix the illegal name `pet-name`?",
+   "o": [
+    "pet_name",
+    "pet name",
+    "pet!name",
+    "pet.name"
+   ],
+   "a": 0,
+   "why": "Use an underscore instead of the dash."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How can we fix the illegal name `$money`?",
+   "o": [
+    "$_money",
+    "money",
+    "#money",
+    "money$"
+   ],
+   "a": 1,
+   "why": "Remove the $ symbol."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How can we fix the illegal name `best friend`?",
+   "o": [
+    "best-friend",
+    "best friend2",
+    "best_friend",
+    "3best_friend"
+   ],
+   "a": 2,
+   "why": "An underscore can join words."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which is the best name for a box that holds a pet's age?",
+   "o": [
+    "x",
+    "stuff",
+    "qq1",
+    "pet_age"
+   ],
+   "a": 3,
+   "why": "A good name tells you what is inside."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Esse counts her stars. Which name fits best?",
+   "o": [
+    "stars",
+    "zzz",
+    "a",
+    "thing"
+   ],
+   "a": 0,
+   "why": "Pick a name that says what the box is for."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which name is legal AND easy to read for a player's points?",
+   "o": [
+    "my points",
+    "my_points",
+    "my-points",
+    "2points"
+   ],
+   "a": 1,
+   "why": "`my_points` follows the rules and is easy to read."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which name is legal AND tells you it holds a dog's name?",
+   "o": [
+    "dog name",
+    "dog-name",
+    "dog_name",
+    "dog!name"
+   ],
+   "a": 2,
+   "why": "Underscore joins words in a legal way."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which name is the most helpful for a box that holds `\"Mia\"`?",
+   "o": [
+    "f",
+    "qwerty",
+    "a1",
+    "friend_name"
+   ],
+   "a": 3,
+   "why": "Meaningful names help people read the code."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which name is NOT helpful for a box holding a score?",
+   "o": [
+    "xyz",
+    "score",
+    "my_score",
+    "high_score"
+   ],
+   "a": 0,
+   "why": "`xyz` does not say what is inside. The others are clear."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "A box holds the number of lives. Which name is best?",
+   "o": [
+    "l",
+    "lives",
+    "abc",
+    "number1"
+   ],
+   "a": 1,
+   "why": "`lives` says exactly what it is."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which name starts with an underscore and is legal?",
+   "o": [
+    "-coins",
+    "!coins",
+    "_coins",
+    "$coins"
+   ],
+   "a": 2,
+   "why": "`_` is allowed anywhere, even first."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "age = 6\nAge = 9\nprint(age)",
+   "q": "What does Python print?",
+   "o": [
+    "9",
+    "6\n9",
+    "Error",
+    "6"
+   ],
+   "a": 3,
+   "why": "`age` and `Age` are two different boxes. `age` holds 6.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "age = 6\nAge = 9\nprint(Age)",
+   "q": "What shows up on the screen?",
+   "o": [
+    "9",
+    "6",
+    "15",
+    "Error"
+   ],
+   "a": 0,
+   "why": "`Age` with a big A is its own box and holds 9.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "pet = \"cat\"\nPET = \"dog\"\nprint(pet)",
+   "q": "What is the output?",
+   "o": [
+    "dog",
+    "cat",
+    "cat dog",
+    "PET"
+   ],
+   "a": 1,
+   "why": "Small `pet` and big `PET` are different boxes.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "pet = \"cat\"\nPET = \"dog\"\nprint(PET)",
+   "q": "What does the program print?",
+   "o": [
+    "cat",
+    "cat dog",
+    "dog",
+    "pet"
+   ],
+   "a": 2,
+   "why": "`PET` holds dog.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "x = 1\nX = 2\nprint(x + X)",
+   "q": "Run the code in your head. What is printed?",
+   "o": [
+    "1",
+    "2",
+    "12",
+    "3"
+   ],
+   "a": 3,
+   "why": "`x` is 1 and `X` is 2, so 1 + 2 = 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "Score = 10\nscore = 20\nprint(score)",
+   "q": "What does Python show?",
+   "o": [
+    "20",
+    "10",
+    "30",
+    "Score"
+   ],
+   "a": 0,
+   "why": "`score` is not `Score`. The small one holds 20.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "Score = 10\nscore = 20\nprint(Score)",
+   "q": "What comes out of print?",
+   "o": [
+    "20",
+    "10",
+    "30",
+    "score"
+   ],
+   "a": 1,
+   "why": "`Score` holds 10.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 5\nA = 8\na = a + 1\nprint(a)\nprint(A)",
+   "q": "Read carefully. What is printed?",
+   "o": [
+    "9\n8",
+    "6\n9",
+    "6\n8",
+    "6\n6"
+   ],
+   "a": 2,
+   "why": "Only `a` changes, to 6. `A` stays 8.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "Lives = 3\nlives = 5\nLives = Lives - 1\nprint(Lives)\nprint(lives)",
+   "q": "What will we see?",
+   "o": [
+    "3\n5",
+    "4\n5",
+    "2\n4",
+    "2\n5"
+   ],
+   "a": 3,
+   "why": "`Lives` goes from 3 to 2. `lives` stays 5.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "fish = 2\nFish = fish + 1\nprint(fish)\nprint(Fish)",
+   "q": "What does Python print at the end?",
+   "o": [
+    "2\n3",
+    "3\n2",
+    "3\n3",
+    "2\n2"
+   ],
+   "a": 0,
+   "why": "`Fish` gets 2 + 1 = 3. `fish` is still 2.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "cat = \"Tom\"\nCat = \"Max\"\ncat = Cat\nprint(cat)",
+   "q": "Trace the boxes. What is printed?",
+   "o": [
+    "Tom",
+    "Max",
+    "Max Tom",
+    "Cat"
+   ],
+   "a": 1,
+   "why": "`cat = Cat` copies Max into `cat`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "cat = \"Tom\"\nCat = \"Max\"\ncat = Cat\nprint(Cat)",
+   "q": "Which output is right?",
+   "o": [
+    "Tom",
+    "cat",
+    "Max",
+    "Max Tom"
+   ],
+   "a": 2,
+   "why": "`Cat` is only copied from. It still holds Max.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 1\nA = 2\nb = a + A\nprint(b)",
+   "q": "What gets printed?",
+   "o": [
+    "1",
+    "2",
+    "12",
+    "3"
+   ],
+   "a": 3,
+   "why": "1 + 2 = 3. Big A and small a are different.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "Coins = 4\ncoins = 6\nprint(Coins * 2)",
+   "q": "What does this program print?",
+   "o": [
+    "8",
+    "12",
+    "8 6",
+    "4"
+   ],
+   "a": 0,
+   "why": "`Coins` is 4, and 4 * 2 = 8.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "name = \"Esse\"\nNAME = \"Mia\"\nprint(name)\nprint(NAME)",
+   "q": "Think about big and small letters. What is printed?",
+   "o": [
+    "Mia\nEsse",
+    "Esse\nMia",
+    "Esse\nEsse",
+    "Mia\nMia"
+   ],
+   "a": 1,
+   "why": "Two boxes: `name` holds Esse and `NAME` holds Mia.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "Star = 5\nprint(Star)",
+   "q": "Watch the letters. What does Python print?",
+   "o": [
+    "star",
+    "Error",
+    "5",
+    "Star"
+   ],
+   "a": 2,
+   "why": "`Star` was made with a big S, and we print the same `Star`. It shows 5.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "dog = \"Rex\"\nprint(dog)",
+   "q": "What prints?",
+   "o": [
+    "Dog",
+    "dog",
+    "Error",
+    "Rex"
+   ],
+   "a": 3,
+   "why": "Same spelling and same case. It prints Rex.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "x = 10\nX = x\nx = 0\nprint(X)",
+   "q": "What will Python print?",
+   "o": [
+    "10",
+    "0",
+    "10 0",
+    "x"
+   ],
+   "a": 0,
+   "why": "`X` copied 10 from `x`. Setting `x` to 0 later does not change `X`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "my_score = 4\nMy_score = 7\nmy_score = my_score + My_score\nprint(my_score)",
+   "q": "What is shown?",
+   "o": [
+    "4",
+    "11",
+    "7",
+    "74"
+   ],
+   "a": 1,
+   "why": "4 + 7 = 11 goes into `my_score`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "age = 6\nprint(Age)",
+   "q": "What happens when Python runs this code?",
+   "o": [
+    "SyntaxError",
+    "ZeroDivisionError",
+    "NameError",
+    "It prints nothing"
+   ],
+   "a": 2,
+   "why": "Age (with big A) was never made. Only `age` exists. Python says NameError for a name it does not know.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "pet = \"cat\"\nprint(Pet)",
+   "q": "What happens when Python runs this code?",
+   "o": [
+    "SyntaxError",
+    "TypeError",
+    "It prints 0",
+    "NameError"
+   ],
+   "a": 3,
+   "why": "There is no `Pet` box. Only `pet` exists. Python says NameError for a name it does not know.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "Score = 3\nprint(score)",
+   "q": "What happens when Python runs this code?",
+   "o": [
+    "NameError",
+    "SyntaxError",
+    "ZeroDivisionError",
+    "It prints nothing"
+   ],
+   "a": 0,
+   "why": "`score` and `Score` are different. `score` was never made. Python says NameError for a name it does not know.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "coins = 5\nprint(Coins)",
+   "q": "What happens when Python runs this code?",
+   "o": [
+    "SyntaxError",
+    "NameError",
+    "TypeError",
+    "It prints 0"
+   ],
+   "a": 1,
+   "why": "`Coins` does not exist. Only `coins`. Python says NameError for a name it does not know.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "lives = 3\nlives = lives - 1\nprint(Lives)",
+   "q": "What happens when Python runs this code?",
+   "o": [
+    "SyntaxError",
+    "ZeroDivisionError",
+    "NameError",
+    "It prints nothing"
+   ],
+   "a": 2,
+   "why": "Python never saw `Lives` with a big L. Python says NameError for a name it does not know.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "Name = \"Esse\"\nprint(name)",
+   "q": "What happens when Python runs this code?",
+   "o": [
+    "SyntaxError",
+    "TypeError",
+    "It prints 0",
+    "NameError"
+   ],
+   "a": 3,
+   "why": "`name` and `Name` are different boxes. Python says NameError for a name it does not know.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "fruit = \"kiwi\"\nprint(FRUIT)",
+   "q": "What happens when Python runs this code?",
+   "o": [
+    "NameError",
+    "SyntaxError",
+    "ZeroDivisionError",
+    "It prints nothing"
+   ],
+   "a": 0,
+   "why": "`FRUIT` in big letters was never made. Python says NameError for a name it does not know.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 1\nb = 2\nprint(A + b)",
+   "q": "What happens when Python runs this code?",
+   "o": [
+    "SyntaxError",
+    "NameError",
+    "TypeError",
+    "It prints 0"
+   ],
+   "a": 1,
+   "why": "`A` was never made. Only small `a` exists. Python says NameError for a name it does not know.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "Score = 10\nScore = Score + 5\nprint(score)",
+   "q": "What happens when Python runs this code?",
+   "o": [
+    "SyntaxError",
+    "ZeroDivisionError",
+    "NameError",
+    "It prints nothing"
+   ],
+   "a": 2,
+   "why": "`score` was never made, only `Score`. Python says NameError for a name it does not know.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "star = 2\nstar = star + 1\nprint(Star)",
+   "q": "What happens when Python runs this code?",
+   "o": [
+    "SyntaxError",
+    "TypeError",
+    "It prints 0",
+    "NameError"
+   ],
+   "a": 3,
+   "why": "`Star` was never made. Only `star`. Python says NameError for a name it does not know.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "x = 5\nprint(y)",
+   "q": "What happens when Python runs this code?",
+   "o": [
+    "NameError",
+    "SyntaxError",
+    "ZeroDivisionError",
+    "It prints nothing"
+   ],
+   "a": 0,
+   "why": "There is no box named `y`. Python says NameError for a name it does not know.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Python says `NameError: name 'Age' is not defined`. What is the most likely reason?",
+   "o": [
+    "The box has too many letters",
+    "The box was made as `age` (small a)",
+    "A number is missing",
+    "Quotes are missing around Age"
+   ],
+   "a": 1,
+   "why": "Case matters. A different spelling or case is a different, unknown name."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does `NameError` mean?",
+   "o": [
+    "The math is wrong",
+    "The program is too long",
+    "Python does not know that name",
+    "The quotes are missing"
+   ],
+   "a": 2,
+   "why": "Python has no box with that name. Maybe it was spelled or typed with a different case."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line will cause a `NameError` if `score = 5` was made first?",
+   "o": [
+    "print(score)",
+    "print(\"Score\")",
+    "print(score + 1)",
+    "print(Score)"
+   ],
+   "a": 3,
+   "why": "`Score` has a big S, but only `score` exists. The quoted one is just a word."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which two names are the SAME variable?",
+   "o": [
+    "`pet` and `pet`",
+    "`pet` and `Pet`",
+    "`pet` and `PET`",
+    "`pet` and `pets`"
+   ],
+   "a": 0,
+   "why": "Same letters and same case means the same box."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which two names are DIFFERENT variables?",
+   "o": [
+    "`age` and `age`",
+    "`age` and `Age`",
+    "`cat` and `cat`",
+    "`x` and `x`"
+   ],
+   "a": 1,
+   "why": "A big letter makes a new name."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "How many different boxes are made by `a = 1`, `A = 2`?",
+   "o": [
+    "1",
+    "0",
+    "2",
+    "3"
+   ],
+   "a": 2,
+   "why": "Small a and big A are different names."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How many different boxes are made by `dog = 1`, `Dog = 2`, `DOG = 3`?",
+   "o": [
+    "1",
+    "2",
+    "6",
+    "3"
+   ],
+   "a": 3,
+   "why": "Each spelling in a different case is its own box."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How many boxes are made by `x = 1`, `x = 2`, `x = 3`?",
+   "o": [
+    "1",
+    "3",
+    "2",
+    "0"
+   ],
+   "a": 0,
+   "why": "Same name again and again. It is one box and the newest value wins."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How many boxes are made by `a = 1`, `b = 1`, `A = 1`?",
+   "o": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "a": 1,
+   "why": "`a`, `b` and `A` are three different names."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "How many boxes are made by `cat = 1`, `Cat = 2`, `cat = 3`, `CAT = 4`?",
+   "o": [
+    "4",
+    "2",
+    "3",
+    "1"
+   ],
+   "a": 2,
+   "why": "`cat`, `Cat` and `CAT` are three names. `cat` was used twice."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which of these is the SAME variable as `Score`?",
+   "o": [
+    "score",
+    "SCORE",
+    "sCore",
+    "Score"
+   ],
+   "a": 3,
+   "why": "Only the exact same case works."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "If you made `Hero = \"Mia\"`, which line prints Mia?",
+   "o": [
+    "print(Hero)",
+    "print(hero)",
+    "print(HERO)",
+    "print(hEro)"
+   ],
+   "a": 0,
+   "why": "The case must match exactly."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "If you made `pet = \"cat\"`, which line prints cat?",
+   "o": [
+    "print(Pet)",
+    "print(pet)",
+    "print(PET)",
+    "print(\"Pet\")"
+   ],
+   "a": 1,
+   "why": "Use the same name, with the same case."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python is case-sensitive. This means:",
+   "o": [
+    "Python only likes big letters",
+    "Python ignores spaces",
+    "Big and small letters are different",
+    "Python cannot use numbers"
+   ],
+   "a": 2,
+   "why": "`A` and `a` are different to Python."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which letter makes `Age` different from `age`?",
+   "o": [
+    "The e",
+    "The g",
+    "Nothing, they are same",
+    "The big A"
+   ],
+   "a": 3,
+   "why": "The first letter has a different case."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "How many rules are there for variable names in our lesson?",
+   "o": [
+    "5",
+    "1",
+    "2",
+    "10"
+   ],
+   "a": 0,
+   "why": "There are 5 name rules."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which special sign is allowed in variable names?",
+   "o": [
+    "- (dash)",
+    "_ (underscore)",
+    "! (bang)",
+    "$ (dollar)"
+   ],
+   "a": 1,
+   "why": "Underscore is the only symbol that is allowed."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which character may a variable name start with?",
+   "o": [
+    "A number",
+    "A space",
+    "A letter",
+    "A ! sign"
+   ],
+   "a": 2,
+   "why": "Names start with a letter or `_`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which of these can be INSIDE a legal name, apart from letters?",
+   "o": [
+    "Spaces",
+    "Dashes",
+    "Question marks",
+    "Numbers"
+   ],
+   "a": 3,
+   "why": "Numbers are fine, but not first."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which keyword can NOT be used as a variable name?",
+   "o": [
+    "for",
+    "four",
+    "fur",
+    "fort"
+   ],
+   "a": 0,
+   "why": "`for` is a special Python word, so it can not be a name."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which name is illegal because it is a special Python word?",
+   "o": [
+    "classes",
+    "class",
+    "Class1",
+    "my_class"
+   ],
+   "a": 1,
+   "why": "`class` is a keyword. The others are different names."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which is a legal name?",
+   "o": [
+    "if",
+    "for",
+    "if_cat",
+    "class"
+   ],
+   "a": 2,
+   "why": "`if_cat` is not a special word, it only starts with the letters if."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which is the only legal name here?",
+   "o": [
+    "for",
+    "my fun",
+    "2fun",
+    "for_fun"
+   ],
+   "a": 3,
+   "why": "`for_fun` follows the rules. `for` is a special word."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line will make a SyntaxError?",
+   "o": [
+    "my score = 5",
+    "my_score = 5",
+    "myscore = 5",
+    "score2 = 5"
+   ],
+   "a": 0,
+   "why": "A space splits the name in two, which Python cannot read.",
+   "code": "my_score = 1\nmyscore = 2\nscore2 = 3\nmy score = 5"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which line has an illegal name?",
+   "o": [
+    "fast2 = 3",
+    "2fast = 7",
+    "_fast = 4",
+    "fast_ = 5"
+   ],
+   "a": 1,
+   "why": "A name can not start with a number.",
+   "code": "fast2 = 3\n_fast = 4\nfast_ = 5\n2fast = 7"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "How many of these 4 names are legal?",
+   "o": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "a": 2,
+   "why": "`pet_1` and `Cat` are legal. `my-dog` has a dash and `3rd` starts with a number.",
+   "code": "pet_1 = 1\nmy-dog = 2\n3rd = 3\nCat = 4"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "How many of these 4 names are illegal?",
+   "o": [
+    "1",
+    "2",
+    "4",
+    "3"
+   ],
+   "a": 3,
+   "why": "`a b` has a space, `c!` has a !, `5d` starts with a number. `e_f` is fine.",
+   "code": "a b = 1\nc! = 2\n5d = 3\ne_f = 4"
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`my_score` is a legal variable name.",
+   "a": true,
+   "why": "`my_score` follows all the rules: letters, numbers and `_`, not starting with a number."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`my score` is a legal variable name.",
+   "a": false,
+   "why": "`my score` is illegal because it has a space."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`2star` is a legal variable name.",
+   "a": false,
+   "why": "`2star` is illegal because it starts with a number."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`star2` is a legal variable name.",
+   "a": true,
+   "why": "`star2` follows all the rules: letters, numbers and `_`, not starting with a number."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`my-score` is a legal variable name.",
+   "a": false,
+   "why": "`my-score` is illegal because it has a symbol."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`score!` is a legal variable name.",
+   "a": false,
+   "why": "`score!` is illegal because it has a symbol."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`_coins` is a legal variable name.",
+   "a": true,
+   "why": "`_coins` follows all the rules: letters, numbers and `_`, not starting with a number."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`Esse` is a legal variable name.",
+   "a": true,
+   "why": "`Esse` follows all the rules: letters, numbers and `_`, not starting with a number."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`$money` is a legal variable name.",
+   "a": false,
+   "why": "`$money` is illegal because it has a symbol."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Variable names can have spaces in them.",
+   "a": false,
+   "why": "No spaces. Use `_` instead."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Variable names can have numbers in them.",
+   "a": true,
+   "why": "Yes, just not as the first character."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A name can start with a number.",
+   "a": false,
+   "why": "No. A number can not be first."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`age` and `Age` are two different boxes.",
+   "a": true,
+   "why": "Python is case-sensitive."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Python thinks `Pet` and `pet` are the same.",
+   "a": false,
+   "why": "No, big and small letters are different."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Python is case-sensitive.",
+   "a": true,
+   "why": "Big and small letters count as different."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`hello world` is a legal variable name because both words are letters.",
+   "a": false,
+   "why": "A space is not allowed, even between letters."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "The `_` sign is allowed in names.",
+   "a": true,
+   "why": "Underscore is the one symbol that is OK."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "The `-` sign is allowed in names.",
+   "a": false,
+   "why": "A dash is a symbol. It is not allowed."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A name can start with `_`.",
+   "a": true,
+   "why": "Yes, an underscore may be first."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`level_2` is a legal name.",
+   "a": true,
+   "why": "`level_2` follows all the rules: letters, numbers and `_`, not starting with a number."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`1st_place` is a legal name.",
+   "a": false,
+   "why": "`1st_place` is illegal because it starts with a number."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`for` is a legal variable name.",
+   "a": false,
+   "why": "`for` is illegal because it is a special Python word."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`class` is a legal variable name.",
+   "a": false,
+   "why": "`class` is illegal because it is a special Python word."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`format` with a big F, `Format`, is just a normal name.",
+   "a": true,
+   "why": "`Format` is not a special word. It is a normal name."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "After `Score = 5`, the line `print(score)` prints 5.",
+   "a": false,
+   "why": "It is a NameError. `score` was never made."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "After `score = 5`, the line `print(Score)` gives a NameError.",
+   "a": true,
+   "why": "`Score` does not exist."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`cat` and `CAT` can be two boxes in the same program.",
+   "a": true,
+   "why": "They are different names."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A good variable name says what is inside the box.",
+   "a": true,
+   "why": "Good names make code easy to read."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`x` is a legal name, but `my_pet_name` tells us more.",
+   "a": true,
+   "why": "Both are legal. The longer one is clearer."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Names like `a b` are fixed by swapping the space for `_`.",
+   "a": true,
+   "why": "`a_b` is a legal name."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`pet.name` is a legal name.",
+   "a": false,
+   "why": "`pet.name` is illegal because it has a symbol."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`fish3` is a legal name.",
+   "a": true,
+   "why": "`fish3` follows all the rules: letters, numbers and `_`, not starting with a number."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`3fish` is a legal name.",
+   "a": false,
+   "why": "`3fish` is illegal because it starts with a number."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "With `a = 1` and `A = 2`, the line `print(a + A)` prints 3.",
+   "a": true,
+   "why": "They are two boxes: 1 + 2 = 3."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "With `a = 1` and `A = 2`, the line `print(a + A)` is a NameError.",
+   "a": false,
+   "why": "Both boxes exist, so it works and prints 3."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "With `Hero = 5`, the line `print(hero)` prints 5.",
+   "a": false,
+   "why": "`hero` is a different name, so it is a NameError."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`Age = 7` then `age = 8` means Age is now 8.",
+   "a": false,
+   "why": "`age` is another box. `Age` is still 7."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "If you write `Age = 7` and then `Age = 8` again, Age holds 8.",
+   "a": true,
+   "why": "Same name, so the newest value wins."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`my_dog` and `my_Dog` are the same variable.",
+   "a": false,
+   "why": "The big D makes them different."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`Dog_1` is a legal name.",
+   "a": true,
+   "why": "`Dog_1` follows all the rules: letters, numbers and `_`, not starting with a number."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "A name that starts with the letters `if` such as `iffy` is not allowed.",
+   "a": false,
+   "why": "Only the exact word `if` is not allowed. `iffy` is fine."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`class_1` is a legal name.",
+   "a": true,
+   "why": "`class_1` follows all the rules: letters, numbers and `_`, not starting with a number."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "A string like `\"my score\"` in quotes can have spaces. It is not a name.",
+   "a": true,
+   "why": "Text in quotes can hold spaces. Only names can not."
+  }
+ ]
+}

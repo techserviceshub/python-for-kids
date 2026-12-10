@@ -78,6 +78,12 @@ a{color:inherit;text-decoration:none}
 .lock{margin-top:auto;text-align:center;padding:11px;border-radius:16px;border:1.5px dashed var(--line);color:var(--mut);font-weight:700}
 .small-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .small-grid .card .em{font-size:36px}.small-grid .card .num{min-width:54px;height:54px;font-size:18px}
+.qbanner{display:flex;align-items:center;gap:20px;padding:24px 26px;border-radius:30px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.2),transparent 55%),linear-gradient(135deg,#3D8BFF,#8B5CF6 60%,#C25CFF);box-shadow:0 18px 44px rgba(110,90,255,.4);transition:.28s}
+.qbanner:hover{transform:translateY(-5px);box-shadow:0 26px 56px rgba(110,90,255,.55)}
+.qbanner .qi{font-size:60px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.qbanner .qt{flex:1;min-width:0}.qbanner h2{margin:0;font-size:clamp(26px,4vw,34px);letter-spacing:-.03em}.qbanner p{margin:4px 0 0;color:#eaf0ff;font-size:17px}
+.qbanner .qgo{flex:none;background:#fff;color:#4a3bd6;font-weight:800;padding:13px 22px;border-radius:16px}
+@media(max-width:700px){.qbanner{flex-direction:column;align-items:flex-start}}
 footer{margin-top:60px;padding:34px 20px 44px;text-align:center;color:var(--mut);border-top:1px solid var(--line);font-size:15px}footer b{color:var(--ink)}
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
@@ -89,7 +95,7 @@ footer{margin-top:60px;padding:34px 20px 44px;text-align:center;color:var(--mut)
 <body>
 <header class="top">
  <a class="lg" href="#top"><img class="logo" style="width:32px;height:32px" src="assets/python-logo.svg" alt="">Python for Kids</a>
- <nav><a href="#how">How it works</a><a href="#lessons">Lessons</a><a href="#soon">Coming soon</a></nav>
+ <nav><a href="#how">How it works</a><a href="#lessons">Lessons</a><a href="#quiz">Quiz Prep</a><a href="#soon">Coming soon</a></nav>
  <span class="who">👦 Esse's course</span>
 </header>
 
@@ -108,7 +114,7 @@ footer{margin-top:60px;padding:34px 20px 44px;text-align:center;color:var(--mut)
   <div class="stats">
    <div class="stat"><b>7</b><span>lessons</span></div>
    <div class="stat"><b>7</b><span>games</span></div>
-   <div class="stat"><b>150+</b><span>questions</span></div>
+   <div class="stat"><b>1000+</b><span>quiz questions</span></div>
    <div class="stat"><b>0</b><span>installs needed</span></div>
   </div>
  </div>
@@ -158,6 +164,14 @@ footer{margin-top:60px;padding:34px 20px 44px;text-align:center;color:var(--mut)
      <div class="game">🦸<div>Hero Quest<small>5 worlds, 5 bosses · 15 stages</small></div></div>
      <a class="go" href="1.4-type-case-and-comments.html">Start lesson ▶</a></div></article>
   </div>
+ </section>
+
+ <section class="sec" id="quiz">
+  <a class="qbanner rv" href="quiz-prep.html">
+   <div class="qi">🎯</div>
+   <div class="qt"><h2>Quiz Prep</h2><p>Choose your topics, pick 30 to 100 questions, take the quiz and see your marks. <b>1000+ questions</b> from 7 topics, with a review of every answer.</p></div>
+   <span class="qgo">Start practising ▶</span>
+  </a>
  </section>
 
  <section class="sec" id="soon">

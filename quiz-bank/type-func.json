@@ -1,0 +1,1751 @@
+{
+ "id": "type-func",
+ "title": "The type() Function",
+ "icon": "🕵️",
+ "lesson": "1.4",
+ "color": "#14B8A6",
+ "blurb": "Ask Python what KIND of data is inside a box",
+ "order": 6,
+ "questions": [
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What will Python print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'number'>",
+    "<class 'str'>",
+    "<class 'float'>"
+   ],
+   "a": 0,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'int'>`.",
+   "code": "print(type(7))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What will Python print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'number'>"
+   ],
+   "a": 1,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'float'>`.",
+   "code": "print(type(2.5))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is the output?",
+   "o": [
+    "<class 'number'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'int'>"
+   ],
+   "a": 2,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'str'>`.",
+   "code": "print(type(\"cat\"))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python runs this. What shows up?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'number'>",
+    "<class 'int'>"
+   ],
+   "a": 3,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'int'>`.",
+   "code": "print(type(100))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What will Python print?",
+   "o": [
+    "<class 'float'>",
+    "<class 'number'>",
+    "<class 'str'>",
+    "<class 'int'>"
+   ],
+   "a": 0,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'float'>`.",
+   "code": "print(type(0.5))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What will Python print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "<class 'number'>"
+   ],
+   "a": 1,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'str'>`.",
+   "code": "print(type('hello'))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is the output?",
+   "o": [
+    "<class 'number'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'int'>"
+   ],
+   "a": 2,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'str'>`.",
+   "code": "print(type(\"5\"))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python runs this. What shows up?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'number'>",
+    "<class 'float'>"
+   ],
+   "a": 3,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'float'>`.",
+   "code": "print(type(3.0))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What will Python print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'number'>",
+    "<class 'str'>",
+    "<class 'float'>"
+   ],
+   "a": 0,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'int'>`.",
+   "code": "print(type(-4))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What will Python print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "<class 'number'>"
+   ],
+   "a": 1,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'str'>`.",
+   "code": "print(type(\"3.5\"))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is the output?",
+   "o": [
+    "<class 'number'>",
+    "<class 'str'>",
+    "<class 'int'>",
+    "<class 'float'>"
+   ],
+   "a": 2,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'int'>`.",
+   "code": "print(type(12))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python runs this. What shows up?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'number'>",
+    "<class 'float'>"
+   ],
+   "a": 3,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'float'>`.",
+   "code": "print(type(9.75))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What will Python print?",
+   "o": [
+    "<class 'str'>",
+    "<class 'number'>",
+    "<class 'float'>",
+    "<class 'int'>"
+   ],
+   "a": 0,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'str'>`.",
+   "code": "print(type('x'))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What will Python print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "<class 'number'>"
+   ],
+   "a": 1,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'str'>`.",
+   "code": "print(type(\"\"))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is the output?",
+   "o": [
+    "<class 'number'>",
+    "<class 'str'>",
+    "<class 'int'>",
+    "<class 'float'>"
+   ],
+   "a": 2,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'int'>`.",
+   "code": "print(type(0))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Python runs this. What shows up?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'number'>",
+    "<class 'float'>"
+   ],
+   "a": 3,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'float'>`.",
+   "code": "print(type(-2.5))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What will Python print?",
+   "o": [
+    "<class 'str'>",
+    "<class 'number'>",
+    "<class 'float'>",
+    "<class 'int'>"
+   ],
+   "a": 0,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'str'>`.",
+   "code": "print(type(\"Esse\"))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What will Python print?",
+   "o": [
+    "<class 'float'>",
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'number'>"
+   ],
+   "a": 1,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'int'>`.",
+   "code": "print(type(42))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is the output?",
+   "o": [
+    "<class 'number'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "<class 'int'>"
+   ],
+   "a": 2,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'float'>`.",
+   "code": "print(type(1.0))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Python runs this. What shows up?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'number'>",
+    "<class 'str'>"
+   ],
+   "a": 3,
+   "why": "`type()` tells the kind of data. The answer is written as `<class 'str'>`.",
+   "code": "print(type('2'))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does this print?",
+   "o": [
+    "<class 'str'>",
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'box'>"
+   ],
+   "a": 0,
+   "why": "The box `pet` holds \"dog\", so `type(pet)` is `<class 'str'>`.",
+   "code": "pet = \"dog\"\nprint(type(pet))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which output is right?",
+   "o": [
+    "<class 'float'>",
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'box'>"
+   ],
+   "a": 1,
+   "why": "The box `age` holds 6, so `type(age)` is `<class 'int'>`.",
+   "code": "age = 6\nprint(type(age))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What shows on the screen?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "<class 'box'>"
+   ],
+   "a": 2,
+   "why": "The box `cost` holds 1.25, so `type(cost)` is `<class 'float'>`.",
+   "code": "cost = 1.25\nprint(type(cost))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does this print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'box'>",
+    "<class 'str'>"
+   ],
+   "a": 3,
+   "why": "The box `fruit` holds 'plum', so `type(fruit)` is `<class 'str'>`.",
+   "code": "fruit = 'plum'\nprint(type(fruit))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which output is right?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'box'>"
+   ],
+   "a": 0,
+   "why": "The box `lives` holds 3, so `type(lives)` is `<class 'int'>`.",
+   "code": "lives = 3\nprint(type(lives))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What shows on the screen?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'box'>"
+   ],
+   "a": 1,
+   "why": "The box `temp` holds 20.5, so `type(temp)` is `<class 'float'>`.",
+   "code": "temp = 20.5\nprint(type(temp))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'box'>"
+   ],
+   "a": 2,
+   "why": "The box `zip` holds \"90210\", so `type(zip)` is `<class 'str'>`.",
+   "code": "zip = \"90210\"\nprint(type(zip))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which output is right?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'box'>",
+    "<class 'int'>"
+   ],
+   "a": 3,
+   "why": "The box `moons` holds 0, so `type(moons)` is `<class 'int'>`.",
+   "code": "moons = 0\nprint(type(moons))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What shows on the screen?",
+   "o": [
+    "<class 'float'>",
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'box'>"
+   ],
+   "a": 0,
+   "why": "The box `score` holds 7.0, so `type(score)` is `<class 'float'>`.",
+   "code": "score = 7.0\nprint(type(score))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "<class 'box'>"
+   ],
+   "a": 1,
+   "why": "The box `game` holds \"chess\", so `type(game)` is `<class 'str'>`.",
+   "code": "game = \"chess\"\nprint(type(game))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which output is right?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'int'>",
+    "<class 'box'>"
+   ],
+   "a": 2,
+   "why": "The box `level` holds -1, so `type(level)` is `<class 'int'>`.",
+   "code": "level = -1\nprint(type(level))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What shows on the screen?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'box'>",
+    "<class 'float'>"
+   ],
+   "a": 3,
+   "why": "The box `pi` holds 3.14, so `type(pi)` is `<class 'float'>`.",
+   "code": "pi = 3.14\nprint(type(pi))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'str'>",
+    "<class 'int'>",
+    "<class 'float'>",
+    "Error"
+   ],
+   "a": 0,
+   "why": "A box keeps only its newest value, so `type()` reports the newest kind.",
+   "code": "x = 10\nx = \"ten\"\nprint(type(x))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Follow the box. What is the output?",
+   "o": [
+    "<class 'float'>",
+    "<class 'int'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 1,
+   "why": "A box keeps only its newest value, so `type()` reports the newest kind.",
+   "code": "a = \"5\"\na = 5\nprint(type(a))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What will you see?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "Error"
+   ],
+   "a": 2,
+   "why": "A box keeps only its newest value, so `type()` reports the newest kind.",
+   "code": "n = 3\nn = 3.5\nprint(type(n))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error",
+    "<class 'int'>"
+   ],
+   "a": 3,
+   "why": "A box keeps only its newest value, so `type()` reports the newest kind.",
+   "code": "v = 2.5\nv = 2\nprint(type(v))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Follow the box. What is the output?",
+   "o": [
+    "<class 'str'>\n<class 'int'>",
+    "<class 'int'>\n<class 'str'>",
+    "<class 'str'>\n<class 'str'>",
+    "<class 'int'>\n<class 'int'>"
+   ],
+   "a": 0,
+   "why": "A box keeps only its newest value, so `type()` reports the newest kind.",
+   "code": "s = \"hi\"\nprint(type(s))\ns = 8\nprint(type(s))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What will you see?",
+   "o": [
+    "<class 'float'>\n<class 'int'>",
+    "<class 'int'>\n<class 'float'>",
+    "<class 'int'>\n<class 'int'>",
+    "<class 'float'>\n<class 'float'>"
+   ],
+   "a": 1,
+   "why": "A box keeps only its newest value, so `type()` reports the newest kind.",
+   "code": "box = 7\nprint(type(box))\nbox = 7.0\nprint(type(box))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'int'>",
+    "Error"
+   ],
+   "a": 2,
+   "why": "A box keeps only its newest value, so `type()` reports the newest kind.",
+   "code": "t = 'cat'\nt = 1.5\nt = 2\nprint(type(t))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Follow the box. What is the output?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error",
+    "<class 'int'>"
+   ],
+   "a": 3,
+   "why": "A box keeps only its newest value, so `type()` reports the newest kind.",
+   "code": "p = 1\np = p + 1\nprint(type(p))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What will you see?",
+   "o": [
+    "<class 'str'>",
+    "<class 'int'>",
+    "<class 'float'>",
+    "Error"
+   ],
+   "a": 0,
+   "why": "A box keeps only its newest value, so `type()` reports the newest kind.",
+   "code": "k = 0.5\nk = \"half\"\nprint(type(k))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'float'>\n<class 'str'>",
+    "<class 'str'>\n<class 'float'>",
+    "<class 'str'>\n<class 'str'>",
+    "<class 'float'>\n<class 'float'>"
+   ],
+   "a": 1,
+   "why": "A box keeps only its newest value, so `type()` reports the newest kind.",
+   "code": "n = \"1\"\nprint(type(n))\nn = 1.0\nprint(type(n))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Follow the box. What is the output?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "Error"
+   ],
+   "a": 2,
+   "why": "A box keeps only its newest value, so `type()` reports the newest kind.",
+   "code": "z = 100\nz = z + 0.5\nprint(type(z))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What will you see?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "Error",
+    "<class 'str'>"
+   ],
+   "a": 3,
+   "why": "A box keeps only its newest value, so `type()` reports the newest kind.",
+   "code": "q = 'a'\nq = 'b'\nprint(type(q))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does Python print for the type of the answer?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 0,
+   "why": "`2 + 3` equals 5. If any number has a dot the answer is a `float`; otherwise it is an `int`.",
+   "code": "print(type(2 + 3))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does Python print for the type of the answer?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 1,
+   "why": "`4 + 1.5` equals 5.5. If any number has a dot the answer is a `float`; otherwise it is an `int`.",
+   "code": "print(type(4 + 1.5))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does Python print for the type of the answer?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "Error"
+   ],
+   "a": 2,
+   "why": "`2.5 + 2.5` equals 5.0. If any number has a dot the answer is a `float`; otherwise it is an `int`.",
+   "code": "print(type(2.5 + 2.5))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does Python print for the type of the answer?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error",
+    "<class 'int'>"
+   ],
+   "a": 3,
+   "why": "`10 - 4` equals 6. If any number has a dot the answer is a `float`; otherwise it is an `int`.",
+   "code": "print(type(10 - 4))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does Python print for the type of the answer?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 0,
+   "why": "`3 * 2` equals 6. If any number has a dot the answer is a `float`; otherwise it is an `int`.",
+   "code": "print(type(3 * 2))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does Python print for the type of the answer?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 1,
+   "why": "`3 * 0.5` equals 1.5. If any number has a dot the answer is a `float`; otherwise it is an `int`.",
+   "code": "print(type(3 * 0.5))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does Python print for the type of the answer?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "Error"
+   ],
+   "a": 2,
+   "why": "`7 - 2.0` equals 5.0. If any number has a dot the answer is a `float`; otherwise it is an `int`.",
+   "code": "print(type(7 - 2.0))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does Python print for the type of the answer?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error",
+    "<class 'int'>"
+   ],
+   "a": 3,
+   "why": "`1 + 1` equals 2. If any number has a dot the answer is a `float`; otherwise it is an `int`.",
+   "code": "print(type(1 + 1))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does Python print for the type of the answer?",
+   "o": [
+    "<class 'float'>",
+    "<class 'int'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 0,
+   "why": "`0.5 + 0.5` equals 1.0. If any number has a dot the answer is a `float`; otherwise it is an `int`.",
+   "code": "print(type(0.5 + 0.5))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does Python print for the type of the answer?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 1,
+   "why": "`6 * 1.5` equals 9.0. If any number has a dot the answer is a `float`; otherwise it is an `int`.",
+   "code": "print(type(6 * 1.5))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does Python print for the type of the answer?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'int'>",
+    "Error"
+   ],
+   "a": 2,
+   "why": "`8 - 3` equals 5. If any number has a dot the answer is a `float`; otherwise it is an `int`.",
+   "code": "print(type(8 - 3))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does Python print for the type of the answer?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "Error",
+    "<class 'float'>"
+   ],
+   "a": 3,
+   "why": "`2.0 * 2` equals 4.0. If any number has a dot the answer is a `float`; otherwise it is an `int`.",
+   "code": "print(type(2.0 * 2))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'float'>",
+    "<class 'int'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 0,
+   "why": "`c` is 7.5, so its type is `<class 'float'>`.",
+   "code": "a = 3\nb = 4.5\nc = a + b\nprint(type(c))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'float'>",
+    "<class 'int'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 1,
+   "why": "`c` is 10, so its type is `<class 'int'>`.",
+   "code": "a = 5\nb = 2\nc = a * b\nprint(type(c))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "Error"
+   ],
+   "a": 2,
+   "why": "`c` is 9.0, so its type is `<class 'float'>`.",
+   "code": "a = 9.5\nb = 0.5\nc = a - b\nprint(type(c))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error",
+    "<class 'int'>"
+   ],
+   "a": 3,
+   "why": "`c` is -6, so its type is `<class 'int'>`.",
+   "code": "a = 2\nb = 8\nc = a - b\nprint(type(c))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'int'>\n<class 'str'>",
+    "<class 'str'>\n<class 'int'>",
+    "<class 'int'>\n<class 'int'>",
+    "<class 'str'>\n<class 'str'>"
+   ],
+   "a": 0,
+   "why": "Quotes make text. `5` is an `int` but `\"5\"` is a `str`. A dot makes a `float`.",
+   "code": "print(type(5))\nprint(type(\"5\"))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is the output?",
+   "o": [
+    "<class 'str'>\n<class 'float'>",
+    "<class 'float'>\n<class 'str'>",
+    "<class 'float'>\n<class 'float'>",
+    "<class 'str'>\n<class 'str'>"
+   ],
+   "a": 1,
+   "why": "Quotes make text. `5` is an `int` but `\"5\"` is a `str`. A dot makes a `float`.",
+   "code": "print(type(2.0))\nprint(type(\"2.0\"))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'str'>\n<class 'int'>",
+    "<class 'int'>\n<class 'int'>",
+    "<class 'int'>\n<class 'str'>",
+    "<class 'str'>\n<class 'str'>"
+   ],
+   "a": 2,
+   "why": "Quotes make text. `5` is an `int` but `\"5\"` is a `str`. A dot makes a `float`.",
+   "code": "a = 8\nb = \"8\"\nprint(type(a))\nprint(type(b))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What is the output?",
+   "o": [
+    "<class 'float'>\n<class 'str'>",
+    "<class 'str'>\n<class 'str'>",
+    "<class 'float'>\n<class 'float'>",
+    "<class 'str'>\n<class 'float'>"
+   ],
+   "a": 3,
+   "why": "Quotes make text. `5` is an `int` but `\"5\"` is a `str`. A dot makes a `float`.",
+   "code": "a = 1.5\nb = '1.5'\nprint(type(b))\nprint(type(a))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'int'>\n<class 'float'>\n<class 'str'>",
+    "<class 'str'>\n<class 'float'>\n<class 'int'>",
+    "<class 'int'>\n<class 'int'>\n<class 'int'>",
+    "<class 'str'>\n<class 'str'>\n<class 'str'>"
+   ],
+   "a": 0,
+   "why": "Quotes make text. `5` is an `int` but `\"5\"` is a `str`. A dot makes a `float`.",
+   "code": "x = 3\ny = 3.0\nz = \"3\"\nprint(type(x))\nprint(type(y))\nprint(type(z))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What is the output?",
+   "o": [
+    "<class 'int'>\n<class 'str'>",
+    "<class 'str'>\n<class 'int'>",
+    "<class 'str'>\n<class 'str'>",
+    "<class 'int'>\n<class 'int'>"
+   ],
+   "a": 1,
+   "why": "Quotes make text. `5` is an `int` but `\"5\"` is a `str`. A dot makes a `float`.",
+   "code": "x = \"10\"\ny = 10\nprint(type(x))\nprint(type(y))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 2,
+   "why": "Quotes make text. `5` is an `int` but `\"5\"` is a `str`. A dot makes a `float`.",
+   "code": "a = 0\nb = \"0\"\nprint(type(b))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What is the output?",
+   "o": [
+    "<class 'str'>\n<class 'float'>\n<class 'int'>",
+    "<class 'int'>\n<class 'int'>\n<class 'int'>",
+    "<class 'str'>\n<class 'str'>\n<class 'str'>",
+    "<class 'int'>\n<class 'float'>\n<class 'str'>"
+   ],
+   "a": 3,
+   "why": "Quotes make text. `5` is an `int` but `\"5\"` is a `str`. A dot makes a `float`.",
+   "code": "print(type(7))\nprint(type(7.0))\nprint(type('7'))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 0,
+   "why": "`b = a` copies the value into `b`, so `b` starts with the same type. Changing one box later does not change the other.",
+   "code": "a = 5\nb = a\nprint(type(b))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "Error"
+   ],
+   "a": 1,
+   "why": "`b = a` copies the value into `b`, so `b` starts with the same type. Changing one box later does not change the other.",
+   "code": "a = \"cat\"\nb = a\nprint(type(b))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'int'>\n<class 'float'>",
+    "<class 'int'>\n<class 'int'>",
+    "<class 'float'>\n<class 'float'>",
+    "<class 'int'>\n<class 'str'>"
+   ],
+   "a": 2,
+   "why": "`b = a` copies the value into `b`, so `b` starts with the same type. Changing one box later does not change the other.",
+   "code": "a = 2.5\nb = a\nprint(type(a))\nprint(type(b))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'int'>\n<class 'str'>",
+    "<class 'str'>\n<class 'str'>",
+    "<class 'int'>\n<class 'int'>",
+    "<class 'str'>\n<class 'int'>"
+   ],
+   "a": 3,
+   "why": "`b = a` copies the value into `b`, so `b` starts with the same type. Changing one box later does not change the other.",
+   "code": "x = 9\ny = x\nx = \"nine\"\nprint(type(x))\nprint(type(y))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'float'>",
+    "<class 'int'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 0,
+   "why": "`b = a` copies the value into `b`, so `b` starts with the same type. Changing one box later does not change the other.",
+   "code": "a = 1.5\nb = a\nc = b\nprint(type(c))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'int'>\n<class 'float'>",
+    "<class 'float'>\n<class 'int'>",
+    "<class 'float'>\n<class 'float'>",
+    "<class 'int'>\n<class 'int'>"
+   ],
+   "a": 1,
+   "why": "`b = a` copies the value into `b`, so `b` starts with the same type. Changing one box later does not change the other.",
+   "code": "a = 4\nb = a\na = 4.5\nprint(type(a))\nprint(type(b))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "<class 'int'>\n<class 'str'>",
+    "<class 'str'>\n<class 'str'>",
+    "<class 'str'>\n<class 'int'>",
+    "<class 'int'>\n<class 'int'>"
+   ],
+   "a": 2,
+   "why": "`b = a` copies the value into `b`, so `b` starts with the same type. Changing one box later does not change the other.",
+   "code": "a = 'hi'\nb = a\nb = 7\nprint(type(a))\nprint(type(b))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does `type()` tell us?",
+   "o": [
+    "The color of the data",
+    "How big the screen is",
+    "How fast Python is",
+    "The kind of data"
+   ],
+   "a": 3,
+   "why": "`type()` shows if something is an `int`, `float` or `str`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Why do we write `print(type(x))`?",
+   "o": [
+    "`print` lets us SEE the answer",
+    "`print` makes `x` bigger",
+    "`print` changes the type",
+    "`print` deletes `x`"
+   ],
+   "a": 0,
+   "why": "`type(x)` gives the answer but `print` shows it on the screen."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which word goes in the blank to ask for the kind of data? `print(____(7))`",
+   "o": [
+    "`kind`",
+    "`type`",
+    "`what`",
+    "`show`"
+   ],
+   "a": 1,
+   "why": "The function is named `type`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What goes in the blank? `____(type(5))` to show the answer",
+   "o": [
+    "`box`",
+    "`int`",
+    "`print`",
+    "`quote`"
+   ],
+   "a": 2,
+   "why": "`print()` shows things on the screen."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What shows for `print(type(7))`?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "7",
+    "<class 'int'>"
+   ],
+   "a": 3,
+   "why": "7 is a whole number."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What shows for `print(type(7.5))`?",
+   "o": [
+    "<class 'float'>",
+    "<class 'int'>",
+    "<class 'str'>",
+    "7.5"
+   ],
+   "a": 0,
+   "why": "7.5 has a dot."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What shows for `print(type(\"7\"))`?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "7"
+   ],
+   "a": 1,
+   "why": "Quotes make it text."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is the answer for a whole number?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'int'>",
+    "<class 'dot'>"
+   ],
+   "a": 2,
+   "why": "Whole numbers are `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is the answer for text?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'text'>",
+    "<class 'str'>"
+   ],
+   "a": 3,
+   "why": "Text is `str`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is the answer for a number with a dot?",
+   "o": [
+    "<class 'float'>",
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'dot'>"
+   ],
+   "a": 0,
+   "why": "Numbers with a dot are `float`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line shows the type of `age` on the screen?",
+   "o": [
+    "`type(print(age))`",
+    "`print(type(age))`",
+    "`print(age)`",
+    "`type age`"
+   ],
+   "a": 1,
+   "why": "`type(age)` goes inside `print()`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line asks for the type of `score` the right way?",
+   "o": [
+    "`print(type(score)`",
+    "`print type(score)`",
+    "`print(type(score))`",
+    "`print(type score)`"
+   ],
+   "a": 2,
+   "why": "Brackets must match and open and close."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What goes in the blank? `print(type(____))` should show <class 'str'>",
+   "o": [
+    "`dog`",
+    "`8`",
+    "`8.8`",
+    "`\"dog\"`"
+   ],
+   "a": 3,
+   "why": "Only text in quotes is a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What goes in the blank? `print(type(____))` should show <class 'float'>",
+   "o": [
+    "`4.0`",
+    "`4`",
+    "`\"4.0\"`",
+    "`'four'`"
+   ],
+   "a": 0,
+   "why": "A dot with no quotes makes a `float`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What goes in the blank? `print(type(____))` should show <class 'int'>",
+   "o": [
+    "`2.5`",
+    "`25`",
+    "`\"25\"`",
+    "`'2.5'`"
+   ],
+   "a": 1,
+   "why": "A whole number with no quotes is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which value makes `print(type(x))` show <class 'str'>?",
+   "o": [
+    "`x = 1`",
+    "`x = 1.0`",
+    "`x = \"1\"`",
+    "`x = -1`"
+   ],
+   "a": 2,
+   "why": "`\"1\"` has quotes."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which value makes `print(type(x))` show <class 'float'>?",
+   "o": [
+    "`x = 1`",
+    "`x = \"1\"`",
+    "`x = '1.0'`",
+    "`x = 1.0`"
+   ],
+   "a": 3,
+   "why": "The dot with no quotes makes a float."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which value makes `print(type(x))` show <class 'int'>?",
+   "o": [
+    "`x = 10`",
+    "`x = 10.0`",
+    "`x = \"10\"`",
+    "`x = '10.0'`"
+   ],
+   "a": 0,
+   "why": "A plain whole number is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does the word `class` mean in <class 'int'>?",
+   "o": [
+    "A school lesson",
+    "It is just how Python names the kind",
+    "A color",
+    "An error message"
+   ],
+   "a": 1,
+   "why": "Python writes it like that, and `int` is the kind."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What happens if you write `type(5)` with no `print`?",
+   "o": [
+    "It shows <class 'int'>",
+    "It shows an error",
+    "Nothing is shown on the screen",
+    "It shows 5"
+   ],
+   "a": 2,
+   "why": "Python finds the answer but you asked it to show nothing."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "A box has `\"7\"`. Which line shows <class 'str'>?",
+   "o": [
+    "`print(type(7))`",
+    "`print(type(7.0))`",
+    "`print(type(-7))`",
+    "`print(type(\"7\"))`"
+   ],
+   "a": 3,
+   "why": "Only `\"7\"` is text."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which outputs would come from `print(type(1))` and `print(type(1.0))`, in order?",
+   "o": [
+    "<class 'int'> then <class 'float'>",
+    "<class 'float'> then <class 'int'>",
+    "<class 'int'> then <class 'int'>",
+    "<class 'str'> then <class 'str'>"
+   ],
+   "a": 0,
+   "why": "1 is int and 1.0 is float."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What is the best way to find if `mystery` is a number or text?",
+   "o": [
+    "`print(mystery + 1)`",
+    "`print(type(mystery))`",
+    "`print(mystery mystery)`",
+    "`type = mystery`"
+   ],
+   "a": 1,
+   "why": "`type()` is made for this question."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "After `x = 4` then `x = \"four\"`, what is `type(x)`?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'four'>"
+   ],
+   "a": 2,
+   "why": "The box keeps the newest value: text."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "A box has the value `3 + 4`. What is its type?",
+   "o": [
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'sum'>",
+    "<class 'int'>"
+   ],
+   "a": 3,
+   "why": "3 + 4 is 7, a whole number."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`type()` tells us the kind of data.",
+   "a": true,
+   "why": "That is its job."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`print(type(5))` shows <class 'int'>.",
+   "a": true,
+   "why": "5 is a whole number."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`print(type(2.5))` shows <class 'int'>.",
+   "a": false,
+   "why": "2.5 has a dot so it shows <class 'float'>."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`print(type(\"hi\"))` shows <class 'str'>.",
+   "a": true,
+   "why": "Text in quotes is `str`."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "We use `print()` so we can SEE the answer.",
+   "a": true,
+   "why": "`print` shows it on the screen."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`type()` can tell if data is a whole number.",
+   "a": true,
+   "why": "It shows <class 'int'>."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`type()` changes a number into text.",
+   "a": false,
+   "why": "It only tells the kind. It changes nothing."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(type(\"5\"))` shows <class 'int'>.",
+   "a": false,
+   "why": "Quotes make it text: <class 'str'>."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(type(5.0))` shows <class 'float'>.",
+   "a": true,
+   "why": "5.0 has a dot."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`type(3)` and `type(3.0)` give the same answer.",
+   "a": false,
+   "why": "One is `int`, one is `float`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`type(\"3\")` and `type('3')` give the same answer.",
+   "a": true,
+   "why": "Both are `str`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "The answer of `type(7)` is written <class 'int'>.",
+   "a": true,
+   "why": "That is the exact way Python writes it."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`type(x)` changes `x`.",
+   "a": false,
+   "why": "It only looks. `x` stays the same."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A box can hold `5` now and `\"five\"` later.",
+   "a": true,
+   "why": "A box can get a new value, and the type follows."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(type(-8))` shows <class 'float'>.",
+   "a": false,
+   "why": "-8 has no dot, so <class 'int'>."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`print(type(2 + 3))` shows <class 'int'>.",
+   "a": true,
+   "why": "2 + 3 is 5, a whole number."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`print(type(2 + 3.5))` shows <class 'float'>.",
+   "a": true,
+   "why": "The answer 5.5 has a dot."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`print(type(2 * 3.0))` shows <class 'int'>.",
+   "a": false,
+   "why": "2 * 3.0 is 6.0, a `float`."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "If `b = a`, then `b` has the same type as `a` at that moment.",
+   "a": true,
+   "why": "`b` gets a copy of the same value."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`x = \"5\"` then `print(type(x))` shows <class 'int'>.",
+   "a": false,
+   "why": "x holds text, so <class 'str'>."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "This prints <class 'float'>.",
+   "a": true,
+   "why": "`pi` is 3.14, a float.",
+   "code": "pi = 3.14\nprint(type(pi))"
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "This prints <class 'int'>.",
+   "a": false,
+   "why": "`\"12\"` is text, so it prints <class 'str'>.",
+   "code": "n = \"12\"\nprint(type(n))"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "The two lines print <class 'str'> and then <class 'int'>.",
+   "a": true,
+   "why": "`b` is `\"2\"` (text) and `a` is 2 (whole number).",
+   "code": "a = 2\nb = \"2\"\nprint(type(b))\nprint(type(a))"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "This prints <class 'float'> because `x` was changed to 1.5.",
+   "a": true,
+   "why": "The newest value 1.5 is a float.",
+   "code": "x = 1\nx = 1.5\nprint(type(x))"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "This prints <class 'int'>.",
+   "a": false,
+   "why": "`y` is 4.0 after the math, so it is a `float`.",
+   "code": "y = 8\ny = y - 4.0\nprint(type(y))"
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "This prints <class 'str'>.",
+   "a": false,
+   "why": "`c = a` copies 6, so `c` is an int.",
+   "code": "a = 6\nc = a\nprint(type(c))"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "This prints <class 'int'> on both lines.",
+   "a": false,
+   "why": "The second line shows <class 'float'> because 3 + 0.5 is 3.5.",
+   "code": "n = 3\nprint(type(n))\nn = n + 0.5\nprint(type(n))"
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "This code shows nothing on the screen.",
+   "a": true,
+   "why": "There is no `print`, so nothing is shown.",
+   "code": "x = 5\ntype(x)"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which line does NOT show the type on screen?",
+   "o": [
+    "`type(pet)`",
+    "`print(type(pet))`",
+    "`print(type(\"cat\"))`",
+    "`print(type(3))`"
+   ],
+   "a": 0,
+   "why": "Without `print` the answer is not shown."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does `print(type(\"Esse\"))` show?",
+   "o": [
+    "<class 'Esse'>",
+    "<class 'str'>",
+    "<class 'name'>",
+    "<class 'int'>"
+   ],
+   "a": 1,
+   "why": "The text in quotes is a `str`, not a class named after the word."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'float'>",
+    "Error"
+   ],
+   "a": 2,
+   "why": "Check each value: quotes mean `str`, a dot means `float`, a plain whole number means `int`.",
+   "code": "print(type(1.5 + 1.5))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'str'>",
+    "Error",
+    "<class 'float'>"
+   ],
+   "a": 3,
+   "why": "Check each value: quotes mean `str`, a dot means `float`, a plain whole number means `int`.",
+   "code": "print(type(1.5 * 0))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this print?",
+   "o": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "Error"
+   ],
+   "a": 0,
+   "why": "Check each value: quotes mean `str`, a dot means `float`, a plain whole number means `int`.",
+   "code": "print(type(5 - 5))",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this print?",
+   "o": [
+    "<class 'float'>\n<class 'int'>\n<class 'str'>",
+    "<class 'str'>\n<class 'int'>\n<class 'float'>",
+    "<class 'str'>\n<class 'str'>\n<class 'str'>",
+    "<class 'float'>\n<class 'float'>\n<class 'float'>"
+   ],
+   "a": 1,
+   "why": "Check each value: quotes mean `str`, a dot means `float`, a plain whole number means `int`.",
+   "code": "print(type(\"3\"))\nprint(type(3))\nprint(type(3.0))",
+   "v": "out"
+  }
+ ]
+}

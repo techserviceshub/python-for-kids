@@ -1,0 +1,1852 @@
+{
+ "id": "variables",
+ "title": "Variables & Changing Values",
+ "icon": "📦",
+ "lesson": "1.2",
+ "color": "#FF8A3D",
+ "blurb": "Variable boxes, the = sign, changing values and copying",
+ "order": 3,
+ "questions": [
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "score = 5\nprint(score)",
+   "q": "What does Python print?",
+   "o": [
+    "5",
+    "score",
+    "0",
+    "\"score\""
+   ],
+   "a": 0,
+   "why": "`score` is a box with 5 inside. `print(score)` shows what is inside.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "pet = \"cat\"\nprint(pet)",
+   "q": "What does Python print?",
+   "o": [
+    "pet",
+    "cat",
+    "\"cat\"",
+    "dog"
+   ],
+   "a": 1,
+   "why": "`pet` holds the word cat. Printing a variable shows the value, without quotes.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "apples = 3\nprint(apples)",
+   "q": "What does Python print?",
+   "o": [
+    "apples",
+    "30",
+    "3",
+    "3 apples"
+   ],
+   "a": 2,
+   "why": "The box `apples` has 3 inside, so 3 is printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "name = \"Esse\"\nprint(name)",
+   "q": "What does Python print?",
+   "o": [
+    "name",
+    "\"Esse\"",
+    "Name",
+    "Esse"
+   ],
+   "a": 3,
+   "why": "Python prints what is inside the box: Esse.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "x = 10\nprint(\"x\")",
+   "q": "What does Python print?",
+   "o": [
+    "x",
+    "10",
+    "\"x\"",
+    "Error"
+   ],
+   "a": 0,
+   "why": "`\"x\"` has quotes, so it is just the letter x. It is not the box.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "coins = 7\nprint(coins)",
+   "q": "What does Python print?",
+   "o": [
+    "coins",
+    "7",
+    "70",
+    "Error"
+   ],
+   "a": 1,
+   "why": "`coins` holds 7, so 7 is printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "a = 30\na = 40\nprint(a)",
+   "q": "What does Python print?",
+   "o": [
+    "30",
+    "70",
+    "40",
+    "a"
+   ],
+   "a": 2,
+   "why": "The newest value wins. `a` was 30, then 40 was put in. The box now has 40.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "lives = 3\nlives = 2\nprint(lives)",
+   "q": "What does Python print?",
+   "o": [
+    "3",
+    "5",
+    "1",
+    "2"
+   ],
+   "a": 3,
+   "why": "The new value 2 replaces the old value 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "fruit = \"pear\"\nfruit = \"plum\"\nprint(fruit)",
+   "q": "What does Python print?",
+   "o": [
+    "plum",
+    "pear",
+    "fruit",
+    "pear plum"
+   ],
+   "a": 0,
+   "why": "A box holds one thing. `plum` replaced `pear`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "star = 9\nprint(star)\nstar = 4\nprint(star)",
+   "q": "What does Python print?",
+   "o": [
+    "4\n9",
+    "9\n4",
+    "9\n9",
+    "4\n4"
+   ],
+   "a": 1,
+   "why": "The first print runs when `star` is 9. Then it changes to 4 and the second print shows 4.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "x = 1\ny = 2\nprint(y)",
+   "q": "What does Python print?",
+   "o": [
+    "1",
+    "2\n1",
+    "2",
+    "12"
+   ],
+   "a": 2,
+   "why": "We print `y`, and `y` holds 2.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "x = 1\ny = 2\nprint(x)\nprint(y)",
+   "q": "What does Python print?",
+   "o": [
+    "2\n1",
+    "12",
+    "1 2",
+    "1\n2"
+   ],
+   "a": 3,
+   "why": "Each print shows one box on its own line.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "hero = \"Mia\"\nprint(\"hero\")",
+   "q": "What does Python print?",
+   "o": [
+    "hero",
+    "Mia",
+    "hero Mia",
+    "Error"
+   ],
+   "a": 0,
+   "why": "With quotes it is the word `hero`, not the box.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "t = 2.5\nprint(t)",
+   "q": "What does Python print?",
+   "o": [
+    "2",
+    "2.5",
+    "t",
+    "25"
+   ],
+   "a": 1,
+   "why": "`t` holds the decimal number 2.5.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "milk = 4\nmilk = 4\nprint(milk)",
+   "q": "What does Python print?",
+   "o": [
+    "8",
+    "44",
+    "4",
+    "milk"
+   ],
+   "a": 2,
+   "why": "Putting 4 in again does not add. The box still has 4.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "cat = \"Tom\"\ndog = \"Rex\"\nprint(dog)",
+   "q": "What does Python print?",
+   "o": [
+    "Tom",
+    "Rex Tom",
+    "cat",
+    "Rex"
+   ],
+   "a": 3,
+   "why": "We print `dog`, and `dog` holds Rex.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "n = 6\nprint(n)\nprint(n)",
+   "q": "What does Python print?",
+   "o": [
+    "6\n6",
+    "6",
+    "66",
+    "n\nn"
+   ],
+   "a": 0,
+   "why": "Printing does not change the box. Both prints show 6.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "book = \"Hat\"\nprint(book)\nbook = \"Cap\"",
+   "q": "What does Python print?",
+   "o": [
+    "Hat\nCap",
+    "Hat",
+    "Cap",
+    "Hat Cap"
+   ],
+   "a": 1,
+   "why": "Only one print runs, and it runs before the change. So it shows Hat.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 5\nb = a\nprint(b)",
+   "q": "What does Python print?",
+   "o": [
+    "a",
+    "10",
+    "5",
+    "b"
+   ],
+   "a": 2,
+   "why": "`b = a` puts a copy of 5 into `b`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 5\nb = a\na = 9\nprint(b)",
+   "q": "What does Python print?",
+   "o": [
+    "9",
+    "14",
+    "a",
+    "5"
+   ],
+   "a": 3,
+   "why": "`b` got a copy of 5. Changing `a` later does not move `b`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 5\nb = a\na = 9\nprint(a)",
+   "q": "What does Python print?",
+   "o": [
+    "9",
+    "5",
+    "14",
+    "b"
+   ],
+   "a": 0,
+   "why": "`a` was changed to 9. The newest value wins.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "x = 2\nx = x + 1\nprint(x)",
+   "q": "What does Python print?",
+   "o": [
+    "2",
+    "3",
+    "21",
+    "3x"
+   ],
+   "a": 1,
+   "why": "`x + 1` is 2 + 1 = 3. Then 3 goes back into `x`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "score = 10\nscore = score + 5\nprint(score)",
+   "q": "What does Python print?",
+   "o": [
+    "10",
+    "5",
+    "15",
+    "105"
+   ],
+   "a": 2,
+   "why": "Python adds first (10 + 5 = 15), then puts 15 into `score`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "lives = 3\nlives = lives - 1\nprint(lives)",
+   "q": "What does Python print?",
+   "o": [
+    "3",
+    "1",
+    "4",
+    "2"
+   ],
+   "a": 3,
+   "why": "3 - 1 is 2. The new 2 goes into `lives`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "n = 4\nn = n * 2\nprint(n)",
+   "q": "What does Python print?",
+   "o": [
+    "8",
+    "4",
+    "6",
+    "42"
+   ],
+   "a": 0,
+   "why": "`n * 2` is 8. The box `n` now holds 8.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "x = 1\nx = x + 1\nx = x + 1\nprint(x)",
+   "q": "What does Python print?",
+   "o": [
+    "1",
+    "3",
+    "2",
+    "11"
+   ],
+   "a": 1,
+   "why": "1 becomes 2, then 2 becomes 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 1\nb = 2\nc = a + b\nprint(c)",
+   "q": "What does Python print?",
+   "o": [
+    "12",
+    "4",
+    "3",
+    "a + b"
+   ],
+   "a": 2,
+   "why": "`a + b` is 1 + 2 = 3, and that is put in `c`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 3\nb = 4\nprint(a + b)",
+   "q": "What does Python print?",
+   "o": [
+    "34",
+    "a + b",
+    "12",
+    "7"
+   ],
+   "a": 3,
+   "why": "Python adds the two boxes: 3 + 4 = 7.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 3\nb = 4\nprint(a * b)",
+   "q": "What does Python print?",
+   "o": [
+    "12",
+    "7",
+    "34",
+    "a * b"
+   ],
+   "a": 0,
+   "why": "The `*` sign means times. 3 times 4 is 12.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 9\nb = 4\nprint(a - b)",
+   "q": "What does Python print?",
+   "o": [
+    "13",
+    "5",
+    "94",
+    "6"
+   ],
+   "a": 1,
+   "why": "9 minus 4 is 5.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "word = \"ice\"\nword2 = \"cream\"\nprint(word + word2)",
+   "q": "What does Python print?",
+   "o": [
+    "ice cream",
+    "ice + cream",
+    "icecream",
+    "cream"
+   ],
+   "a": 2,
+   "why": "`+` glues words together with no space. So we get icecream.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "first = \"Sun\"\nsecond = \"Day\"\nprint(first + second)",
+   "q": "What does Python print?",
+   "o": [
+    "Sun Day",
+    "Sun+Day",
+    "Day",
+    "SunDay"
+   ],
+   "a": 3,
+   "why": "`+` joins words with no space in between.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 7\nb = a\nb = 1\nprint(a)",
+   "q": "What does Python print?",
+   "o": [
+    "7",
+    "1",
+    "8",
+    "b"
+   ],
+   "a": 0,
+   "why": "`b` changed, but `a` keeps its own 7. They are separate boxes.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 7\nb = a\nb = 1\nprint(b)",
+   "q": "What does Python print?",
+   "o": [
+    "7",
+    "1",
+    "8",
+    "a"
+   ],
+   "a": 1,
+   "why": "`b` was changed to 1, so `b` holds 1.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 2\nb = 3\na = b\nprint(a)",
+   "q": "What does Python print?",
+   "o": [
+    "2",
+    "5",
+    "3",
+    "a"
+   ],
+   "a": 2,
+   "why": "`a = b` puts a copy of 3 into `a`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 2\nb = 3\na = b\nprint(b)",
+   "q": "What does Python print?",
+   "o": [
+    "2",
+    "5",
+    "a",
+    "3"
+   ],
+   "a": 3,
+   "why": "`b` is only copied from. It still holds 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "x = 5\ny = x\nx = x + 1\nprint(x)\nprint(y)",
+   "q": "What does Python print?",
+   "o": [
+    "6\n5",
+    "5\n5",
+    "6\n6",
+    "5\n6"
+   ],
+   "a": 0,
+   "why": "`x` becomes 6. `y` took a copy of 5 earlier and keeps it.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "stars = 2\nstars = stars + 2\nstars = stars + 2\nprint(stars)",
+   "q": "What does Python print?",
+   "o": [
+    "2",
+    "6",
+    "4",
+    "8"
+   ],
+   "a": 1,
+   "why": "2 + 2 = 4, then 4 + 2 = 6.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "pizza = 8\npizza = pizza - 3\nprint(pizza)",
+   "q": "What does Python print?",
+   "o": [
+    "8",
+    "11",
+    "5",
+    "3"
+   ],
+   "a": 2,
+   "why": "8 - 3 is 5, and 5 goes back into `pizza`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "price = 1.5\nprice = price + 1\nprint(price)",
+   "q": "What does Python print?",
+   "o": [
+    "1.5",
+    "15",
+    "2",
+    "2.5"
+   ],
+   "a": 3,
+   "why": "1.5 + 1 is 2.5. It stays a decimal number.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 10\nb = 20\nprint(a)\nprint(b)\nprint(a + b)",
+   "q": "What does Python print?",
+   "o": [
+    "10\n20\n30",
+    "10\n20\n10",
+    "30",
+    "10\n20\n1020"
+   ],
+   "a": 0,
+   "why": "The first two prints show each box. The last adds them: 30.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = \"5\"\nb = \"5\"\nprint(a + b)",
+   "q": "What does Python print?",
+   "o": [
+    "10",
+    "55",
+    "5",
+    "a + b"
+   ],
+   "a": 1,
+   "why": "These are words (text) in quotes. `+` glues them: 55, not 10.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 5\nb = 5\nprint(a + b)",
+   "q": "What does Python print?",
+   "o": [
+    "55",
+    "5",
+    "10",
+    "a + b"
+   ],
+   "a": 2,
+   "why": "These are numbers with no quotes. `+` adds them: 10.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "pet = \"dog\"\nprint(pet)\npet = \"fish\"\nprint(pet)",
+   "q": "What does Python print?",
+   "o": [
+    "dog\ndog",
+    "fish\nfish",
+    "fish\ndog",
+    "dog\nfish"
+   ],
+   "a": 3,
+   "why": "Each print shows the value at that moment: dog first, then fish.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "x = 3\nprint(x)\nx = x * 3\nprint(x)",
+   "q": "What does Python print?",
+   "o": [
+    "3\n9",
+    "3\n3",
+    "9\n9",
+    "3\n6"
+   ],
+   "a": 0,
+   "why": "First 3 is printed. Then `x * 3` is 9 and 9 goes into `x`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 4\nb = a + 1\nprint(a)\nprint(b)",
+   "q": "What does Python print?",
+   "o": [
+    "5\n4",
+    "4\n5",
+    "4\n4",
+    "5\n5"
+   ],
+   "a": 1,
+   "why": "`a` stays 4. `b` gets 4 + 1 = 5.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "hp = 100\nhp = hp - 30\nhp = hp - 30\nprint(hp)",
+   "q": "What does Python print?",
+   "o": [
+    "70",
+    "30",
+    "40",
+    "100"
+   ],
+   "a": 2,
+   "why": "100 - 30 = 70, then 70 - 30 = 40.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 6\nprint(a * 2)\nprint(a)",
+   "q": "What does Python print?",
+   "o": [
+    "12\n12",
+    "6\n12",
+    "6\n6",
+    "12\n6"
+   ],
+   "a": 3,
+   "why": "`a * 2` is just printed, it is not saved. `a` is still 6.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 6\na * 2\nprint(a)",
+   "q": "What does Python print?",
+   "o": [
+    "6",
+    "12",
+    "a * 2",
+    "Error"
+   ],
+   "a": 0,
+   "why": "`a * 2` is worked out but not put back in a box. `a` is still 6.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "k = 1\nm = 2\nk = m\nm = k\nprint(k)\nprint(m)",
+   "q": "What does Python print?",
+   "o": [
+    "1\n1",
+    "2\n2",
+    "1\n2",
+    "2\n1"
+   ],
+   "a": 1,
+   "why": "`k = m` makes k 2. Then `m = k` copies 2 into m. Both are 2.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 1\nb = 2\ntemp = a\na = b\nb = temp\nprint(a)\nprint(b)",
+   "q": "What does Python print?",
+   "o": [
+    "1\n2",
+    "1\n1",
+    "2\n1",
+    "2\n2"
+   ],
+   "a": 2,
+   "why": "`temp` keeps the old 1 safe. Then a gets 2 and b gets the 1. They swapped!",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "x = \"red\"\ny = \"blue\"\nhelper = x\nx = y\ny = helper\nprint(x)\nprint(y)",
+   "q": "What does Python print?",
+   "o": [
+    "red\nblue",
+    "blue\nblue",
+    "red\nred",
+    "blue\nred"
+   ],
+   "a": 3,
+   "why": "The helper box saves red. Then x becomes blue and y becomes red.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 5\nb = 8\na = b\nb = a\nprint(a)\nprint(b)",
+   "q": "What does Python print?",
+   "o": [
+    "8\n8",
+    "5\n8",
+    "8\n5",
+    "5\n5"
+   ],
+   "a": 0,
+   "why": "`a = b` makes a 8. Then `b = a` copies 8 again. Without a helper box, the 5 is lost.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 3\nb = a + 2\na = b + 2\nprint(a)\nprint(b)",
+   "q": "What does Python print?",
+   "o": [
+    "3\n5",
+    "7\n5",
+    "5\n7",
+    "9\n5"
+   ],
+   "a": 1,
+   "why": "b = 3 + 2 = 5. Then a = 5 + 2 = 7. So a is 7 and b is 5.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "x = 2\ny = x\nx = x + 5\ny = y + 1\nprint(x)\nprint(y)",
+   "q": "What does Python print?",
+   "o": [
+    "2\n3",
+    "7\n8",
+    "7\n3",
+    "3\n7"
+   ],
+   "a": 2,
+   "why": "x = 2 + 5 = 7. y started as a copy of 2, then 2 + 1 = 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 10\nb = a\na = a - 4\nprint(a + b)",
+   "q": "What does Python print?",
+   "o": [
+    "20",
+    "14",
+    "6",
+    "16"
+   ],
+   "a": 3,
+   "why": "a is now 6, b kept 10. 6 + 10 = 16.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "score = 0\nscore = score + 10\nscore = score + 10\nscore = score - 5\nprint(score)",
+   "q": "What does Python print?",
+   "o": [
+    "15",
+    "20",
+    "10",
+    "25"
+   ],
+   "a": 0,
+   "why": "0 -> 10 -> 20 -> 15.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 1\nb = a\nc = b\na = 9\nprint(c)",
+   "q": "What does Python print?",
+   "o": [
+    "9",
+    "1",
+    "10",
+    "1 9"
+   ],
+   "a": 1,
+   "why": "Each copy is its own box. `c` has the old 1 and does not follow `a`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 2\nb = 3\nc = a * b\na = c\nprint(a)\nprint(b)",
+   "q": "What does Python print?",
+   "o": [
+    "2\n3",
+    "6\n6",
+    "6\n3",
+    "3\n6"
+   ],
+   "a": 2,
+   "why": "c = 6, then a gets 6. b is not touched and still 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "x = 4\nx = x + x\nprint(x)",
+   "q": "What does Python print?",
+   "o": [
+    "4",
+    "44",
+    "16",
+    "8"
+   ],
+   "a": 3,
+   "why": "`x + x` is 4 + 4 = 8.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "x = 3\nx = x * x\nprint(x)",
+   "q": "What does Python print?",
+   "o": [
+    "9",
+    "6",
+    "33",
+    "27"
+   ],
+   "a": 0,
+   "why": "`x * x` is 3 times 3 = 9.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = \"Hi\"\nb = a\na = \"Bye\"\nprint(a)\nprint(b)",
+   "q": "What does Python print?",
+   "o": [
+    "Hi\nHi",
+    "Bye\nHi",
+    "Bye\nBye",
+    "Hi\nBye"
+   ],
+   "a": 1,
+   "why": "b copied Hi. Then a changed to Bye. b still says Hi.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "gold = 5\nsilver = 2\ntotal = gold + silver\ngold = 0\nprint(total)",
+   "q": "What does Python print?",
+   "o": [
+    "0",
+    "5",
+    "7",
+    "2"
+   ],
+   "a": 2,
+   "why": "`total` was worked out as 7 before `gold` changed. It stays 7 and does not update.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "gold = 5\nsilver = 2\ntotal = gold + silver\ngold = 0\nprint(total)\nprint(gold)",
+   "q": "What does Python print?",
+   "o": [
+    "0\n0",
+    "5\n0",
+    "7\n7",
+    "7\n0"
+   ],
+   "a": 3,
+   "why": "total stays 7 because it was already calculated. gold is 0 now.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 1\na = a + 1\nb = a\na = a + 1\nprint(a)\nprint(b)",
+   "q": "What does Python print?",
+   "o": [
+    "3\n2",
+    "3\n3",
+    "2\n3",
+    "2\n2"
+   ],
+   "a": 0,
+   "why": "a becomes 2, b copies 2, then a becomes 3. b stays 2.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "left = \"L\"\nright = \"R\"\ntemp = left\nleft = right\nright = temp\nprint(left + right)",
+   "q": "What does Python print?",
+   "o": [
+    "LR",
+    "RL",
+    "RR",
+    "LL"
+   ],
+   "a": 1,
+   "why": "After the swap left is R and right is L. `+` glues them: RL.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 5\nb = 2\nprint(a - b)\nprint(b - a)",
+   "q": "What does Python print?",
+   "o": [
+    "3\n3",
+    "-3\n3",
+    "3\n-3",
+    "3\n2"
+   ],
+   "a": 2,
+   "why": "5 - 2 is 3. 2 - 5 goes below zero, so it is -3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "x = 7\ny = 3\nx = x - y\ny = x - y\nprint(x)\nprint(y)",
+   "q": "What does Python print?",
+   "o": [
+    "4\n4",
+    "4\n3",
+    "3\n4",
+    "4\n1"
+   ],
+   "a": 3,
+   "why": "x = 7 - 3 = 4. Then y = 4 - 3 = 1.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 2\nb = a * 5\nc = b - a\nprint(c)",
+   "q": "What does Python print?",
+   "o": [
+    "8",
+    "10",
+    "2",
+    "12"
+   ],
+   "a": 0,
+   "why": "b = 10, then c = 10 - 2 = 8.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 2.5\nb = 2\nprint(a + b)",
+   "q": "What does Python print?",
+   "o": [
+    "4",
+    "4.5",
+    "4.0",
+    "25"
+   ],
+   "a": 1,
+   "why": "2.5 + 2 is 4.5.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 0.5\nb = 0.5\nprint(a + b)",
+   "q": "What does Python print?",
+   "o": [
+    "0.10",
+    "1",
+    "1.0",
+    "0.5"
+   ],
+   "a": 2,
+   "why": "0.5 + 0.5 is 1.0. Adding decimals gives a decimal number.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "n = 1\nn = n + n\nn = n + n\nn = n + n\nprint(n)",
+   "q": "What does Python print?",
+   "o": [
+    "3",
+    "6",
+    "1",
+    "8"
+   ],
+   "a": 3,
+   "why": "1 -> 2 -> 4 -> 8. The number doubles each time.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is a variable?",
+   "o": [
+    "A box with a name that holds a value",
+    "A kind of Python animal",
+    "A sign that ends a program",
+    "A name that cannot change"
+   ],
+   "a": 0,
+   "why": "A variable is like a box with a label. The label is the name and the stuff inside is the value."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "In `score = 10`, what is the NAME of the box?",
+   "o": [
+    "10",
+    "score",
+    "=",
+    "score = 10"
+   ],
+   "a": 1,
+   "why": "The name is on the label. `score` is the name and 10 is the value."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "In `score = 10`, what is the VALUE inside the box?",
+   "o": [
+    "score",
+    "=",
+    "10",
+    "Python"
+   ],
+   "a": 2,
+   "why": "The value is what is inside the box. Here it is 10."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "In `pet = \"cat\"`, what is the value?",
+   "o": [
+    "pet",
+    "=",
+    "Python",
+    "\"cat\""
+   ],
+   "a": 3,
+   "why": "The value is the word cat. The name is `pet`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does the `=` sign do in Python?",
+   "o": [
+    "Puts the value on the right into the box on the left",
+    "Checks if two things are the same",
+    "Adds two numbers",
+    "Prints a message"
+   ],
+   "a": 0,
+   "why": "In Python `=` means put inside. It is not the same as in math class."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which line makes a box called `age` with 6 inside?",
+   "o": [
+    "6 = age",
+    "age = 6",
+    "age 6",
+    "put age 6"
+   ],
+   "a": 1,
+   "why": "The box name goes on the left, then `=`, then the value."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which Scratch block is like `score = 0` in Python?",
+   "o": [
+    "say [score]",
+    "move 10 steps",
+    "set [score] to 0",
+    "forever"
+   ],
+   "a": 2,
+   "why": "In Scratch you set a variable. In Python we write it with `=`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "How do you SHOW what is inside a box called `lives`?",
+   "o": [
+    "show lives",
+    "lives = print",
+    "say(lives)",
+    "print(lives)"
+   ],
+   "a": 3,
+   "why": "`print()` shows the value on the screen."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "In Python, a box can hold:",
+   "o": [
+    "one value at a time",
+    "many values at once, all kept",
+    "only numbers",
+    "nothing"
+   ],
+   "a": 0,
+   "why": "A variable holds one thing. A new value pushes the old one out."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What happens to the old value when you put a new one in the same box?",
+   "o": [
+    "It stays hidden in the box",
+    "It is thrown away",
+    "It is added to the new one",
+    "Python shows an error"
+   ],
+   "a": 1,
+   "why": "The newest value wins and the old one is gone."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one is a word (text) value?",
+   "o": [
+    "42",
+    "3.5",
+    "\"hello\"",
+    "-7"
+   ],
+   "a": 2,
+   "why": "Words go inside quotes."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one is a decimal number?",
+   "o": [
+    "25",
+    "\"2\"",
+    "two",
+    "2.5"
+   ],
+   "a": 3,
+   "why": "A decimal number has a dot."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one is a whole number?",
+   "o": [
+    "12",
+    "1.2",
+    "\"12\"",
+    "12.0"
+   ],
+   "a": 0,
+   "why": "A whole number has no dot and no quotes."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which line has a value that is text?",
+   "o": [
+    "pet = 5",
+    "pet = \"dog\"",
+    "pet = 2.5",
+    "pet = 100"
+   ],
+   "a": 1,
+   "why": "Quotes make it text."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "After this code, what is inside `a`?",
+   "o": [
+    "30",
+    "70",
+    "40",
+    "a"
+   ],
+   "a": 2,
+   "why": "The newest value wins: 40.",
+   "code": "a = 30\na = 40"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "After the first line only, what is inside `a`?",
+   "o": [
+    "40",
+    "70",
+    "Nothing",
+    "30"
+   ],
+   "a": 3,
+   "why": "Line 1 puts 30 in the box. Line 2 has not run yet.",
+   "code": "a = 30\na = 40"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which line CHANGES the value in `coins` to 9?",
+   "o": [
+    "coins = 9",
+    "coins == 9",
+    "9 coins",
+    "print(coins, 9)"
+   ],
+   "a": 0,
+   "why": "Using `=` again puts a new value in the box."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "We want a box named `fruit` that holds the word apple. Which is right?",
+   "o": [
+    "fruit = apple",
+    "fruit = \"apple\"",
+    "fruit - \"apple\"",
+    "\"fruit\" = apple"
+   ],
+   "a": 1,
+   "why": "The word needs quotes. The box name does not."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is the job of `x = x + 1`?",
+   "o": [
+    "Say 1 equals 0",
+    "Make an error",
+    "Make x one bigger",
+    "Make x be zero"
+   ],
+   "a": 2,
+   "why": "Python works out the right side first, then puts the answer back in x."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Python reads `score = score + 1`. What does it do FIRST?",
+   "o": [
+    "Throws away score",
+    "Prints score",
+    "Names a new box",
+    "Works out score + 1"
+   ],
+   "a": 3,
+   "why": "It adds first, then puts the answer into the box."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "`score` holds 4. After `score = score + 3`, what is in `score`?",
+   "o": [
+    "7",
+    "3",
+    "43",
+    "4"
+   ],
+   "a": 0,
+   "why": "4 + 3 = 7."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "`lives` holds 3. After `lives = lives - 1`, what is in `lives`?",
+   "o": [
+    "1",
+    "2",
+    "31",
+    "3"
+   ],
+   "a": 1,
+   "why": "3 - 1 = 2."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "`b = a` means:",
+   "o": [
+    "Put b into a",
+    "Make a and b the same box forever",
+    "Put a copy of what is in a into b",
+    "Check if a and b are equal"
+   ],
+   "a": 2,
+   "why": "b gets its own copy of the value."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "After `b = a`, you change `a`. What happens to `b`?",
+   "o": [
+    "b changes too",
+    "b becomes empty",
+    "Python shows an error",
+    "Nothing, b keeps its copy"
+   ],
+   "a": 3,
+   "why": "Copies do not follow. b keeps the old value."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why do we need a third box (a helper) to swap two values?",
+   "o": [
+    "So the first value is not lost",
+    "Python needs three boxes always",
+    "Because boxes cannot be named",
+    "To make the numbers bigger"
+   ],
+   "a": 0,
+   "why": "If we copy one over the other, the old value disappears. The helper keeps it safe."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Think of two cups with juice and milk. To swap them, you need:",
+   "o": [
+    "Nothing, just pour",
+    "An empty third cup",
+    "A bigger cup",
+    "Two more drinks"
+   ],
+   "a": 1,
+   "why": "A helper variable works like the empty cup."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which code swaps `a` and `b` correctly?",
+   "o": [
+    "a = b\nb = a",
+    "temp = a\nb = a\na = b",
+    "temp = a\na = b\nb = temp",
+    "a = temp\ntemp = b\nb = a"
+   ],
+   "a": 2,
+   "why": "Save a in temp first. Then a = b. Then b = temp."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which is a better name for a box that counts a player's points?",
+   "o": [
+    "p1x",
+    "thing",
+    "zzz",
+    "points"
+   ],
+   "a": 3,
+   "why": "Good names tell you what is inside."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "In `price = 2.5`, which kind of value is 2.5?",
+   "o": [
+    "float (a decimal number)",
+    "int (a whole number)",
+    "str (text)",
+    "a name"
+   ],
+   "a": 0,
+   "why": "Numbers with a dot are floats."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does `a + b` do when `a = \"x\"` and `b = \"y\"` are words?",
+   "o": [
+    "Adds them to make a number",
+    "Glues them into xy",
+    "Makes an error",
+    "Prints x y"
+   ],
+   "a": 1,
+   "why": "With words, `+` joins them together."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line does NOT change what is inside `a`?",
+   "o": [
+    "a = 5",
+    "a = a + 1",
+    "print(a)",
+    "a = \"hi\""
+   ],
+   "a": 2,
+   "why": "`print` only looks. It never changes the box."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Is `a * 2` on its own line (no `=`) saved in `a`?",
+   "o": [
+    "Yes, a is doubled",
+    "Yes, but only until the next line",
+    "It makes a new box named 2",
+    "No, the answer is not put in any box"
+   ],
+   "a": 3,
+   "why": "You need `a = a * 2` to save it."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line makes `total` hold the sum of `a` and `b`?",
+   "o": [
+    "total = a + b",
+    "a + b = total",
+    "total + a + b",
+    "total == a + b"
+   ],
+   "a": 0,
+   "why": "The new box is on the left of `=`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "After `a = 3`, `b = 4`, `c = a + b`, then `a = 0`, what is in `c`?",
+   "o": [
+    "0",
+    "7",
+    "3",
+    "4"
+   ],
+   "a": 1,
+   "why": "c was calculated earlier and keeps 7. It does not update."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which is the best way to say what `b = a` does?",
+   "o": [
+    "b becomes another name for a",
+    "b will always match a",
+    "b gets a copy of a's value at that moment",
+    "a is moved into b and emptied"
+   ],
+   "a": 2,
+   "why": "After the copy they are two separate boxes."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which program makes `x` hold 6?",
+   "o": [
+    "x = 2\nx * 3",
+    "x = 2 * 3 * 3",
+    "x = 2\nx = x + 3",
+    "x = 2\nx = x * 3"
+   ],
+   "a": 3,
+   "why": "Only `x = x * 3` saves the answer back into x. Using 3 in the last one gives 5."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Why does `x = x + 1` NOT mean 'x equals x plus 1' like in math?",
+   "o": [
+    "Because = means put inside, not equals",
+    "Because Python cannot add",
+    "Because x is empty",
+    "Because 1 is text"
+   ],
+   "a": 0,
+   "why": "It is an instruction: work out x + 1 and put the answer in x."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "`a = 1` then `a = a + a` then `a = a + a`. What is in `a`?",
+   "o": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "a": 1,
+   "why": "1 -> 2 -> 4."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "After `a = 5`, `b = a`, `b = b + 1`, which is true?",
+   "o": [
+    "a is 6 and b is 6",
+    "a is 5 and b is 5",
+    "a is 5 and b is 6",
+    "a is 6 and b is 5"
+   ],
+   "a": 2,
+   "why": "b changed on its own. a was not touched."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A variable is like a box with a name on it.",
+   "a": true,
+   "why": "Yes! The name is the label and the value is what is inside."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "In Python, `=` means put the value inside the box.",
+   "a": true,
+   "why": "That is right. It is not a math 'equals'."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "In `score = 5`, the name of the variable is 5.",
+   "a": false,
+   "why": "The name is `score`. The value is 5."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`print(score)` shows what is inside the box `score`.",
+   "a": true,
+   "why": "print shows the value."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A variable can hold a number.",
+   "a": true,
+   "why": "Numbers like 7 or 2.5 can go in a box."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A variable can hold a word if the word is in quotes.",
+   "a": true,
+   "why": "Words are called text, and they need quotes."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A box can keep two values at once, both of them.",
+   "a": false,
+   "why": "One value at a time. The newest one wins."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "After `a = 30` and then `a = 40`, the box `a` holds 40.",
+   "a": true,
+   "why": "The newest value wins."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Scratch `set [score] to 0` is like `score = 0` in Python.",
+   "a": true,
+   "why": "Both put 0 into a box called score."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`print(\"score\")` prints the value inside the box `score`.",
+   "a": false,
+   "why": "The quotes make it the word score, not the box."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "In `pet = \"cat\"`, the quotes are shown when we `print(pet)`.",
+   "a": false,
+   "why": "print shows cat without the quotes."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`4 = lives` is the right way to put 4 in `lives`.",
+   "a": false,
+   "why": "The name goes on the left: `lives = 4`."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "In `fruit = \"pear\"`, the value is pear.",
+   "a": true,
+   "why": "pear is what is inside the box."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "After `b = a`, if `a` changes later then `b` changes too.",
+   "a": false,
+   "why": "b keeps its own copy."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`x = x + 1` makes x one bigger.",
+   "a": true,
+   "why": "Python adds 1 and puts the answer back in x."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "After `x = 5` and `x = x + 2`, the box x holds 7.",
+   "a": true,
+   "why": "5 + 2 = 7."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`score = score + 1` is an error because score cannot be on both sides.",
+   "a": false,
+   "why": "It is fine. The right side is worked out first."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Printing a variable changes the value inside it.",
+   "a": false,
+   "why": "print only looks at the box."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "To swap two boxes we can use a third helper box.",
+   "a": true,
+   "why": "The helper keeps one value safe."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`a = b` and `b = a` are the same instruction.",
+   "a": false,
+   "why": "They copy in opposite directions."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "With `a = 10` and `b = a`, both a and b hold 10.",
+   "a": true,
+   "why": "b got a copy of 10."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "With `a = 2` and `b = 3`, the line `a = b` makes a hold 3.",
+   "a": true,
+   "why": "a gets a copy of what is in b."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "With `a = 2` and `b = 3`, the line `a = b` makes b hold 2.",
+   "a": false,
+   "why": "b is copied from, not changed. It still holds 3."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`\"7\"` with quotes is a number.",
+   "a": false,
+   "why": "Quotes make it text."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`3.5` is a float.",
+   "a": true,
+   "why": "Numbers with a dot are floats."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "With `a = \"2\"` and `b = \"3\"`, `print(a + b)` prints 5.",
+   "a": false,
+   "why": "They are words. `+` glues them to make 23."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "After `n = 4`, the line `n * 2` (alone) puts 8 in n.",
+   "a": false,
+   "why": "The answer is not saved. You need `n = n * 2`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "The name `total` is a better name than `q7` for a box holding a total.",
+   "a": true,
+   "why": "Good names tell you what is inside."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "After `a = 1`, `b = 2`, `a = b`, `b = a`, the boxes hold 2 and 2.",
+   "a": true,
+   "why": "a becomes 2. b copies the new a, which is 2. The old 1 was lost."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "After `a = 4`, `b = a + 1`, `a = 0`, the box b holds 1.",
+   "a": false,
+   "why": "b was worked out as 5 and keeps 5."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "After `x = 3`, `x = x + x`, the box x holds 6.",
+   "a": true,
+   "why": "3 + 3 = 6."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "A swap with `temp` needs three lines.",
+   "a": true,
+   "why": "temp = a, a = b, b = temp."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "After `a = 3`, `b = a`, `b = b + 1`, the box a holds 4.",
+   "a": false,
+   "why": "a is still 3. Only b changed."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "In `a = a + 1`, Python first works out the right side.",
+   "a": true,
+   "why": "It adds, then puts the answer in a."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "Two different variable boxes can hold the same value at the same time.",
+   "a": true,
+   "why": "For example a = 5 and b = 5."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "A variable made with `a = 5` can never change.",
+   "a": false,
+   "why": "It can change any time with a new `=`."
+  }
+ ]
+}

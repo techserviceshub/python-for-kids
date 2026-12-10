@@ -1,0 +1,2405 @@
+{
+ "id": "basic-types",
+ "title": "int, float & str",
+ "icon": "🔢",
+ "lesson": "1.3",
+ "color": "#8B5CF6",
+ "blurb": "Whole numbers, decimals and text in quotes",
+ "order": 5,
+ "questions": [
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of data is `7`?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "`7` is a whole number with no dot, so it is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is `-3`?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "`-3` is a whole number with no dot, so it is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python looks at `100`. What is its type?",
+   "o": [
+    "`float`",
+    "`str`",
+    "`int`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "`100` is a whole number with no dot, so it is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python sees `0`. Which kind of data is it?",
+   "o": [
+    "`float`",
+    "`str`",
+    "`print`",
+    "`int`"
+   ],
+   "a": 3,
+   "why": "`0` is a whole number with no dot, so it is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of data is `42`?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "`42` is a whole number with no dot, so it is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is `15`?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "`15` is a whole number with no dot, so it is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python looks at `9`. What is its type?",
+   "o": [
+    "`float`",
+    "`str`",
+    "`int`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "`9` is a whole number with no dot, so it is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python sees `250`. Which kind of data is it?",
+   "o": [
+    "`float`",
+    "`str`",
+    "`print`",
+    "`int`"
+   ],
+   "a": 3,
+   "why": "`250` is a whole number with no dot, so it is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of data is `-8`?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "`-8` is a whole number with no dot, so it is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is `1000`?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "`1000` is a whole number with no dot, so it is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python looks at `2.5`. What is its type?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "`2.5` has a dot, so it is a `float`, even if it ends in .0."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python sees `3.0`. Which kind of data is it?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`print`",
+    "`float`"
+   ],
+   "a": 3,
+   "why": "`3.0` has a dot, so it is a `float`, even if it ends in .0."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of data is `0.5`?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "`0.5` has a dot, so it is a `float`, even if it ends in .0."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is `-1.25`?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "`-1.25` has a dot, so it is a `float`, even if it ends in .0."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python looks at `9.9`. What is its type?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "`9.9` has a dot, so it is a `float`, even if it ends in .0."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python sees `10.0`. Which kind of data is it?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`print`",
+    "`float`"
+   ],
+   "a": 3,
+   "why": "`10.0` has a dot, so it is a `float`, even if it ends in .0."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of data is `0.25`?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "`0.25` has a dot, so it is a `float`, even if it ends in .0."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is `7.75`?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "`7.75` has a dot, so it is a `float`, even if it ends in .0."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Python looks at `\"cat\"`. What is its type?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "`\"cat\"` is inside quotes, so it is text. That makes it a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Python sees `'hi'`. Which kind of data is it?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`print`",
+    "`str`"
+   ],
+   "a": 3,
+   "why": "`'hi'` is inside quotes, so it is text. That makes it a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of data is `\"5\"`?",
+   "o": [
+    "`str`",
+    "`int`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "`\"5\"` is inside quotes, so it is text. That makes it a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which type is `\"3.5\"`?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "`\"3.5\"` is inside quotes, so it is text. That makes it a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Python looks at `'dog'`. What is its type?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "`'dog'` is inside quotes, so it is text. That makes it a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Python sees `\"Esse\"`. Which kind of data is it?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`print`",
+    "`str`"
+   ],
+   "a": 3,
+   "why": "`\"Esse\"` is inside quotes, so it is text. That makes it a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of data is `'7'`?",
+   "o": [
+    "`str`",
+    "`int`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "`'7'` is inside quotes, so it is text. That makes it a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which type is `\"\"`?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "`\"\"` is inside quotes, so it is text. That makes it a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Python looks at `\"2.0\"`. What is its type?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "`\"2.0\"` is inside quotes, so it is text. That makes it a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Python sees `\"pizza\"`. Which kind of data is it?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`print`",
+    "`str`"
+   ],
+   "a": 3,
+   "why": "`\"pizza\"` is inside quotes, so it is text. That makes it a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of data is `'star'`?",
+   "o": [
+    "`str`",
+    "`int`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "`'star'` is inside quotes, so it is text. That makes it a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which type is `\"100\"`?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "`\"100\"` is inside quotes, so it is text. That makes it a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of data is stored in the box `pet`?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "The box `pet` holds \"cat\", which is text in quotes. So it is `str`.",
+   "code": "pet = \"cat\""
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "The box `age` holds which type?",
+   "o": [
+    "`float`",
+    "`str`",
+    "`print`",
+    "`int`"
+   ],
+   "a": 3,
+   "why": "The box `age` holds 6, which is a whole number. So it is `int`.",
+   "code": "age = 6"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of data is stored in the box `price`?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "The box `price` holds 2.5, which is a number with a dot. So it is `float`.",
+   "code": "price = 2.5"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "The box `score` holds which type?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "The box `score` holds 100, which is a whole number. So it is `int`.",
+   "code": "score = 100"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of data is stored in the box `fruit`?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "The box `fruit` holds 'apple', which is text in quotes. So it is `str`.",
+   "code": "fruit = 'apple'"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "The box `height` holds which type?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`print`",
+    "`float`"
+   ],
+   "a": 3,
+   "why": "The box `height` holds 1.2, which is a number with a dot. So it is `float`.",
+   "code": "height = 1.2"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of data is stored in the box `lives`?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "The box `lives` holds 9, which is a whole number. So it is `int`.",
+   "code": "lives = 9"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "The box `game` holds which type?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "The box `game` holds \"Minecraft\", which is text in quotes. So it is `str`.",
+   "code": "game = \"Minecraft\""
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of data is stored in the box `temp`?",
+   "o": [
+    "`float`",
+    "`str`",
+    "`int`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "The box `temp` holds -4, which is a whole number. So it is `int`.",
+   "code": "temp = -4"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "The box `weight` holds which type?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`print`",
+    "`float`"
+   ],
+   "a": 3,
+   "why": "The box `weight` holds 3.0, which is a number with a dot. So it is `float`.",
+   "code": "weight = 3.0"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of data is stored in the box `code`?",
+   "o": [
+    "`str`",
+    "`int`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "The box `code` holds \"123\", which is text in quotes. So it is `str`.",
+   "code": "code = \"123\""
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "The box `stars` holds which type?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "The box `stars` holds 0, which is a whole number. So it is `int`.",
+   "code": "stars = 0"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of data is stored in the box `cost`?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "The box `cost` holds 0.75, which is a number with a dot. So it is `float`.",
+   "code": "cost = 0.75"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "The box `color` holds which type?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`print`",
+    "`str`"
+   ],
+   "a": 3,
+   "why": "The box `color` holds 'blue', which is text in quotes. So it is `str`.",
+   "code": "color = 'blue'"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of data is stored in the box `grade`?",
+   "o": [
+    "`str`",
+    "`int`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "The box `grade` holds \"3\", which is text in quotes. So it is `str`.",
+   "code": "grade = \"3\""
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "The box `speed` holds which type?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "The box `speed` holds 55.5, which is a number with a dot. So it is `float`.",
+   "code": "speed = 55.5"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which box holds text (`str`)?",
+   "o": [
+    "`a`",
+    "`b`",
+    "`c`",
+    "`none of them`"
+   ],
+   "a": 2,
+   "why": "`c` is the one with text in quotes. The others are different types.",
+   "code": "a = 5\nb = 5.0\nc = \"5\""
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which box holds a decimal (`float`)?",
+   "o": [
+    "`a`",
+    "`c`",
+    "`none of them`",
+    "`b`"
+   ],
+   "a": 3,
+   "why": "`b` is the one with a number with a dot. The others are different types.",
+   "code": "a = 5\nb = 5.0\nc = \"5\""
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which box holds text (`str`)?",
+   "o": [
+    "`x`",
+    "`y`",
+    "`z`",
+    "`none of them`"
+   ],
+   "a": 0,
+   "why": "`x` is the one with text in quotes. The others are different types.",
+   "code": "x = \"7\"\ny = 7\nz = 7.5"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which box holds a whole number (`int`)?",
+   "o": [
+    "`x`",
+    "`y`",
+    "`z`",
+    "`none of them`"
+   ],
+   "a": 1,
+   "why": "`y` is the one with a whole number. The others are different types.",
+   "code": "x = \"7\"\ny = 7\nz = 7.5"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which box holds a decimal (`float`)?",
+   "o": [
+    "`dog`",
+    "`age`",
+    "`weight`",
+    "`none of them`"
+   ],
+   "a": 2,
+   "why": "`weight` is the one with a number with a dot. The others are different types.",
+   "code": "dog = \"Rex\"\nage = 4\nweight = 12.5"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which box holds a whole number (`int`)?",
+   "o": [
+    "`dog`",
+    "`weight`",
+    "`none of them`",
+    "`age`"
+   ],
+   "a": 3,
+   "why": "`age` is the one with a whole number. The others are different types.",
+   "code": "dog = \"Rex\"\nage = 4\nweight = 12.5"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which box holds text (`str`)?",
+   "o": [
+    "`b`",
+    "`a`",
+    "`c`",
+    "`none of them`"
+   ],
+   "a": 0,
+   "why": "`b` is the one with text in quotes. The others are different types.",
+   "code": "a = 2.0\nb = \"2.0\"\nc = 2"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which box holds a decimal (`float`)?",
+   "o": [
+    "`b`",
+    "`a`",
+    "`c`",
+    "`none of them`"
+   ],
+   "a": 1,
+   "why": "`a` is the one with a number with a dot. The others are different types.",
+   "code": "a = 2.0\nb = \"2.0\"\nc = 2"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which box holds text (`str`)?",
+   "o": [
+    "`p`",
+    "`r`",
+    "`q`",
+    "`none of them`"
+   ],
+   "a": 2,
+   "why": "`q` is the one with text in quotes. The others are different types.",
+   "code": "p = 0.5\nq = '0.5'\nr = 0"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which box holds a whole number (`int`)?",
+   "o": [
+    "`p`",
+    "`q`",
+    "`none of them`",
+    "`r`"
+   ],
+   "a": 3,
+   "why": "`r` is the one with a whole number. The others are different types.",
+   "code": "p = 0.5\nq = '0.5'\nr = 0"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which box holds a decimal (`float`)?",
+   "o": [
+    "`price`",
+    "`snack`",
+    "`num`",
+    "`none of them`"
+   ],
+   "a": 0,
+   "why": "`price` is the one with a number with a dot. The others are different types.",
+   "code": "snack = \"cookie\"\nnum = 12\nprice = 1.5"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which box holds a whole number (`int`)?",
+   "o": [
+    "`snack`",
+    "`num`",
+    "`price`",
+    "`none of them`"
+   ],
+   "a": 1,
+   "why": "`num` is the one with a whole number. The others are different types.",
+   "code": "snack = \"cookie\"\nnum = 12\nprice = 1.5"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which box holds text (`str`)?",
+   "o": [
+    "`n`",
+    "`o`",
+    "`m`",
+    "`none of them`"
+   ],
+   "a": 2,
+   "why": "`m` is the one with text in quotes. The others are different types.",
+   "code": "m = \"10\"\nn = 10.0\no = 10"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which box holds a decimal (`float`)?",
+   "o": [
+    "`m`",
+    "`o`",
+    "`none of them`",
+    "`n`"
+   ],
+   "a": 3,
+   "why": "`n` is the one with a number with a dot. The others are different types.",
+   "code": "m = \"10\"\nn = 10.0\no = 10"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which box holds text (`str`)?",
+   "o": [
+    "`hi`",
+    "`level`",
+    "`speed`",
+    "`none of them`"
+   ],
+   "a": 0,
+   "why": "`hi` is the one with text in quotes. The others are different types.",
+   "code": "hi = 'hello'\nlevel = 3\nspeed = 3.3"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which box holds a whole number (`int`)?",
+   "o": [
+    "`hi`",
+    "`level`",
+    "`speed`",
+    "`none of them`"
+   ],
+   "a": 1,
+   "why": "`level` is the one with a whole number. The others are different types.",
+   "code": "hi = 'hello'\nlevel = 3\nspeed = 3.3"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does Python print?",
+   "o": [
+    "Error",
+    "3",
+    "3.0",
+    "\"3.0\""
+   ],
+   "a": 2,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(3.0)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What shows on the screen?",
+   "o": [
+    "Error",
+    "7.0",
+    "\"7\"",
+    "7"
+   ],
+   "a": 3,
+   "why": "Python does the math and shows the whole number answer.",
+   "code": "print(7)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is the output?",
+   "o": [
+    "cat",
+    "Error",
+    "cat.0",
+    "\"cat\""
+   ],
+   "a": 0,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(\"cat\")",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does Python print?",
+   "o": [
+    "Error",
+    "2.5",
+    "\"2.5\"",
+    "3.5"
+   ],
+   "a": 1,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(2.5)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What shows on the screen?",
+   "o": [
+    "Error",
+    "5.0",
+    "5",
+    "\"5\""
+   ],
+   "a": 2,
+   "why": "Python does the math and shows the whole number answer.",
+   "code": "print(2 + 3)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is the output?",
+   "o": [
+    "Error",
+    "\"5.5\"",
+    "6.5",
+    "5.5"
+   ],
+   "a": 3,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(4 + 1.5)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does Python print?",
+   "o": [
+    "6",
+    "Error",
+    "6.0",
+    "\"6\""
+   ],
+   "a": 0,
+   "why": "Python does the math and shows the whole number answer.",
+   "code": "print(10 - 4)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What shows on the screen?",
+   "o": [
+    "Error",
+    "6",
+    "6.0",
+    "\"6\""
+   ],
+   "a": 1,
+   "why": "Python does the math and shows the whole number answer.",
+   "code": "print(2 * 3)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is the output?",
+   "o": [
+    "Error",
+    "3",
+    "3.0",
+    "\"3.0\""
+   ],
+   "a": 2,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(1.5 * 2)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does Python print?",
+   "o": [
+    "Error",
+    "6",
+    "\"6.0\"",
+    "6.0"
+   ],
+   "a": 3,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(10 - 4.0)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What shows on the screen?",
+   "o": [
+    "2 + 3",
+    "Error",
+    "2 + 3.0",
+    "\"2 + 3\""
+   ],
+   "a": 0,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(\"2 + 3\")",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is the output?",
+   "o": [
+    "Error",
+    "5",
+    "5.0",
+    "\"5\""
+   ],
+   "a": 1,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(\"5\")",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does Python print?",
+   "o": [
+    "Error",
+    "1",
+    "1.0",
+    "\"1.0\""
+   ],
+   "a": 2,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(0.5 + 0.5)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What shows on the screen?",
+   "o": [
+    "Error",
+    "\"7.5\"",
+    "8.5",
+    "7.5"
+   ],
+   "a": 3,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(8 - 0.5)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is the output?",
+   "o": [
+    "4.5",
+    "Error",
+    "\"4.5\"",
+    "5.5"
+   ],
+   "a": 0,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(3 * 1.5)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does Python print?",
+   "o": [
+    "Error",
+    "10.0",
+    "10",
+    "\"10.0\""
+   ],
+   "a": 1,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(5.0 + 5.0)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What shows on the screen?",
+   "o": [
+    "Error",
+    "99.0",
+    "99",
+    "\"99\""
+   ],
+   "a": 2,
+   "why": "Python does the math and shows the whole number answer.",
+   "code": "print(100 - 1)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is the output?",
+   "o": [
+    "Error",
+    "0.0",
+    "\"0\"",
+    "0"
+   ],
+   "a": 3,
+   "why": "Python does the math and shows the whole number answer.",
+   "code": "print(7 * 0)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does Python print?",
+   "o": [
+    "5.0",
+    "Error",
+    "5",
+    "\"5.0\""
+   ],
+   "a": 0,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(2.5 + 2.5)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What shows on the screen?",
+   "o": [
+    "Error",
+    "6.0",
+    "6",
+    "\"6.0\""
+   ],
+   "a": 1,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(6 + 0.0)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is the output?",
+   "o": [
+    "Error",
+    "7",
+    "7.0",
+    "\"7.0\""
+   ],
+   "a": 2,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(\"7.0\")",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does Python print?",
+   "o": [
+    "Error",
+    "2.0",
+    "\"2\"",
+    "2"
+   ],
+   "a": 3,
+   "why": "Python does the math and shows the whole number answer.",
+   "code": "print(-3 + 5)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What shows on the screen?",
+   "o": [
+    "10.0",
+    "Error",
+    "10",
+    "\"10.0\""
+   ],
+   "a": 0,
+   "why": "Python shows the value. Numbers with a dot keep the dot; text is shown without quotes.",
+   "code": "print(4 * 2.5)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of number is the answer of `2 + 3`?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "`2 + 3` gives 5. That is a whole number, so it is `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of number is the answer of `4 + 1.5`?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "`4 + 1.5` gives 5.5. That is a number with a dot, so it is `float`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of number is the answer of `2 * 3`?",
+   "o": [
+    "`float`",
+    "`str`",
+    "`print`",
+    "`int`"
+   ],
+   "a": 3,
+   "why": "`2 * 3` gives 6. That is a whole number, so it is `int`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of number is the answer of `10 - 4`?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "`10 - 4` gives 6. That is a whole number, so it is `int`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of number is the answer of `2.5 + 2.5`?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "`2.5 + 2.5` gives 5.0. That is a number with a dot, so it is `float`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of number is the answer of `3 * 1.5`?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "`3 * 1.5` gives 4.5. That is a number with a dot, so it is `float`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of number is the answer of `7 - 2.0`?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`print`",
+    "`float`"
+   ],
+   "a": 3,
+   "why": "`7 - 2.0` gives 5.0. That is a number with a dot, so it is `float`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of number is the answer of `6 + 0.0`?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "`6 + 0.0` gives 6.0. That is a number with a dot, so it is `float`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of number is the answer of `100 - 1`?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "`100 - 1` gives 99. That is a whole number, so it is `int`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of number is the answer of `0.5 * 4`?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "`0.5 * 4` gives 2.0. That is a number with a dot, so it is `float`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of number is the answer of `9 + 9`?",
+   "o": [
+    "`float`",
+    "`str`",
+    "`print`",
+    "`int`"
+   ],
+   "a": 3,
+   "why": "`9 + 9` gives 18. That is a whole number, so it is `int`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of number is the answer of `8 * 0.5`?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "`8 * 0.5` gives 4.0. That is a number with a dot, so it is `float`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is best for your age (6 years)?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "An age is counted in whole years."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is best for the price of a juice, 1.75 dollars?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "Prices often have a dot for cents."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is best for your name?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`print`",
+    "`str`"
+   ],
+   "a": 3,
+   "why": "A name is text."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is best for how many cookies are in a jar (12)?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "You count cookies in whole numbers."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is best for the height of a tree in meters, 3.5?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "A measurement with a part left over uses a dot."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is best for your favorite color?",
+   "o": [
+    "`int`",
+    "`float`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "A color word is text."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is best for the number of legs on a dog (4)?",
+   "o": [
+    "`float`",
+    "`str`",
+    "`print`",
+    "`int`"
+   ],
+   "a": 3,
+   "why": "Legs are counted in whole numbers."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is best for the weight of an apple, 0.25 kg?",
+   "o": [
+    "`float`",
+    "`int`",
+    "`str`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "It has a dot, so float."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which type is best for the name of your pet fish?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 1,
+   "why": "Names are text."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which type is best for the score in a game, 90 points?",
+   "o": [
+    "`float`",
+    "`str`",
+    "`int`",
+    "`print`"
+   ],
+   "a": 2,
+   "why": "Scores like this are whole numbers."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which type is best for how fast a car goes, 62.5 km/h?",
+   "o": [
+    "`int`",
+    "`str`",
+    "`print`",
+    "`float`"
+   ],
+   "a": 3,
+   "why": "It has a dot, so float."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which type is best for the word `hello`?",
+   "o": [
+    "`str`",
+    "`int`",
+    "`float`",
+    "`print`"
+   ],
+   "a": 0,
+   "why": "Words are text."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is an `int`?",
+   "o": [
+    "A number with a dot like 2.5",
+    "A whole number like 7",
+    "Text inside quotes",
+    "A kind of animal"
+   ],
+   "a": 1,
+   "why": "`int` means a whole number: no dot, no parts."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is a `float`?",
+   "o": [
+    "A whole number like 3",
+    "A word in quotes",
+    "A number with a dot, like 0.5",
+    "A box that floats"
+   ],
+   "a": 2,
+   "why": "A `float` is a number with a dot."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is a `str`?",
+   "o": [
+    "A whole number",
+    "A number with a dot",
+    "A star shape",
+    "Text inside quotes"
+   ],
+   "a": 3,
+   "why": "`str` is short for string. It means text."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Pick the whole number (an `int`).",
+   "o": [
+    "`12`",
+    "`1.2`",
+    "`\"12\"`",
+    "`'one'`"
+   ],
+   "a": 0,
+   "why": "`12` has no dot and no quotes, so it is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one is a number with a dot?",
+   "o": [
+    "`45`",
+    "`4.5`",
+    "`\"4.5\"`",
+    "`'four'`"
+   ],
+   "a": 1,
+   "why": "`4.5` has a dot and no quotes, so it is a `float`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one is text?",
+   "o": [
+    "`apple`",
+    "`8`",
+    "`\"apple\"`",
+    "`8.0`"
+   ],
+   "a": 2,
+   "why": "Text must be inside quotes. `\"apple\"` has quotes."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one is a `float`?",
+   "o": [
+    "`0`",
+    "`\"0.5\"`",
+    "`5`",
+    "`0.5`"
+   ],
+   "a": 3,
+   "why": "`0.5` has a dot and no quotes."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one is an `int`?",
+   "o": [
+    "`-3`",
+    "`-3.0`",
+    "`\"-3\"`",
+    "`'minus'`"
+   ],
+   "a": 0,
+   "why": "`-3` is a whole number, even below zero."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is NOT text?",
+   "o": [
+    "`\"10\"`",
+    "`10`",
+    "`'10'`",
+    "`\"ten\"`"
+   ],
+   "a": 1,
+   "why": "`10` has no quotes, so it is a number. The others are in quotes."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is NOT a number?",
+   "o": [
+    "`7.5`",
+    "`7`",
+    "`\"7.5\"`",
+    "`-7`"
+   ],
+   "a": 2,
+   "why": "`\"7.5\"` is in quotes, so it is text."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which pair of quotes is OK for text?",
+   "o": [
+    "only `\"cat\"`",
+    "only `'cat'`",
+    "neither one",
+    "`\"cat\"` and `'cat'`"
+   ],
+   "a": 3,
+   "why": "Python accepts double quotes and single quotes."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which text is written correctly?",
+   "o": [
+    "`'dog'`",
+    "`'dog\"`",
+    "`\"dog'`",
+    "`dog\"`"
+   ],
+   "a": 0,
+   "why": "The quotes at the start and end must match."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one has matching quotes?",
+   "o": [
+    "`\"fish'`",
+    "`\"fish\"`",
+    "`'fish\"`",
+    "`'fish`"
+   ],
+   "a": 1,
+   "why": "Both ends use the same kind of quote."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What do you need around words to make a `str`?",
+   "o": [
+    "Dots",
+    "Brackets only",
+    "Quotes",
+    "Nothing"
+   ],
+   "a": 2,
+   "why": "Quotes tell Python it is text."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How is `3.0` different from `3`?",
+   "o": [
+    "They are exactly the same type",
+    "`3.0` is text",
+    "`3` is text",
+    "`3.0` is a float, `3` is an int"
+   ],
+   "a": 3,
+   "why": "`3.0` has a dot so it is a `float`. `3` is an `int`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is the `str`: `3`, `3.0`, `\"3\"`?",
+   "o": [
+    "`\"3\"`",
+    "`3`",
+    "`3.0`",
+    "all of them"
+   ],
+   "a": 0,
+   "why": "Only `\"3\"` has quotes."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is the `float`: `3`, `3.0`, `\"3\"`?",
+   "o": [
+    "`3`",
+    "`3.0`",
+    "`\"3\"`",
+    "`\"3.0\"`"
+   ],
+   "a": 1,
+   "why": "`3.0` has a dot and no quotes."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is the `int`: `3`, `3.0`, `\"3\"`?",
+   "o": [
+    "`3.0`",
+    "`\"3\"`",
+    "`3`",
+    "`'3.0'`"
+   ],
+   "a": 2,
+   "why": "`3` is a whole number with no quotes."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is `\"\"` (two quotes with nothing between)?",
+   "o": [
+    "An `int` zero",
+    "A `float`",
+    "An error always",
+    "An empty `str`"
+   ],
+   "a": 3,
+   "why": "It has quotes, so it is text. It just has no letters."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which is a `str`?",
+   "o": [
+    "`\"0\"`",
+    "`0`",
+    "`0.0`",
+    "`-0`"
+   ],
+   "a": 0,
+   "why": "`\"0\"` has quotes, so it is text."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which list has an int, a float and a str in this order?",
+   "o": [
+    "`\"4\"`, `4`, `4.0`",
+    "`4`, `4.0`, `\"4\"`",
+    "`4.0`, `\"4\"`, `4`",
+    "`4`, `\"4.0\"`, `4.0`"
+   ],
+   "a": 1,
+   "why": "`4` is int, `4.0` is float, `\"4\"` is str."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which line makes a `float` box?",
+   "o": [
+    "`x = 8`",
+    "`x = \"8\"`",
+    "`x = 8.0`",
+    "`x = '8.0'`"
+   ],
+   "a": 2,
+   "why": "Only `8.0` has a dot with no quotes."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which line makes a `str` box?",
+   "o": [
+    "`x = 8.0`",
+    "`x = 8`",
+    "`x = -8`",
+    "`x = '8.0'`"
+   ],
+   "a": 3,
+   "why": "Quotes make it text, even around numbers."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Esse writes `age = \"6\"`. What type is `age`?",
+   "o": [
+    "`str`",
+    "`int`",
+    "`float`",
+    "nothing"
+   ],
+   "a": 0,
+   "why": "`\"6\"` is in quotes, so it is text."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "A box holds `\"hello\"`. If we change it to `hello` with no quotes, what happens?",
+   "o": [
+    "It is still text",
+    "Python thinks it is a box name and may show an error",
+    "It becomes a number",
+    "It becomes a float"
+   ],
+   "a": 1,
+   "why": "Without quotes Python looks for a box called hello."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which of these has the SAME type as `\"cat\"`?",
+   "o": [
+    "`7`",
+    "`7.5`",
+    "`'7'`",
+    "`-1`"
+   ],
+   "a": 2,
+   "why": "Anything in quotes is a `str`, even if it looks like a number."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which of these has the SAME type as `2.5`?",
+   "o": [
+    "`2`",
+    "`\"2.5\"`",
+    "`'two'`",
+    "`0.0`"
+   ],
+   "a": 3,
+   "why": "`0.0` has a dot, so it is a `float` just like `2.5`."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which of these has the SAME type as `-9`?",
+   "o": [
+    "`100`",
+    "`9.0`",
+    "`\"-9\"`",
+    "`-0.9`"
+   ],
+   "a": 0,
+   "why": "Both are whole numbers."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Three of these are numbers of one kind. Which one is different?",
+   "o": [
+    "`1`",
+    "`\"1\"`",
+    "`2`",
+    "`300`"
+   ],
+   "a": 1,
+   "why": "Three are `int`. `\"1\"` has quotes, so it is a `str`."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Three of these are the same type. Which one is the odd one out?",
+   "o": [
+    "`5`",
+    "`6`",
+    "`5.0`",
+    "`-7`"
+   ],
+   "a": 2,
+   "why": "Three are whole numbers (`int`). `5.0` is a `float`."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which one is different from the other three?",
+   "o": [
+    "`'a'`",
+    "`\"b\"`",
+    "`\"cat\"`",
+    "`7`"
+   ],
+   "a": 3,
+   "why": "Three are text. `7` is a number."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`7` is an `int`.",
+   "a": true,
+   "why": "7 is a whole number."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`2.5` is an `int`.",
+   "a": false,
+   "why": "It has a dot, so it is a `float`."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`\"cat\"` is a `str`.",
+   "a": true,
+   "why": "It is text in quotes."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`0.5` is a `float`.",
+   "a": true,
+   "why": "It has a dot."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`100` is a `float`.",
+   "a": false,
+   "why": "100 has no dot, so it is an `int`."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "You can use `'hi'` with single quotes for text.",
+   "a": true,
+   "why": "Single and double quotes both work."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A whole number has a dot in it.",
+   "a": false,
+   "why": "A dot makes it a float."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`-3` is an `int`.",
+   "a": true,
+   "why": "Whole numbers can be below zero."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`0` is an `int`.",
+   "a": true,
+   "why": "Zero is a whole number."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`\"5\"` is a number.",
+   "a": false,
+   "why": "It is in quotes, so it is text (`str`)."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`\"3.5\"` is a `float`.",
+   "a": false,
+   "why": "Quotes make it a `str`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`3.0` is an `int`.",
+   "a": false,
+   "why": "The dot makes it a `float`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`3` and `3.0` are the same type.",
+   "a": false,
+   "why": "`3` is `int` and `3.0` is `float`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`\"\"` is a `str`.",
+   "a": true,
+   "why": "It has quotes, so it is text, even with nothing inside."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`'dog\"` has matching quotes.",
+   "a": false,
+   "why": "One is single and one is double. They must match."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`\"dog\"` and `'dog'` are both text.",
+   "a": true,
+   "why": "Both quote styles make a `str`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "The price `1.99` is best as a `float`.",
+   "a": true,
+   "why": "Prices have a dot for cents."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Your age is best as an `int`.",
+   "a": true,
+   "why": "Ages are whole numbers."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Your name is best as an `int`.",
+   "a": false,
+   "why": "A name is text, so `str`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`2 * 3` gives an `int`.",
+   "a": true,
+   "why": "Whole number times whole number is a whole number."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`4 + 1.5` gives a `float`.",
+   "a": true,
+   "why": "A number with a dot in the sum makes a `float`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(3.0)` shows `3`.",
+   "a": false,
+   "why": "It shows `3.0`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(\"5\")` shows `\"5\"` with quotes.",
+   "a": false,
+   "why": "print shows the text without the quotes: 5."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`score = \"10\"` makes `score` an `int`.",
+   "a": false,
+   "why": "Quotes make it text, so `str`."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`x = 5.0` makes `x` a `float`.",
+   "a": true,
+   "why": "There is a dot."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`1.5 + 1.5` gives `3.0`, a `float`.",
+   "a": true,
+   "why": "Float plus float stays float. It prints 3.0."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`10 - 4.0` gives an `int`.",
+   "a": false,
+   "why": "A dot number is in it, so it is a `float` (6.0)."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "Text can only have letters, never numbers.",
+   "a": false,
+   "why": "Text in quotes can hold numbers too, like `\"123\"`."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`\"7\" ` and `7` are different types.",
+   "a": true,
+   "why": "`\"7\"` is `str`; `7` is `int`."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`3 * 0.5` gives a `float`.",
+   "a": true,
+   "why": "One float is enough to make a float."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`-1.25` is a `float`.",
+   "a": true,
+   "why": "It has a dot."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`'5'` is an `int`.",
+   "a": false,
+   "why": "Quotes make it a `str`."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Words in quotes are called text, or `str`.",
+   "a": true,
+   "why": "`str` is short for string."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "After this code, `b` is text.",
+   "a": false,
+   "why": "`b` holds 4.5 which is a `float`.",
+   "code": "a = 4\nb = 4.5"
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "After this code, `n` is text.",
+   "a": true,
+   "why": "`\"9\"` is in quotes.",
+   "code": "n = \"9\""
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "After this code, `total` holds a `float`.",
+   "a": true,
+   "why": "`2 + 0.5` is 2.5.",
+   "code": "total = 2 + 0.5"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "After this code, `total` holds an `int`.",
+   "a": true,
+   "why": "`3 + 4` is 7.",
+   "code": "total = 3 + 4"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "After this code, `y` is a `str`.",
+   "a": false,
+   "why": "`x * 2` with x = 5 is 10, a number.",
+   "code": "x = 5\ny = x * 2"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does this program print?",
+   "o": [
+    "7",
+    "Error",
+    "7.0",
+    "0"
+   ],
+   "a": 0,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "a = 3\nb = 4\nprint(a + b)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "Error",
+    "4.0",
+    "4.00",
+    "0"
+   ],
+   "a": 1,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "a = 2.5\nb = 1.5\nprint(a + b)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "Error",
+    "3.0",
+    "3",
+    "0"
+   ],
+   "a": 2,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "apples = 5\napples = apples - 2\nprint(apples)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does this program print?",
+   "o": [
+    "Error",
+    "20.0",
+    "0",
+    "20"
+   ],
+   "a": 3,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "coins = 10\nprint(coins * 2)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "1.5\n3.0",
+    "3.0\n1.5",
+    "1.5",
+    "Error"
+   ],
+   "a": 0,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "x = 1.5\nprint(x)\nprint(x * 2)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does this program print?",
+   "o": [
+    "Error",
+    "fox",
+    "fox.0",
+    "0"
+   ],
+   "a": 1,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "pet = \"fox\"\nprint(pet)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "Error",
+    "1.50",
+    "1.5",
+    "0"
+   ],
+   "a": 2,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "n = 3\nm = 0.5\nprint(n * m)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "Error",
+    "4.50",
+    "0",
+    "4.5"
+   ],
+   "a": 3,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "price = 4\nprint(price + 0.5)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "5.0",
+    "Error",
+    "5.00",
+    "0"
+   ],
+   "a": 0,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "a = 9.0\nprint(a - 4)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "Error",
+    "2.5",
+    "2.50",
+    "0"
+   ],
+   "a": 1,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "a = 6\na = 2.5\nprint(a)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "16\n6",
+    "6",
+    "6\n16",
+    "Error"
+   ],
+   "a": 2,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "a = 8\nb = 2\nprint(a - b)\nprint(a * b)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "Error",
+    "8.0",
+    "0",
+    "8"
+   ],
+   "a": 3,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "a = \"8\"\nprint(a)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "70",
+    "Error",
+    "70.0",
+    "0"
+   ],
+   "a": 0,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "hp = 100\nhp = hp - 30\nprint(hp)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does this program print?",
+   "o": [
+    "Error",
+    "1.0",
+    "1.00",
+    "0"
+   ],
+   "a": 1,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "a = 0.5\nprint(a + a)",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does this program print?",
+   "o": [
+    "6\nEsse",
+    "Esse",
+    "Esse\n6",
+    "Error"
+   ],
+   "a": 2,
+   "why": "Follow the lines one by one. A box keeps its latest value, and a dot number keeps its dot.",
+   "code": "s = 'Esse'\nprint(s)\nprint(6)",
+   "v": "out"
+  }
+ ]
+}

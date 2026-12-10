@@ -1,0 +1,1471 @@
+{
+ "id": "comments",
+ "title": "Comments & Docstrings",
+ "icon": "📝",
+ "lesson": "1.4",
+ "color": "#2FB36B",
+ "blurb": "# one-line notes, many-line notes and triple-quote docstrings",
+ "order": 2,
+ "questions": [
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is a comment in Python?",
+   "o": [
+    "A note for people that Python skips",
+    "A line that Python shows on screen",
+    "A kind of error",
+    "A new number"
+   ],
+   "a": 0,
+   "why": "Comments are notes for humans. Python does not run them."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which symbol starts a one-line comment?",
+   "o": [
+    "`!`",
+    "`#`",
+    "`?`",
+    "`$`"
+   ],
+   "a": 1,
+   "why": "The hash sign `#` starts a comment."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Does Python run the words after a `#`?",
+   "o": [
+    "Yes, it prints them",
+    "Yes, it adds them",
+    "No, it skips them",
+    "Only on Monday"
+   ],
+   "a": 2,
+   "why": "Everything after `#` on that line is just a note."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which line is a comment?",
+   "o": [
+    "`print(\"This is my game\")`",
+    "`This is my game`",
+    "`\"This is my game\"`",
+    "`# This is my game`"
+   ],
+   "a": 3,
+   "why": "It starts with `#`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Why do we write comments?",
+   "o": [
+    "To explain our code to people",
+    "To make the computer faster",
+    "To change the screen color",
+    "To fix errors by itself"
+   ],
+   "a": 0,
+   "why": "Comments help us and friends remember what the code does."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is the name of the `#` sign?",
+   "o": [
+    "Star",
+    "Hash",
+    "Heart",
+    "Plus"
+   ],
+   "a": 1,
+   "why": "We call it the hash sign. Some people say \"pound\"."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Where does a one-line comment stop?",
+   "o": [
+    "After 5 words",
+    "At the next print",
+    "At the end of the line",
+    "It never stops"
+   ],
+   "a": 2,
+   "why": "The next line is normal code again."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which can hold a many-line note?",
+   "o": [
+    "Triple brackets",
+    "Double hash only",
+    "Single dot",
+    "Triple quotes `\"\"\" \"\"\"`"
+   ],
+   "a": 3,
+   "why": "Triple quotes can wrap many lines of text."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is a note in triple quotes often called?",
+   "o": [
+    "A docstring",
+    "A bugstring",
+    "A snapstring",
+    "A hashstring"
+   ],
+   "a": 0,
+   "why": "Docstring is short for documentation string."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which line is NOT a comment?",
+   "o": [
+    "`# print(\"Hi\")`",
+    "`print(\"Hi\")`",
+    "`# Hi`",
+    "`# hello there`"
+   ],
+   "a": 1,
+   "why": "It has no `#` in front, so Python runs it."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Do comments show up when the program runs?",
+   "o": [
+    "Yes, always",
+    "Yes, in red",
+    "No",
+    "Yes, as numbers"
+   ],
+   "a": 2,
+   "why": "Python skips comments, so they do not appear."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Who are comments written for?",
+   "o": [
+    "Only the computer",
+    "Only the screen",
+    "Only the mouse",
+    "People who read the code"
+   ],
+   "a": 3,
+   "why": "They are notes for people, like you and your teacher."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A comment starts with `#`.",
+   "a": true,
+   "why": "The `#` tells Python to skip the rest of the line."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Python prints every comment on the screen.",
+   "a": false,
+   "why": "Python skips comments completely."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Comments help us understand our code later.",
+   "a": true,
+   "why": "They are like little sticky notes in the code."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`# Hello` makes Python print Hello.",
+   "a": false,
+   "why": "It is a comment, so Python skips it."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "We can write words in a comment without quotes.",
+   "a": true,
+   "why": "A comment is not run, so it needs no quotes."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Scratch has a way to write notes too, and Python comments are like that.",
+   "a": true,
+   "why": "A Scratch comment is a note on the screen that does not do anything. A Python `#` comment is similar."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Triple quotes can make a note over many lines.",
+   "a": true,
+   "why": "Put many lines between `\"\"\"` and `\"\"\"`."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A comment can make the computer do something.",
+   "a": false,
+   "why": "Comments do nothing. They are just notes."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "# say hello\nprint(\"Hello\")",
+   "q": "What does Python print?",
+   "o": [
+    "Hello",
+    "# say hello",
+    "say hello\nHello",
+    "Nothing is shown"
+   ],
+   "a": 0,
+   "why": "The `#` line is skipped. Only the `print` shows its text.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "# my favorite food\nprint(\"Pizza\")",
+   "q": "What does Python print?",
+   "o": [
+    "# my favorite food",
+    "Pizza",
+    "my favorite food\nPizza",
+    "Nothing is shown"
+   ],
+   "a": 1,
+   "why": "The `#` line is skipped. Only the `print` shows its text.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "# start the game\nprint(\"Go\")",
+   "q": "What does Python print?",
+   "o": [
+    "# start the game",
+    "start the game\nGo",
+    "Go",
+    "Nothing is shown"
+   ],
+   "a": 2,
+   "why": "The `#` line is skipped. Only the `print` shows its text.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "print(\"Cat\")  # a note",
+   "q": "What does Python print?",
+   "o": [
+    "Cat  # a note",
+    "Nothing is shown",
+    "Cat a note",
+    "Cat"
+   ],
+   "a": 3,
+   "why": "The note after `#` is skipped. `print` still runs.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "print(\"Moon\")  # a note",
+   "q": "What does Python print?",
+   "o": [
+    "Moon",
+    "Moon  # a note",
+    "Nothing is shown",
+    "Moon a note"
+   ],
+   "a": 0,
+   "why": "The note after `#` is skipped. `print` still runs.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "# print(\"Hi\")",
+   "q": "What does Python show for this code?",
+   "o": [
+    "Hi",
+    "Nothing at all",
+    "print(\"Hi\")",
+    "An error"
+   ],
+   "a": 1,
+   "why": "The whole line is a comment, so Python skips it."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "# Bye",
+   "q": "What does Python show for this code?",
+   "o": [
+    "Bye",
+    "# Bye",
+    "Nothing at all",
+    "An error"
+   ],
+   "a": 2,
+   "why": "Only a comment is there, and Python skips comments."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Start\")\n# say hi\nprint(\"End\")",
+   "q": "What does Python print?",
+   "o": [
+    "Start\n# say hi\nEnd",
+    "Start\nsay hi\nEnd",
+    "Start End",
+    "Start\nEnd"
+   ],
+   "a": 3,
+   "why": "The comment line is skipped. We see only the two prints.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Red\")\n# colors\nprint(\"Blue\")",
+   "q": "What does Python print?",
+   "o": [
+    "Red\nBlue",
+    "Red\n# colors\nBlue",
+    "Red\ncolors\nBlue",
+    "Red Blue"
+   ],
+   "a": 0,
+   "why": "The comment line is skipped. We see only the two prints.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Fish\")\n# two pets\nprint(\"Bird\")",
+   "q": "What does Python print?",
+   "o": [
+    "Fish\n# two pets\nBird",
+    "Fish\nBird",
+    "Fish\ntwo pets\nBird",
+    "Fish Bird"
+   ],
+   "a": 1,
+   "why": "The comment line is skipped. We see only the two prints.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Sun\")\n# day and night\nprint(\"Moon\")",
+   "q": "What does Python print?",
+   "o": [
+    "Sun\n# day and night\nMoon",
+    "Sun\nday and night\nMoon",
+    "Sun\nMoon",
+    "Sun Moon"
+   ],
+   "a": 2,
+   "why": "The comment line is skipped. We see only the two prints.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Win\")\n# game result\nprint(\"Lose\")",
+   "q": "What does Python print?",
+   "o": [
+    "Win\n# game result\nLose",
+    "Win\ngame result\nLose",
+    "Win Lose",
+    "Win\nLose"
+   ],
+   "a": 3,
+   "why": "The comment line is skipped. We see only the two prints.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Apple\") # fruit\nprint(\"Yum\")",
+   "q": "What does Python print?",
+   "o": [
+    "Apple\nYum",
+    "Apple # fruit\nYum",
+    "Apple\nfruit\nYum",
+    "Apple Yum"
+   ],
+   "a": 0,
+   "why": "A comment at the end of a line is skipped. Both prints run.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Dog\") # pet\nprint(\"Yum\")",
+   "q": "What does Python print?",
+   "o": [
+    "Dog # pet\nYum",
+    "Dog\nYum",
+    "Dog\npet\nYum",
+    "Dog Yum"
+   ],
+   "a": 1,
+   "why": "A comment at the end of a line is skipped. Both prints run.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Pizza\") # food\nprint(\"Yum\")",
+   "q": "What does Python print?",
+   "o": [
+    "Pizza # food\nYum",
+    "Pizza\nfood\nYum",
+    "Pizza\nYum",
+    "Pizza Yum"
+   ],
+   "a": 2,
+   "why": "A comment at the end of a line is skipped. Both prints run.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "# first\nprint(\"one\")\n# second\nprint(\"two\")",
+   "q": "What does Python print?",
+   "o": [
+    "first\none\nsecond\ntwo",
+    "one two",
+    "# first\none\n# second\ntwo",
+    "one\ntwo"
+   ],
+   "a": 3,
+   "why": "Comment lines are skipped. Only the two prints show.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "# first\nprint(\"up\")\n# second\nprint(\"down\")",
+   "q": "What does Python print?",
+   "o": [
+    "up\ndown",
+    "first\nup\nsecond\ndown",
+    "up down",
+    "# first\nup\n# second\ndown"
+   ],
+   "a": 0,
+   "why": "Comment lines are skipped. Only the two prints show.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "# first\nprint(\"hot\")\n# second\nprint(\"cold\")",
+   "q": "What does Python print?",
+   "o": [
+    "first\nhot\nsecond\ncold",
+    "hot\ncold",
+    "hot cold",
+    "# first\nhot\n# second\ncold"
+   ],
+   "a": 1,
+   "why": "Comment lines are skipped. Only the two prints show.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "# add them\nprint(3 + 4)",
+   "q": "What does Python print?",
+   "o": [
+    "3 + 4",
+    "add them\n7",
+    "7",
+    "# add them\n7"
+   ],
+   "a": 2,
+   "why": "The comment is skipped. Then Python adds and prints the answer.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "# add them\nprint(10 + 5)",
+   "q": "What does Python print?",
+   "o": [
+    "10 + 5",
+    "add them\n15",
+    "# add them\n15",
+    "15"
+   ],
+   "a": 3,
+   "why": "The comment is skipped. Then Python adds and prints the answer.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "# add them\nprint(6 + 2)",
+   "q": "What does Python print?",
+   "o": [
+    "8",
+    "6 + 2",
+    "add them\n8",
+    "# add them\n8"
+   ],
+   "a": 0,
+   "why": "The comment is skipped. Then Python adds and prints the answer.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "score = 3  # my score\nprint(score)",
+   "q": "What does Python print?",
+   "o": [
+    "3  # my score",
+    "3",
+    "score",
+    "my score 3"
+   ],
+   "a": 1,
+   "why": "The comment is only a note. `print(score)` shows the number in the box.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "score = 8  # my score\nprint(score)",
+   "q": "What does Python print?",
+   "o": [
+    "8  # my score",
+    "score",
+    "8",
+    "my score 8"
+   ],
+   "a": 2,
+   "why": "The comment is only a note. `print(score)` shows the number in the box.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "score = 20  # my score\nprint(score)",
+   "q": "What does Python print?",
+   "o": [
+    "20  # my score",
+    "score",
+    "my score 20",
+    "20"
+   ],
+   "a": 3,
+   "why": "The comment is only a note. `print(score)` shows the number in the box.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Esse wants to hide `print(\"Boo\")` so it does not run. What can she do?",
+   "o": [
+    "Put a `#` at the start of the line",
+    "Put a `?` at the start",
+    "Put a space in the middle",
+    "Spell it `prnt`"
+   ],
+   "a": 0,
+   "why": "A `#` turns the line into a comment, so Python skips it."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is it called when we put `#` in front of code to stop it running?",
+   "o": [
+    "Deleting it",
+    "Commenting it out",
+    "Printing it",
+    "Typing it big"
+   ],
+   "a": 1,
+   "why": "The code stays there, but Python skips it."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line runs?",
+   "o": [
+    "`# print(\"Go\")  # now`",
+    "`# Go`",
+    "`print(\"Go\")  # now`",
+    "`# print(\"Go\")`"
+   ],
+   "a": 2,
+   "why": "It does not start with `#`. The `#` note comes after the code."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is in the comment in `print(\"Yay\")  # cheer`?",
+   "o": [
+    "`print`",
+    "`\"Yay\"`",
+    "`print(\"Yay\")`",
+    "`# cheer`"
+   ],
+   "a": 3,
+   "why": "A comment starts at the `#` and goes to the end of the line."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What do we call a note that starts at `#` after some code on the same line?",
+   "o": [
+    "An end-of-line comment",
+    "An error",
+    "A loop",
+    "A bracket"
+   ],
+   "a": 0,
+   "why": "You can write a note right next to the code."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which way can we write a many-line note using `#`?",
+   "o": [
+    "Write `#` only on the last line",
+    "Start every line with `#`",
+    "Use brackets",
+    "Use stars"
+   ],
+   "a": 1,
+   "why": "Each comment line needs its own `#`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which is a good comment?",
+   "o": [
+    "`# aaa`",
+    "`#`",
+    "`# show the player's name`",
+    "`# xyz xyz`"
+   ],
+   "a": 2,
+   "why": "A good comment says clearly what the code does."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which is a docstring?",
+   "o": [
+    "`# This game is by Esse`",
+    "`print(Esse)`",
+    "`'game'`",
+    "`\"\"\"This game is by Esse\"\"\"`"
+   ],
+   "a": 3,
+   "why": "It is wrapped in triple quotes."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How many `\"` marks begin a docstring?",
+   "o": [
+    "Three",
+    "One",
+    "Two",
+    "Five"
+   ],
+   "a": 0,
+   "why": "Triple quotes mean three quote marks in a row."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which is the best way to write a note that is 3 lines long?",
+   "o": [
+    "One long line with no `#`",
+    "Three lines starting with `#`, or one triple-quoted note",
+    "Use `print` three times",
+    "Just put it in brackets"
+   ],
+   "a": 1,
+   "why": "Both ways skip the notes. Without `#` or triple quotes Python would get confused."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Tom the cat\")",
+   "q": "Which comment goes with this code?",
+   "o": [
+    "`# 2 + 2`",
+    "`# erase everything`",
+    "`# show my pet's name`",
+    "`# do a flip`"
+   ],
+   "a": 2,
+   "why": "The comment should match what the code does."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is the difference between `#` and `\"\"\"`?",
+   "o": [
+    "`#` is for many lines, `\"\"\"` is one line",
+    "They print text",
+    "They are errors",
+    "`#` is for one line, `\"\"\"` can hold many lines"
+   ],
+   "a": 3,
+   "why": "Use `#` for short notes and triple quotes for long ones."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A comment can be on the same line as code, after the code.",
+   "a": true,
+   "why": "Like `print(\"Hi\")  # shows Hi`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(\"Hi\")  # shows Hi` prints `Hi # shows Hi`.",
+   "a": false,
+   "why": "Only `Hi` is printed. The comment is skipped."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A `#` comment can stop a line of code from running.",
+   "a": true,
+   "why": "This is called commenting out."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "If we put `#` at the start of a `print` line, that line still prints.",
+   "a": false,
+   "why": "It becomes a comment and is skipped."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Only the first word after `#` is a comment.",
+   "a": false,
+   "why": "The whole rest of the line is the comment."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A `#` comment can be the very first line of a program.",
+   "a": true,
+   "why": "People often put a note about the program at the top."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A comment on line 1 changes how line 2 runs.",
+   "a": false,
+   "why": "Comments never change the code."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A docstring is a note in triple quotes.",
+   "a": true,
+   "why": "Like `\"\"\"my notes\"\"\"`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A comment that starts with `#` must end with another `#`.",
+   "a": false,
+   "why": "It ends by itself at the end of the line."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Writing many lines starting with `#` is OK for a long note.",
+   "a": true,
+   "why": "Each line is a comment."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A comment is a good place to write what a hard line does.",
+   "a": true,
+   "why": "That helps when we read it later."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Spelling mistakes inside a comment make Python show an error.",
+   "a": false,
+   "why": "Python skips comments, so it does not read the spelling."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`# print(\"Hi\")` will print Hi.",
+   "a": false,
+   "why": "The `#` makes it a comment, so it is skipped."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "code": "# the quote \" is lonely\nprint(\"ok\")",
+   "q": "Quotes inside a comment can be mismatched without an error.",
+   "a": true,
+   "why": "Python never reads comments, so it will not complain."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"A\")\n# print(\"B\")\nprint(\"C\")",
+   "q": "What does Python print?",
+   "o": [
+    "A\nC",
+    "A\nB\nC",
+    "A\n# print(\"B\")\nC",
+    "A C"
+   ],
+   "a": 0,
+   "why": "Line 2 is commented out, so `B` never prints.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "# print(\"1\")\n# print(\"2\")\nprint(\"3\")",
+   "q": "What does Python print?",
+   "o": [
+    "1\n2\n3",
+    "3",
+    "3\n3\n3",
+    "1 2 3"
+   ],
+   "a": 1,
+   "why": "Only the last line has no `#`, so only it runs.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"x\")  # print(\"y\")\nprint(\"z\")",
+   "q": "What does Python print?",
+   "o": [
+    "x\ny\nz",
+    "x z",
+    "x\nz",
+    "y\nz"
+   ],
+   "a": 2,
+   "why": "The `# print(\"y\")` part is a comment, so `y` is never printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "score = 5\n# score = 10\nprint(score)",
+   "q": "What does Python print?",
+   "o": [
+    "10",
+    "5\n10",
+    "score",
+    "5"
+   ],
+   "a": 3,
+   "why": "The line `score = 10` is a comment, so score stays 5.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "pet = \"cat\"\npet = \"dog\"  # new pet\nprint(pet)",
+   "q": "What does Python print?",
+   "o": [
+    "dog",
+    "cat",
+    "cat\ndog",
+    "dog  # new pet"
+   ],
+   "a": 0,
+   "why": "The comment is skipped. The second line changes pet to dog.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "n = 2\n# n = 7\nn = 4\nprint(n)",
+   "q": "What does Python print?",
+   "o": [
+    "2",
+    "4",
+    "7",
+    "4\n7"
+   ],
+   "a": 1,
+   "why": "Line 2 is skipped. Line 3 puts 4 into n, so we print 4.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "x = 3\nprint(x)  # first\nx = 9\nprint(x)  # second",
+   "q": "What does Python print?",
+   "o": [
+    "3 first\n9 second",
+    "3\nfirst\n9\nsecond",
+    "3\n9",
+    "9\n9"
+   ],
+   "a": 2,
+   "why": "Both prints run and show the numbers. The notes are skipped.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"Hi\")\n# print(\"Bye\")\n# print(\"Ciao\")",
+   "q": "What does Python print?",
+   "o": [
+    "Hi\nBye\nCiao",
+    "Hi\nBye",
+    "Hi\n# print(\"Bye\")",
+    "Hi"
+   ],
+   "a": 3,
+   "why": "Both last lines are comments, so only `Hi` prints.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "# a = 1\na = 2\n# a = 3\nprint(a)",
+   "q": "What does Python print?",
+   "o": [
+    "2",
+    "1",
+    "3",
+    "2\n3"
+   ],
+   "a": 0,
+   "why": "Only `a = 2` runs, so a is 2.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(1 + 1)  # 5\nprint(2 + 2)  # 7",
+   "q": "What does Python print?",
+   "o": [
+    "5\n7",
+    "2\n4",
+    "2 5\n4 7",
+    "2 4"
+   ],
+   "a": 1,
+   "why": "Python adds the numbers. The numbers in the comments are only notes.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"# hi\")",
+   "q": "What does Python print?",
+   "o": [
+    "hi",
+    "Nothing is shown",
+    "# hi",
+    "Error"
+   ],
+   "a": 2,
+   "why": "Here `#` is inside quotes, so it is just text and gets printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"Go\") # print(\"Stop\")\nprint(\"Win\")",
+   "q": "What does Python print?",
+   "o": [
+    "Go\nStop\nWin",
+    "Go Stop Win",
+    "Go\nprint(\"Stop\")\nWin",
+    "Go\nWin"
+   ],
+   "a": 3,
+   "why": "The `# print(\"Stop\")` is a comment, so only Go and Win print.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"\"\"Hi\nthere\"\"\")",
+   "q": "What does Python print?",
+   "o": [
+    "Hi\nthere",
+    "Hi there",
+    "Nothing is shown",
+    "\"\"\"Hi\nthere\"\"\""
+   ],
+   "a": 0,
+   "why": "Printing a triple-quoted text shows it, on two lines like it was written.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"\"\"Roses are red\nViolets are blue\"\"\")",
+   "q": "What does Python print?",
+   "o": [
+    "Roses are red Violets are blue",
+    "Roses are red\nViolets are blue",
+    "Roses are red",
+    "Nothing is shown"
+   ],
+   "a": 1,
+   "why": "The text inside triple quotes keeps its lines. `print` shows both.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"\"\"Line 1\nLine 2\nLine 3\"\"\")",
+   "q": "What does Python print?",
+   "o": [
+    "Line 1 Line 2 Line 3",
+    "Line 1\nLine 2",
+    "Line 1\nLine 2\nLine 3",
+    "Nothing is shown"
+   ],
+   "a": 2,
+   "why": "`print` shows all three lines inside the triple quotes.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "\"\"\"My notes\"\"\"\nprint(\"Hi\")",
+   "q": "What does Python print?",
+   "o": [
+    "My notes\nHi",
+    "\"\"\"My notes\"\"\"\nHi",
+    "Hi My notes",
+    "Hi"
+   ],
+   "a": 3,
+   "why": "A triple-quoted note by itself is not printed. Only `print` shows things.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "\"\"\"This game is fun.\nIt has cats.\"\"\"\nprint(\"Play\")",
+   "q": "What does Python print?",
+   "o": [
+    "Play",
+    "This game is fun.\nIt has cats.\nPlay",
+    "Play\nThis game is fun.",
+    "This game is fun. It has cats. Play"
+   ],
+   "a": 0,
+   "why": "The note is skipped. Only `print(\"Play\")` shows something.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "\"\"\"notes\nmore notes\"\"\"\nprint(\"A\")\nprint(\"B\")",
+   "q": "What does Python print?",
+   "o": [
+    "notes\nmore notes\nA\nB",
+    "A\nB",
+    "A B",
+    "A\nB\nnotes"
+   ],
+   "a": 1,
+   "why": "Lines 1-2 are a docstring note and are not printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"Start\")\n\"\"\"\nprint(\"Hidden\")\n\"\"\"\nprint(\"End\")",
+   "q": "What does Python print?",
+   "o": [
+    "Start\nHidden\nEnd",
+    "Start\nEnd\nHidden",
+    "Start\nEnd",
+    "Start\nprint(\"Hidden\")\nEnd"
+   ],
+   "a": 2,
+   "why": "`print(\"Hidden\")` is inside triple quotes, so it is only text in a note and does not run.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"\"\"Hello\"\"\")",
+   "q": "What does Python print?",
+   "o": [
+    "\"\"\"Hello\"\"\"",
+    "Nothing is shown",
+    "Hello\nHello",
+    "Hello"
+   ],
+   "a": 3,
+   "why": "Printing triple-quoted text shows the text, not the quotes.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"\"\"A\nB\"\"\")\nprint(\"C\")",
+   "q": "What does Python print?",
+   "o": [
+    "A\nB\nC",
+    "A B C",
+    "C",
+    "Nothing is shown"
+   ],
+   "a": 0,
+   "why": "The first print shows two lines and the second shows C.",
+   "v": "out"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`print(\"\"\"Hello\"\"\")` shows Hello on the screen.",
+   "a": true,
+   "why": "A triple-quoted text inside `print` is printed."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "\"\"\"note\"\"\"",
+   "q": "A triple-quoted note on its own line is shown on the screen without print.",
+   "a": false,
+   "why": "Python only shows things with `print`."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "# say it\nprint(\"Go\")",
+   "q": "This code prints Go.",
+   "a": true,
+   "why": "The note line is skipped, and the print runs."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "# one\nprint(\"A\")\n# two",
+   "q": "This code prints two lines.",
+   "a": false,
+   "why": "Only one line prints. The other lines are comments."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "# print(\"A\")\n# print(\"B\")",
+   "q": "This code prints nothing.",
+   "a": true,
+   "why": "Both lines are comments."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "print(5 + 3)  # five plus three",
+   "q": "This code prints 8.",
+   "a": true,
+   "why": "The comment is skipped, so 5 + 3 = 8."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "fruit = \"apple\"\n# fruit = \"pear\"",
+   "q": "The variable `fruit` is `apple` after this code.",
+   "a": true,
+   "why": "The second line is commented out, so `fruit` stays `apple`."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "n = 1\n# n = 4\nprint(n)",
+   "q": "This code prints 4.",
+   "a": false,
+   "why": "The line `n = 4` is commented out, so it prints 1."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "A line like `# print(\"Hi\")` is a good way to save code for later without running it.",
+   "a": true,
+   "why": "We can remove the `#` when we want it back."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "Triple quotes can be used for a note that is a few lines long.",
+   "a": true,
+   "why": "Put it between `\"\"\"` and `\"\"\"`."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "print(\"Hi\")  # print(\"Hi\")",
+   "q": "This code prints `Hi` once.",
+   "a": true,
+   "why": "The `print` runs, and the comment is skipped."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"A\")\nprint(\"B\")",
+   "q": "Esse wants to test without the second `print`. What is the quickest way?",
+   "o": [
+    "Delete the whole file",
+    "Put `#` in front of the second `print`",
+    "Add a `?` to the first print",
+    "Make the second `print` big"
+   ],
+   "a": 1,
+   "why": "Commenting out keeps the line for later."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which code makes Python print only `Yes`?",
+   "o": [
+    "`print(\"No\")` then `# print(\"Yes\")`",
+    "`print(\"No\")` then `print(\"Yes\")`",
+    "`# print(\"No\")` then `print(\"Yes\")`",
+    "`# print(\"No\")` then `# print(\"Yes\")`"
+   ],
+   "a": 2,
+   "why": "Comment out the `No` line so only `Yes` runs."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What does the `#` do in `print(\"A\") # B`?",
+   "o": [
+    "Prints B",
+    "Prints A and B",
+    "Causes an error",
+    "Starts a note, so only A prints"
+   ],
+   "a": 3,
+   "why": "After the `#` the rest of the line is skipped."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Where does the comment start in `x = 5 # five`?",
+   "o": [
+    "At the `#`",
+    "At `x`",
+    "At `5`",
+    "At `=`"
+   ],
+   "a": 0,
+   "why": "Everything from `#` to the end of the line is the comment."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which line will Python skip?",
+   "o": [
+    "`print(\"robot\")`",
+    "`# my robot dog`",
+    "`dog = 3`",
+    "`print(dog)`"
+   ],
+   "a": 1,
+   "why": "Lines that start with `#` are skipped."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which line will Python run?",
+   "o": [
+    "`# print(\"Robot\")`",
+    "`# robot`",
+    "`print(\"Robot\")`",
+    "`# a note`"
+   ],
+   "a": 2,
+   "why": "It has no `#` at the start."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is the best use of a comment?",
+   "o": [
+    "Hiding errors from Python",
+    "Making the code run twice",
+    "Changing the color",
+    "Telling what the code does"
+   ],
+   "a": 3,
+   "why": "Comments are explanations for people."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which of these is a many-line note?",
+   "o": [
+    "`\"\"\"Line one\nLine two\"\"\"`",
+    "`# Line one`",
+    "`print(1)`",
+    "`x = 2`"
+   ],
+   "a": 0,
+   "why": "Triple quotes can go across many lines."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "# hello\nprint(\"Esse\")",
+   "q": "What does Python print?",
+   "o": [
+    "hello\nEsse",
+    "Esse",
+    "hello",
+    "# hello\nEsse"
+   ],
+   "a": 1,
+   "why": "The comment line is skipped. We see only Esse.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "print(\"Yay!\")  # cheer",
+   "q": "What does Python print?",
+   "o": [
+    "Yay!  # cheer",
+    "cheer",
+    "Yay!",
+    "Yay! cheer"
+   ],
+   "a": 2,
+   "why": "Only the `print` text shows. The note is skipped.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "# a game\n# by Esse\nprint(\"Play\")",
+   "q": "What does Python print?",
+   "o": [
+    "a game\nby Esse\nPlay",
+    "Play\na game",
+    "# a game\n# by Esse\nPlay",
+    "Play"
+   ],
+   "a": 3,
+   "why": "Both comment lines are skipped. Only `Play` prints.",
+   "v": "out"
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Comment lines can be written anywhere in the code.",
+   "a": true,
+   "why": "They can be on top, in the middle or at the end."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Python skips the words after `#` on that line.",
+   "a": true,
+   "why": "That is why `#` notes do nothing."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A docstring needs three quote marks at each end.",
+   "a": true,
+   "why": "We write `\"\"\"` before and after."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What happens when a `#` is inside quotes, like `print(\"#1 Fan\")`?",
+   "o": [
+    "It is just text, so it prints",
+    "It makes a comment",
+    "It makes an error",
+    "It hides the line"
+   ],
+   "a": 0,
+   "why": "Inside quotes, `#` is part of the text."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"#1 Fan\")",
+   "q": "What does Python print?",
+   "o": [
+    "Fan",
+    "#1 Fan",
+    "Nothing is shown",
+    "1 Fan"
+   ],
+   "a": 1,
+   "why": "The `#` is inside quotes, so it is just text and is printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "age = 6  # Esse is six\nprint(age)",
+   "q": "What does Python print?",
+   "o": [
+    "6  # Esse is six",
+    "age",
+    "6",
+    "Esse is six"
+   ],
+   "a": 2,
+   "why": "Only the number `6` is printed. The note is skipped.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line is a comment AND shows how to explain code?",
+   "o": [
+    "`total = 4 + 5 add the points`",
+    "`total = 4 + 5 ! add the points`",
+    "`total = 4 + 5 \"add the points\"`",
+    "`total = 4 + 5  # add the points`"
+   ],
+   "a": 3,
+   "why": "A `#` must come before the note."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`x = 5 add the points` works as a note.",
+   "a": false,
+   "why": "Without `#`, Python tries to read the words as code and shows an error."
+  }
+ ]
+}

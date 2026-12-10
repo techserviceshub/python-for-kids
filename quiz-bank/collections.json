@@ -1,0 +1,1961 @@
+{
+ "id": "collections",
+ "title": "bool, list, tuple, dict, set & None",
+ "icon": "🧺",
+ "lesson": "1.3",
+ "color": "#E0A800",
+ "order": 7,
+ "blurb": "True/False, lists, tuples, dictionaries, sets and None",
+ "questions": [
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "is_happy = True\nprint(type(is_happy))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'bool'>",
+    "<class 'str'>",
+    "<class 'int'>",
+    "<class 'list'>"
+   ],
+   "a": 0,
+   "why": "`True` is a bool: a light switch that is on.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(type(fruits))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'tuple'>",
+    "<class 'list'>",
+    "<class 'dict'>",
+    "<class 'set'>"
+   ],
+   "a": 1,
+   "why": "Square brackets make a list.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "colors = (\"red\", \"green\", \"blue\")\nprint(type(colors))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'list'>",
+    "<class 'set'>",
+    "<class 'tuple'>",
+    "<class 'dict'>"
+   ],
+   "a": 2,
+   "why": "Round brackets make a tuple, a locked list.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "pet = {\"name\": \"Buddy\", \"age\": 3}\nprint(type(pet))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'set'>",
+    "<class 'list'>",
+    "<class 'tuple'>",
+    "<class 'dict'>"
+   ],
+   "a": 3,
+   "why": "Curly brackets with `key: value` make a dictionary.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "stickers = {\"star\", \"heart\"}\nprint(type(stickers))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'set'>",
+    "<class 'dict'>",
+    "<class 'list'>",
+    "<class 'tuple'>"
+   ],
+   "a": 0,
+   "why": "Curly brackets with no colons make a set.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "snack = None\nprint(type(snack))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'bool'>",
+    "<class 'NoneType'>",
+    "<class 'str'>",
+    "<class 'int'>"
+   ],
+   "a": 1,
+   "why": "`None` means nothing yet. Its type is NoneType.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "is_raining = False\nprint(type(is_raining))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'str'>",
+    "<class 'NoneType'>",
+    "<class 'bool'>",
+    "<class 'int'>"
+   ],
+   "a": 2,
+   "why": "`False` is a bool, the off side of the switch.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "scores = [10, 20, 30]\nprint(type(scores))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'tuple'>",
+    "<class 'set'>",
+    "<class 'int'>",
+    "<class 'list'>"
+   ],
+   "a": 3,
+   "why": "Square brackets make a list, even with numbers inside.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "pets = (\"dog\", \"cat\")\nprint(type(pets))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'tuple'>",
+    "<class 'list'>",
+    "<class 'dict'>",
+    "<class 'str'>"
+   ],
+   "a": 0,
+   "why": "Round brackets make a tuple.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "game = {\"name\": \"Tag\", \"players\": 4}\nprint(type(game))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'list'>",
+    "<class 'dict'>",
+    "<class 'set'>",
+    "<class 'tuple'>"
+   ],
+   "a": 1,
+   "why": "It has `key: value` pairs in curly brackets, so it is a dict.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "toys = {\"car\", \"ball\", \"doll\"}\nprint(type(toys))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'list'>",
+    "<class 'dict'>",
+    "<class 'set'>",
+    "<class 'tuple'>"
+   ],
+   "a": 2,
+   "why": "Curly brackets without colons make a set.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "prize = None\nprint(type(prize))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'str'>",
+    "<class 'list'>",
+    "<class 'bool'>",
+    "<class 'NoneType'>"
+   ],
+   "a": 3,
+   "why": "No prize yet, so it is `None`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "big = 5 > 3\nprint(type(big))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'bool'>",
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'NoneType'>"
+   ],
+   "a": 0,
+   "why": "`5 > 3` is True or False, so the answer is a bool.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "x = [1, 2]\ny = (1, 2)\nx = y\nprint(type(x))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'list'>",
+    "<class 'tuple'>",
+    "<class 'set'>",
+    "<class 'dict'>"
+   ],
+   "a": 1,
+   "why": "`x` was changed to hold `y`, which is a tuple.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "snack = None\nsnack = \"cookie\"\nprint(type(snack))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'NoneType'>",
+    "<class 'list'>",
+    "<class 'str'>",
+    "<class 'bool'>"
+   ],
+   "a": 2,
+   "why": "`snack` got a cookie in quotes, so it is now a string, not None.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "box = {\"a\", \"b\", \"a\"}\nprint(type(box))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'list'>",
+    "<class 'dict'>",
+    "<class 'tuple'>",
+    "<class 'set'>"
+   ],
+   "a": 3,
+   "why": "Curly brackets, no colons: a set. The extra `\"a\"` does not change the type.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "empty = ()\nprint(type(empty))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'tuple'>",
+    "<class 'list'>",
+    "<class 'set'>",
+    "<class 'dict'>"
+   ],
+   "a": 0,
+   "why": "Even empty round brackets make a tuple.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "empty = []\nprint(type(empty))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'tuple'>",
+    "<class 'list'>",
+    "<class 'set'>",
+    "<class 'dict'>"
+   ],
+   "a": 1,
+   "why": "Even empty square brackets make a list.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "info = {\"a\": 1}\nprint(type(info))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'set'>",
+    "<class 'list'>",
+    "<class 'dict'>",
+    "<class 'tuple'>"
+   ],
+   "a": 2,
+   "why": "There is a colon `:` between key and value, so it is a dict.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "level = [True, False]\nprint(type(level))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'bool'>",
+    "<class 'tuple'>",
+    "<class 'set'>",
+    "<class 'list'>"
+   ],
+   "a": 3,
+   "why": "The square brackets make it a list. The bools are just inside it.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "ok = True\nok = None\nprint(type(ok))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'NoneType'>",
+    "<class 'bool'>",
+    "<class 'str'>",
+    "<class 'int'>"
+   ],
+   "a": 0,
+   "why": "`ok` was changed to `None`, so the type changed too.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of value is `[1, 2, 3]`?",
+   "o": [
+    "bool",
+    "list",
+    "dict",
+    "set"
+   ],
+   "a": 1,
+   "why": "Square brackets make a list."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of value is `(1, 2, 3)`?",
+   "o": [
+    "set",
+    "dict",
+    "tuple",
+    "bool"
+   ],
+   "a": 2,
+   "why": "Round brackets make a tuple."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of value is `True`?",
+   "o": [
+    "tuple",
+    "set",
+    "list",
+    "bool"
+   ],
+   "a": 3,
+   "why": "`True` is a bool."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of value is `{\"a\": 1}`?",
+   "o": [
+    "dict",
+    "list",
+    "bool",
+    "tuple"
+   ],
+   "a": 0,
+   "why": "A colon between key and value means dict."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What kind of value is `{1, 2, 3}`?",
+   "o": [
+    "list",
+    "set",
+    "tuple",
+    "bool"
+   ],
+   "a": 1,
+   "why": "Curly brackets with no colons make a set."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of value is `[\"red\", \"blue\"]`?",
+   "o": [
+    "set",
+    "bool",
+    "list",
+    "dict"
+   ],
+   "a": 2,
+   "why": "Square brackets make a list."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of value is `(\"star\",)`?",
+   "o": [
+    "bool",
+    "list",
+    "dict",
+    "tuple"
+   ],
+   "a": 3,
+   "why": "Round brackets make a tuple (the comma is just to show it has one item)."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of value is `{\"cat\": \"meow\", \"dog\": \"woof\"}`?",
+   "o": [
+    "dict",
+    "list",
+    "set",
+    "tuple"
+   ],
+   "a": 0,
+   "why": "Each label has an answer after a colon: a dict."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of value is `{\"x\", \"y\"}`?",
+   "o": [
+    "dict",
+    "set",
+    "tuple",
+    "list"
+   ],
+   "a": 1,
+   "why": "No colons, so it is a set."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What kind of value is `False`?",
+   "o": [
+    "tuple",
+    "list",
+    "bool",
+    "set"
+   ],
+   "a": 2,
+   "why": "`False` is a bool."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What kind of value is `[(1, 2), (3, 4)]`?",
+   "o": [
+    "dict",
+    "set",
+    "tuple",
+    "list"
+   ],
+   "a": 3,
+   "why": "The outside brackets are square, so it is a list. The tuples are just inside."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What kind of value is `({\"a\": 1})`?",
+   "o": [
+    "dict",
+    "list",
+    "tuple",
+    "set"
+   ],
+   "a": 0,
+   "why": "Round brackets here only wrap a dict. The curly brackets with a colon make a dict."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which brackets make a list?",
+   "o": [
+    "`( )` round",
+    "`[ ]` square",
+    "`{ }` curly",
+    "`< >` pointy"
+   ],
+   "a": 1,
+   "why": "A list uses square brackets."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which brackets make a tuple?",
+   "o": [
+    "`[ ]` square",
+    "`{ }` curly",
+    "`( )` round",
+    "`< >` pointy"
+   ],
+   "a": 2,
+   "why": "A tuple uses round brackets."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which brackets does a dictionary use?",
+   "o": [
+    "`[ ]` square",
+    "`( )` round",
+    "`< >` pointy",
+    "`{ }` curly"
+   ],
+   "a": 3,
+   "why": "A dict uses curly brackets with `key: value` pairs."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "A set and a dict both use curly brackets. How can you tell them apart?",
+   "o": [
+    "A dict has `key: value` colons, a set does not",
+    "A set has colons, a dict does not",
+    "A dict has round brackets inside",
+    "There is no way to tell"
+   ],
+   "a": 0,
+   "why": "Dicts have colons. Sets are just items."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one is a list?",
+   "o": [
+    "`(1, 2, 3)`",
+    "`[1, 2, 3]`",
+    "`{1, 2, 3}`",
+    "`{1: 2}`"
+   ],
+   "a": 1,
+   "why": "Square brackets mean list."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one is a tuple?",
+   "o": [
+    "`[\"a\", \"b\"]`",
+    "`{\"a\", \"b\"}`",
+    "`(\"a\", \"b\")`",
+    "`{\"a\": \"b\"}`"
+   ],
+   "a": 2,
+   "why": "Round brackets mean tuple."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is a dictionary?",
+   "o": [
+    "`[\"age\", 6]`",
+    "`(\"age\", 6)`",
+    "`{\"age\", 6}`",
+    "`{\"age\": 6}`"
+   ],
+   "a": 3,
+   "why": "A dictionary has a label, a colon, then an answer."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is a set?",
+   "o": [
+    "`{\"a\", \"b\", \"c\"}`",
+    "`[\"a\", \"b\", \"c\"]`",
+    "`(\"a\", \"b\", \"c\")`",
+    "`{\"a\": \"b\"}`"
+   ],
+   "a": 0,
+   "why": "Curly brackets and no colons make a set."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is NOT a bool?",
+   "o": [
+    "`True`",
+    "`\"True\"`",
+    "`False`",
+    "`5 > 3`"
+   ],
+   "a": 1,
+   "why": "`\"True\"` has quotes, so it is a string, not a bool."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is a bool?",
+   "o": [
+    "`false`",
+    "`\"False\"`",
+    "`False`",
+    "`FALSE`"
+   ],
+   "a": 2,
+   "why": "Only `True` and `False` with a capital first letter and no quotes are bools."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is the right way to write the bool for yes?",
+   "o": [
+    "`true`",
+    "`TRUE`",
+    "`\"true\"`",
+    "`True`"
+   ],
+   "a": 3,
+   "why": "A capital T and no quotes: `True`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is the right way to write the bool for no?",
+   "o": [
+    "`False`",
+    "`false`",
+    "`no`",
+    "`\"False\"`"
+   ],
+   "a": 0,
+   "why": "Capital F and no quotes: `False`."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`True` and `False` are the only two bool values.",
+   "a": true,
+   "why": "A bool is a light switch: only on or off."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`true` (small t) is a bool in Python.",
+   "a": false,
+   "why": "It must be `True` with a capital T."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`\"True\"` with quotes is a bool.",
+   "a": false,
+   "why": "Quotes make it text (a string)."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`False` is a bool.",
+   "a": true,
+   "why": "Yes, it is the off side of the light switch."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A bool can be `True`, `False` or `Maybe`.",
+   "a": false,
+   "why": "Only two choices: True or False."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`5 > 3` gives `True`.",
+   "a": true,
+   "why": "5 is bigger than 3, so it is True."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "The type of `5 > 3` is a bool.",
+   "a": true,
+   "why": "It gives True, and True is a bool."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A list uses square brackets.",
+   "a": true,
+   "why": "Square brackets `[ ]` make a list."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A list keeps its items in order.",
+   "a": true,
+   "why": "A list is many things in a row, in order."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "In a list, counting starts at 0.",
+   "a": true,
+   "why": "The first item is spot 0."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "In `fruits = [\"apple\", \"banana\"]`, `fruits[1]` is `\"apple\"`.",
+   "a": false,
+   "why": "Spot 0 is apple. Spot 1 is banana."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "You can add more items to a list.",
+   "a": true,
+   "why": "A list can change. `append` adds an item."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A tuple uses curly brackets.",
+   "a": false,
+   "why": "A tuple uses round brackets `( )`."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A tuple is like a locked list.",
+   "a": true,
+   "why": "Once a tuple is made, it cannot be changed."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "You can use `append` on a tuple.",
+   "a": false,
+   "why": "A tuple is locked, so no `append`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Counting starts at 0 in a tuple too.",
+   "a": true,
+   "why": "Just like a list, the first item is spot 0."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A dictionary has labels and answers.",
+   "a": true,
+   "why": "Each label (key) points to an answer (value)."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A dictionary uses curly brackets.",
+   "a": true,
+   "why": "It uses `{ }` with `key: value` pairs."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "In `{\"name\": \"Buddy\"}`, `\"name\"` is the label (key).",
+   "a": true,
+   "why": "The label is before the colon."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "In `{\"name\": \"Buddy\"}`, `\"Buddy\"` is the label (key).",
+   "a": false,
+   "why": "`\"Buddy\"` is the answer (value). The label is `\"name\"`."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A set keeps copies of the same item.",
+   "a": false,
+   "why": "A set means no copies allowed."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A set is like a bag of unique things.",
+   "a": true,
+   "why": "If you put the same thing in twice, Python keeps only one."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A set uses curly brackets.",
+   "a": true,
+   "why": "Yes `{ }`, but with no colons."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A set uses square brackets.",
+   "a": false,
+   "why": "Square brackets are for lists. Sets use curly brackets."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`None` means nothing here yet.",
+   "a": true,
+   "why": "It is like an empty box waiting for something."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`None` is the same as the number `0`.",
+   "a": false,
+   "why": "`0` is a number. `None` is nothing at all."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`None` is the same as the text `\"None\"`.",
+   "a": false,
+   "why": "With quotes it is just a word. `None` without quotes is nothing yet."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`None` starts with a capital N.",
+   "a": true,
+   "why": "Write it as `None`, no quotes."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "The type of `None` is `NoneType`.",
+   "a": true,
+   "why": "Yes. `print(type(None))` shows `<class 'NoneType'>`."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "A box that holds `None` can later hold a cookie.",
+   "a": true,
+   "why": "A variable can change. After `snack = \"cookie\"`, it is a string."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "A tuple and a list always have a different type.",
+   "a": true,
+   "why": "`list` and `tuple` are two different types."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`type([1, 2])` gives `<class 'tuple'>`.",
+   "a": false,
+   "why": "Square brackets make a list: `<class 'list'>`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`type((1, 2))` gives `<class 'tuple'>`.",
+   "a": true,
+   "why": "Round brackets make a tuple."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`{\"a\", \"b\"}` and `{\"a\": \"b\"}` are the same kind of thing.",
+   "a": false,
+   "why": "The first is a set. The second has a colon, so it is a dict."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is best for a shopping list that keeps things in order?",
+   "o": [
+    "bool",
+    "list",
+    "None",
+    "tuple"
+   ],
+   "a": 1,
+   "why": "A list is many things in order."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is best for an answer that is only yes or no?",
+   "o": [
+    "list",
+    "dict",
+    "bool",
+    "set"
+   ],
+   "a": 2,
+   "why": "A bool is True or False."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is best for a phone book with names and phone numbers?",
+   "o": [
+    "bool",
+    "tuple",
+    "None",
+    "dict"
+   ],
+   "a": 3,
+   "why": "Each name (label) points to a number (answer)."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type is best for a sticker bag where no sticker is repeated?",
+   "o": [
+    "set",
+    "list",
+    "dict",
+    "bool"
+   ],
+   "a": 0,
+   "why": "A set means no copies allowed."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which type is best for the days of the week that must never change?",
+   "o": [
+    "set",
+    "tuple",
+    "bool",
+    "dict"
+   ],
+   "a": 1,
+   "why": "A tuple is a locked list. Days of the week do not change."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which type means there is nothing here yet?",
+   "o": [
+    "bool",
+    "set",
+    "None",
+    "tuple"
+   ],
+   "a": 2,
+   "why": "`None` is an empty box."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "A light is either on or off. Which type fits?",
+   "o": [
+    "list",
+    "None",
+    "tuple",
+    "bool"
+   ],
+   "a": 3,
+   "why": "True or False, like a light switch."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Your pet has a name, an age and a color. Which type holds labels and answers?",
+   "o": [
+    "dict",
+    "set",
+    "tuple",
+    "bool"
+   ],
+   "a": 0,
+   "why": "A dict: `\"name\"` -> `\"Buddy\"`, `\"age\"` -> 3."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "You want to remember each game you played, in order. Which type fits?",
+   "o": [
+    "set",
+    "list",
+    "None",
+    "dict"
+   ],
+   "a": 1,
+   "why": "A list keeps things in order."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which fits a class: names with no repeats allowed?",
+   "o": [
+    "list",
+    "tuple",
+    "set",
+    "bool"
+   ],
+   "a": 2,
+   "why": "A set keeps only one of each item."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "You made a box for your snack, but have no snack yet. What goes inside?",
+   "o": [
+    "`0`",
+    "`False`",
+    "`\"\"` (empty quotes)",
+    "`None`"
+   ],
+   "a": 3,
+   "why": "`None` means nothing yet."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which is true for the secret code `(1, 2, 3)`?",
+   "o": [
+    "It cannot be changed",
+    "You can append to it",
+    "It has labels and answers",
+    "It removes copies"
+   ],
+   "a": 0,
+   "why": "Round brackets: a tuple, a locked list."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "A dictionary is like a book of words and meanings. What is a word called?",
+   "o": [
+    "tuple",
+    "key",
+    "bool",
+    "set"
+   ],
+   "a": 1,
+   "why": "The word (label) is the key."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "In a dictionary, what is the answer part called?",
+   "o": [
+    "key",
+    "list",
+    "value",
+    "index"
+   ],
+   "a": 2,
+   "why": "Label = key, answer = value."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What does the set `{\"star\", \"heart\", \"star\"}` keep?",
+   "o": [
+    "Two `\"star\"` items",
+    "Only `\"heart\"`",
+    "Nothing",
+    "Only one `\"star\"`"
+   ],
+   "a": 3,
+   "why": "A set does not allow copies."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which type can hold many things AND can be changed, with order?",
+   "o": [
+    "list",
+    "tuple",
+    "bool",
+    "None"
+   ],
+   "a": 0,
+   "why": "A list has order and can change. A tuple is locked."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[0])",
+   "q": "What does Python print?",
+   "o": [
+    "banana",
+    "apple",
+    "cherry",
+    "fruits"
+   ],
+   "a": 1,
+   "why": "Counting starts at 0, so spot 0 is `apple`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[1])",
+   "q": "What does Python print?",
+   "o": [
+    "apple",
+    "cherry",
+    "banana",
+    "1"
+   ],
+   "a": 2,
+   "why": "Spot 1 is the second item.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "snacks = [\"chips\", \"nuts\", \"pear\", \"fig\"]\nprint(snacks[3])",
+   "q": "What does Python print?",
+   "o": [
+    "pear",
+    "nuts",
+    "chips",
+    "fig"
+   ],
+   "a": 3,
+   "why": "Spots go 0, 1, 2, 3. Spot 3 is `fig`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "colors = (\"red\", \"green\", \"blue\")\nprint(colors[1])",
+   "q": "What does Python print?",
+   "o": [
+    "green",
+    "red",
+    "blue",
+    "colors"
+   ],
+   "a": 0,
+   "why": "Spot 1 in a tuple is `green`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "colors = (\"red\", \"green\", \"blue\")\nprint(colors[2])",
+   "q": "What does Python print?",
+   "o": [
+    "green",
+    "blue",
+    "red",
+    "3"
+   ],
+   "a": 1,
+   "why": "Spot 2 is the third item: `blue`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(len(fruits))",
+   "q": "What does Python print?",
+   "o": [
+    "2",
+    "4",
+    "3",
+    "fruits"
+   ],
+   "a": 2,
+   "why": "`len` counts the items. There are 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "colors = (\"red\", \"green\", \"blue\")\nprint(len(colors))",
+   "q": "What does Python print?",
+   "o": [
+    "2",
+    "4",
+    "1",
+    "3"
+   ],
+   "a": 3,
+   "why": "A tuple has 3 items.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "pets = [\"dog\", \"cat\"]\npets.append(\"fish\")\nprint(len(pets))",
+   "q": "What does Python print?",
+   "o": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "a": 0,
+   "why": "`append` adds one more item, so 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "pets = [\"dog\", \"cat\"]\npets.append(\"fish\")\nprint(pets)",
+   "q": "What does Python print?",
+   "o": [
+    "['fish', 'dog', 'cat']",
+    "['dog', 'cat', 'fish']",
+    "['dog', 'cat']",
+    "['dog', 'fish', 'cat']"
+   ],
+   "a": 1,
+   "why": "`append` adds the new item at the end.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "games = [\"tag\", \"chess\"]\ngames.append(\"tic-tac-toe\")\nprint(games[2])",
+   "q": "What does Python print?",
+   "o": [
+    "chess",
+    "tag",
+    "tic-tac-toe",
+    "games"
+   ],
+   "a": 2,
+   "why": "The new game is added last, at spot 2.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "toys = [\"car\"]\ntoys.append(\"ball\")\ntoys.append(\"doll\")\nprint(toys)\nprint(len(toys))",
+   "q": "What are the two printed lines?",
+   "o": [
+    "['car']\n1",
+    "['doll', 'ball', 'car']\n3",
+    "['car', 'ball']\n2",
+    "['car', 'ball', 'doll']\n3"
+   ],
+   "a": 3,
+   "why": "Two items were added to the end. Now there are 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "nums = [5, 6, 7]\nprint(nums[0])\nnums.append(8)\nprint(nums[3])",
+   "q": "What are the two printed lines?",
+   "o": [
+    "5\n8",
+    "5\n7",
+    "6\n8",
+    "5\n3"
+   ],
+   "a": 0,
+   "why": "Spot 0 is 5. After `append`, 8 is at spot 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "scores = [10, 20, 30]\nprint(scores)",
+   "q": "What does Python print?",
+   "o": [
+    "(10, 20, 30)",
+    "[10, 20, 30]",
+    "{10, 20, 30}",
+    "[10 20 30]"
+   ],
+   "a": 1,
+   "why": "A list prints with square brackets.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "pair = (1, 2)\nprint(pair)",
+   "q": "What does Python print?",
+   "o": [
+    "[1, 2]",
+    "{1, 2}",
+    "(1, 2)",
+    "1 2"
+   ],
+   "a": 2,
+   "why": "A tuple prints with round brackets.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "is_happy = True\nprint(is_happy)",
+   "q": "What does Python print?",
+   "o": [
+    "true",
+    "\"True\"",
+    "1",
+    "True"
+   ],
+   "a": 3,
+   "why": "It prints the bool as `True`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "is_raining = False\nprint(is_raining)",
+   "q": "What does Python print?",
+   "o": [
+    "False",
+    "True",
+    "false",
+    "None"
+   ],
+   "a": 0,
+   "why": "The value is `False`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "print(5 > 3)",
+   "q": "What does Python print?",
+   "o": [
+    "False",
+    "True",
+    "5",
+    "3"
+   ],
+   "a": 1,
+   "why": "5 is bigger than 3, so it is `True`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "is_happy = True\nis_happy = False\nprint(is_happy)",
+   "q": "What does Python print?",
+   "o": [
+    "True",
+    "Both",
+    "False",
+    "None"
+   ],
+   "a": 2,
+   "why": "The box was changed to `False`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "light = False\nprint(light)\nlight = True\nprint(light)",
+   "q": "What are the two printed lines?",
+   "o": [
+    "True\nFalse",
+    "False\nFalse",
+    "True\nTrue",
+    "False\nTrue"
+   ],
+   "a": 3,
+   "why": "First it is False, then it is changed to True.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "pet = {\"name\": \"Buddy\", \"age\": 3}\nprint(pet[\"name\"])",
+   "q": "What does Python print?",
+   "o": [
+    "Buddy",
+    "age",
+    "3",
+    "pet"
+   ],
+   "a": 0,
+   "why": "The label `\"name\"` points to `Buddy`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "pet = {\"name\": \"Buddy\", \"age\": 3}\nprint(pet[\"age\"])",
+   "q": "What does Python print?",
+   "o": [
+    "Buddy",
+    "3",
+    "age",
+    "4"
+   ],
+   "a": 1,
+   "why": "The label `\"age\"` points to 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "cat = {\"name\": \"Mimi\", \"color\": \"gray\"}\nprint(cat[\"color\"])",
+   "q": "What does Python print?",
+   "o": [
+    "Mimi",
+    "color",
+    "gray",
+    "cat"
+   ],
+   "a": 2,
+   "why": "Look up the label `\"color\"` to get its answer.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "pet = {\"name\": \"Buddy\", \"age\": 3}\npet[\"age\"] = 4\nprint(pet[\"age\"])",
+   "q": "What does Python print?",
+   "o": [
+    "3",
+    "age",
+    "Buddy",
+    "4"
+   ],
+   "a": 3,
+   "why": "The answer for `\"age\"` was changed to 4.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "pet = {\"name\": \"Buddy\", \"age\": 3}\npet[\"age\"] = 4\nprint(pet)",
+   "q": "What does Python print?",
+   "o": [
+    "{'name': 'Buddy', 'age': 4}",
+    "{'name': 'Buddy', 'age': 3}",
+    "{'name': 4, 'age': 'Buddy'}",
+    "{'age': 4}"
+   ],
+   "a": 0,
+   "why": "Only the age changed. The name stays.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "game = {\"name\": \"Tag\", \"players\": 2}\ngame[\"players\"] = 5\nprint(game[\"name\"])\nprint(game[\"players\"])",
+   "q": "What are the two printed lines?",
+   "o": [
+    "Tag\n2",
+    "Tag\n5",
+    "players\n5",
+    "5\nTag"
+   ],
+   "a": 1,
+   "why": "The name did not change. The players changed to 5.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "phone = {\"Mom\": 111, \"Dad\": 222}\nprint(phone[\"Dad\"])\nprint(phone[\"Mom\"])",
+   "q": "What are the two printed lines?",
+   "o": [
+    "111\n222",
+    "Dad\nMom",
+    "222\n111",
+    "222\n222"
+   ],
+   "a": 2,
+   "why": "Look up Dad first (222), then Mom (111).",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "me = {\"name\": \"Esse\", \"age\": 6}\nme[\"age\"] = 7\nprint(me[\"name\"], me[\"age\"])",
+   "q": "What does Python print?",
+   "o": [
+    "Esse 6",
+    "name age",
+    "6 7",
+    "Esse 7"
+   ],
+   "a": 3,
+   "why": "The name stays Esse. The age was changed to 7.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "stickers = {\"star\", \"heart\", \"star\"}\nprint(len(stickers))",
+   "q": "What does Python print?",
+   "o": [
+    "2",
+    "3",
+    "1",
+    "0"
+   ],
+   "a": 0,
+   "why": "A set keeps just one `\"star\"`, so 2 items.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "bag = {\"ball\", \"ball\", \"ball\"}\nprint(len(bag))",
+   "q": "What does Python print?",
+   "o": [
+    "3",
+    "1",
+    "0",
+    "2"
+   ],
+   "a": 1,
+   "why": "All three are the same, so the set keeps only one.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "toys = {\"car\", \"doll\", \"ball\"}\nprint(len(toys))",
+   "q": "What does Python print?",
+   "o": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "a": 2,
+   "why": "All three are different, so the set keeps all 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "pets = {\"dog\", \"cat\", \"dog\", \"cat\", \"fish\"}\nprint(len(pets))",
+   "q": "What does Python print?",
+   "o": [
+    "5",
+    "2",
+    "4",
+    "3"
+   ],
+   "a": 3,
+   "why": "Only dog, cat and fish stay. That is 3.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "nums = {1, 2, 2, 3, 3, 3}\nprint(len(nums))",
+   "q": "What does Python print?",
+   "o": [
+    "3",
+    "6",
+    "4",
+    "2"
+   ],
+   "a": 0,
+   "why": "1, 2 and 3 are the only different numbers.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "letters = [\"a\", \"a\", \"b\"]\nsame = {\"a\", \"a\", \"b\"}\nprint(len(letters))\nprint(len(same))",
+   "q": "What are the two printed lines?",
+   "o": [
+    "3\n3",
+    "3\n2",
+    "2\n2",
+    "2\n3"
+   ],
+   "a": 1,
+   "why": "A list keeps copies (3). A set does not (2).",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "snack = None\nprint(snack)",
+   "q": "What does Python print?",
+   "o": [
+    "0",
+    "snack",
+    "None",
+    "nothing"
+   ],
+   "a": 2,
+   "why": "`None` prints as `None`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "snack = None\nprint(snack)\nsnack = \"cookie\"\nprint(snack)",
+   "q": "What are the two printed lines?",
+   "o": [
+    "cookie\nNone",
+    "None\nNone",
+    "cookie\ncookie",
+    "None\ncookie"
+   ],
+   "a": 3,
+   "why": "First nothing, then the cookie.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "x = None\nprint(type(x))\nx = True\nprint(type(x))",
+   "q": "What are the two printed lines?",
+   "o": [
+    "<class 'NoneType'>\n<class 'bool'>",
+    "<class 'bool'>\n<class 'NoneType'>",
+    "<class 'NoneType'>\n<class 'NoneType'>",
+    "<class 'str'>\n<class 'bool'>"
+   ],
+   "a": 0,
+   "why": "First None (NoneType), then True (bool).",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = [1, 2]\nb = (1, 2)\nprint(type(a))\nprint(type(b))",
+   "q": "What are the two printed lines?",
+   "o": [
+    "<class 'tuple'>\n<class 'list'>",
+    "<class 'list'>\n<class 'tuple'>",
+    "<class 'list'>\n<class 'list'>",
+    "<class 'tuple'>\n<class 'tuple'>"
+   ],
+   "a": 1,
+   "why": "`a` is a list. `b` is a tuple.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "fruits = [\"apple\", \"banana\"]\nprint(type(fruits[0]))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'list'>",
+    "<class 'int'>",
+    "<class 'str'>",
+    "<class 'bool'>"
+   ],
+   "a": 2,
+   "why": "`fruits[0]` is `\"apple\"`, which is text.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "ages = [4, 5, 6]\nprint(ages[2])\nprint(len(ages))",
+   "q": "What are the two printed lines?",
+   "o": [
+    "5\n3",
+    "6\n2",
+    "4\n3",
+    "6\n3"
+   ],
+   "a": 3,
+   "why": "Spot 2 is 6. There are 3 items.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "names = (\"Ann\", \"Bo\", \"Cy\")\nprint(names[0])\nprint(names[2])",
+   "q": "What are the two printed lines?",
+   "o": [
+    "Ann\nCy",
+    "Bo\nCy",
+    "Ann\nBo",
+    "Cy\nAnn"
+   ],
+   "a": 0,
+   "why": "Spot 0 is Ann and spot 2 is Cy.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = True\nb = False\nprint(a)\nprint(b)",
+   "q": "What are the two printed lines?",
+   "o": [
+    "False\nTrue",
+    "True\nFalse",
+    "True\nTrue",
+    "False\nFalse"
+   ],
+   "a": 1,
+   "why": "Each variable prints its own value.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "is_cold = 2 > 9\nprint(is_cold)",
+   "q": "What does Python print?",
+   "o": [
+    "True",
+    "2",
+    "False",
+    "9"
+   ],
+   "a": 2,
+   "why": "2 is not bigger than 9, so `False`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "pet = {\"name\": \"Mo\", \"age\": 2}\nprint(type(pet[\"name\"]))\nprint(type(pet))",
+   "q": "What are the two printed lines?",
+   "o": [
+    "<class 'dict'>\n<class 'str'>",
+    "<class 'str'>\n<class 'str'>",
+    "<class 'dict'>\n<class 'dict'>",
+    "<class 'str'>\n<class 'dict'>"
+   ],
+   "a": 3,
+   "why": "The name is text. The whole pet is a dict.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "pets = []\npets.append(\"dog\")\nprint(pets)",
+   "q": "What does Python print?",
+   "o": [
+    "['dog']",
+    "[]",
+    "dog",
+    "('dog')"
+   ],
+   "a": 0,
+   "why": "The empty list got one item.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "colors = (\"red\", \"green\", \"blue\")\ncolors[0] = \"pink\"\n",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "NameError",
+    "TypeError",
+    "SyntaxError",
+    "No error"
+   ],
+   "a": 1,
+   "why": "A tuple is locked. You cannot change its items.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "colors = (\"red\", \"green\")\ncolors.append(\"blue\")\n",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "TypeError",
+    "NameError",
+    "AttributeError",
+    "No error"
+   ],
+   "a": 2,
+   "why": "A tuple is locked, so it has no `append`.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "is_happy = true\nprint(is_happy)\n",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "TypeError",
+    "No error",
+    "IndexError",
+    "NameError"
+   ],
+   "a": 3,
+   "why": "`true` with a small t is not a bool. Python does not know that name.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "pet = {\"name\": \"Buddy\"}\nprint(pet[\"age\"])\n",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "KeyError",
+    "NameError",
+    "No error",
+    "TypeError"
+   ],
+   "a": 0,
+   "why": "There is no label `\"age\"` in the dictionary.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "x = False\nprint(flase)\n",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "TypeError",
+    "NameError",
+    "No error",
+    "KeyError"
+   ],
+   "a": 1,
+   "why": "`flase` is a spelling mistake. Python does not know it.",
+   "v": "err"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "This code has a mistake: `snack = none`",
+   "a": true,
+   "why": "It must be `None` with a capital N."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "This code is fine: `ok = True`",
+   "a": true,
+   "why": "Capital T and no quotes is right."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "A tuple is locked, so `colors[0] = \"pink\"` gives an error.",
+   "a": true,
+   "why": "You cannot change a locked tuple.",
+   "code": "colors = (\"red\", \"green\")\ncolors[0] = \"pink\""
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "After this code, `fruits` has 3 items.",
+   "a": true,
+   "why": "`append` adds one at the end: 2 + 1 = 3.",
+   "code": "fruits = [\"apple\", \"pear\"]\nfruits.append(\"fig\")"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "After this code, the set has 3 items.",
+   "a": false,
+   "why": "The two `\"star\"` become one, so there are 2.",
+   "code": "stickers = {\"star\", \"heart\", \"star\"}"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "This prints `Mimi`.",
+   "a": false,
+   "why": "It prints `5`, the answer for `\"age\"`.",
+   "code": "cat = {\"name\": \"Mimi\", \"age\": 5}\nprint(cat[\"age\"])"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "This prints `blue`.",
+   "a": true,
+   "why": "Spot 1 in the tuple is blue.",
+   "code": "colors = (\"red\", \"blue\", \"green\")\nprint(colors[1])"
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "This prints `2`.",
+   "a": true,
+   "why": "The list has 2 items.",
+   "code": "pets = [\"dog\", \"cat\"]\nprint(len(pets))"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "This prints `4`.",
+   "a": false,
+   "why": "The set has only `1` and `2`, so it prints `2`.",
+   "code": "nums = {1, 1, 2, 2}\nprint(len(nums))"
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "This prints `<class 'dict'>`.",
+   "a": true,
+   "why": "Curly brackets with a colon make a dict.",
+   "code": "info = {\"a\": 1}\nprint(type(info))"
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "This prints `<class 'NoneType'>`.",
+   "a": false,
+   "why": "`snack` got a cookie, so it prints `<class 'str'>`.",
+   "code": "snack = None\nsnack = \"cookie\"\nprint(type(snack))"
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "You can change `\"age\"` in a dictionary with `pet[\"age\"] = 4`.",
+   "a": true,
+   "why": "A dict can change, just by giving a label a new answer."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`len` tells how many items are in a list.",
+   "a": true,
+   "why": "`len(fruits)` counts the items."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A dictionary is the same as a list.",
+   "a": false,
+   "why": "A list has spots 0, 1, 2. A dict has labels and answers."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A list and a set both let you keep duplicates.",
+   "a": false,
+   "why": "A list keeps copies. A set does not."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A dict can be made with round brackets.",
+   "a": false,
+   "why": "A dict uses curly brackets."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A list can be changed, but a tuple cannot.",
+   "a": true,
+   "why": "A tuple is a locked list."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`None` is a bool.",
+   "a": false,
+   "why": "A bool is only True or False. `None` is NoneType."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(type(True))` prints `<class 'bool'>`.",
+   "a": true,
+   "why": "Yes, `True` is a bool."
+  }
+ ]
+}

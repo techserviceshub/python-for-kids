@@ -1,0 +1,1621 @@
+{
+ "id": "syntax",
+ "title": "Python Syntax Basics",
+ "icon": "📏",
+ "lesson": "1.1",
+ "color": "#3D8BFF",
+ "blurb": "print(), quotes, brackets, spelling, big/small letters and reading errors",
+ "order": 1,
+ "questions": [
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does \"syntax\" mean in Python?",
+   "o": [
+    "The spelling and grammar rules of the code",
+    "The color of the screen",
+    "How fast the computer is",
+    "The name of a game"
+   ],
+   "a": 0,
+   "why": "Syntax is the set of rules Python needs us to follow, like spelling and grammar."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which word shows something on the screen in Python?",
+   "o": [
+    "`show`",
+    "`print`",
+    "`say`",
+    "`draw`"
+   ],
+   "a": 1,
+   "why": "`print()` tells Python to show words or numbers on the screen."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which `print` line follows the Python rules?",
+   "o": [
+    "`print \"Hi\"`",
+    "`print(\"Hi\"`",
+    "`print(\"Hi\")`",
+    "`print(Hi\")`"
+   ],
+   "a": 2,
+   "why": "Correct syntax needs brackets and quotes that match up."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What goes around words inside `print()` so Python knows they are text?",
+   "o": [
+    "Stars",
+    "Dots",
+    "Hearts",
+    "Quotes"
+   ],
+   "a": 3,
+   "why": "Quotes like `\"` tell Python \"this is text\"."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What do we put after `print` to hold what we want to show?",
+   "o": [
+    "Brackets ( )",
+    "Arrows < >",
+    "A dash -",
+    "A question mark ?"
+   ],
+   "a": 0,
+   "why": "`print` needs brackets: `print( )`. The words go inside."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "In Scratch you click a \"say\" block. What is the Python line that is most like it?",
+   "o": [
+    "`say Hello`",
+    "`print(\"Hello\")`",
+    "`block(Hello)`",
+    "`Hello.print`"
+   ],
+   "a": 1,
+   "why": "In Python we type the instruction instead of dragging a block."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "In Scratch the blocks snap together only in the right way. What does Python have instead?",
+   "o": [
+    "Colored blocks",
+    "A green flag",
+    "Syntax rules",
+    "Sprites"
+   ],
+   "a": 2,
+   "why": "Python has no blocks that snap. Its syntax rules tell us how to type things so they fit."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "A computer reads our code. What must we do with the spelling?",
+   "o": [
+    "Spell it any way we like",
+    "Use funny spellings",
+    "Skip the vowels",
+    "Spell every word exactly right"
+   ],
+   "a": 3,
+   "why": "Python is strict. One wrong letter and it gets confused."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which spelling makes Python show text?",
+   "o": [
+    "`print`",
+    "`prnt`",
+    "`pirnt`",
+    "`prit`"
+   ],
+   "a": 0,
+   "why": "Only the exact word `print` works."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is an error message?",
+   "o": [
+    "A prize for winning",
+    "A note from Python that says something is wrong",
+    "A new sprite",
+    "A secret code"
+   ],
+   "a": 1,
+   "why": "Python tells us there is a problem so we can fix it."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Python shows a red error. What should we do?",
+   "o": [
+    "Throw the computer",
+    "Never code again",
+    "Read it and fix the code",
+    "Ignore it forever"
+   ],
+   "a": 2,
+   "why": "Errors are helpers. They tell us what to fix, and every coder gets them."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one is a pair of matching quotes?",
+   "o": [
+    "`\"Cat'`",
+    "`\"Cat`",
+    "`Cat\"`",
+    "`\"Cat\"`"
+   ],
+   "a": 3,
+   "why": "A text must start and end with the same kind of quote."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which line has matching brackets?",
+   "o": [
+    "`print(\"Yay\")`",
+    "`print(\"Yay\"`",
+    "`print\"Yay\")`",
+    "`print((\"Yay\")`"
+   ],
+   "a": 0,
+   "why": "Every `(` needs a `)` to close it."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which word does Python understand as the show-on-screen instruction?",
+   "o": [
+    "`Print`",
+    "`print`",
+    "`PRINT`",
+    "`pRint`"
+   ],
+   "a": 1,
+   "why": "Python wants small letters: `print`. Big letters make a different word."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "How many instructions should we normally write on one line?",
+   "o": [
+    "As many as we can",
+    "Ten",
+    "One",
+    "None"
+   ],
+   "a": 2,
+   "why": "One instruction on each line keeps code neat and clear."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What do we call the text inside quotes, like `\"Hello\"`?",
+   "o": [
+    "A bracket",
+    "An error",
+    "A sprite",
+    "A string"
+   ],
+   "a": 3,
+   "why": "A string is text. Python knows it is text because of the quotes."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which of these is a number, not text?",
+   "o": [
+    "`42`",
+    "`\"42\"`",
+    "`\"forty-two\"`",
+    "`'42'`"
+   ],
+   "a": 0,
+   "why": "Numbers have no quotes. With quotes they become text."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Esse types `print(\"Hi\")`. What does Python do?",
+   "o": [
+    "Draws a cat",
+    "Shows Hi on the screen",
+    "Plays a sound",
+    "Deletes the file"
+   ],
+   "a": 1,
+   "why": "`print` shows what is inside the quotes."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "print(\"Hello, world!\")",
+   "q": "What does Python print?",
+   "o": [
+    "\"Hello, world!\"",
+    "Hello world",
+    "Hello, world!",
+    "print(Hello, world!)"
+   ],
+   "a": 2,
+   "why": "`print` shows the text inside the quotes. The quotes themselves are not shown.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "print(\"I love pizza\")",
+   "q": "What does Python print?",
+   "o": [
+    "\"I love pizza\"",
+    "I Love Pizza",
+    "pizza",
+    "I love pizza"
+   ],
+   "a": 3,
+   "why": "`print` shows the text inside the quotes. The quotes themselves are not shown.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "print(\"Meow\")",
+   "q": "What does Python print?",
+   "o": [
+    "Meow",
+    "\"Meow\"",
+    "meow",
+    "Meow Meow"
+   ],
+   "a": 0,
+   "why": "`print` shows the text inside the quotes. The quotes themselves are not shown.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "print(\"Level 1\")",
+   "q": "What does Python print?",
+   "o": [
+    "\"Level 1\"",
+    "Level 1",
+    "Level1",
+    "1"
+   ],
+   "a": 1,
+   "why": "`print` shows the text inside the quotes. The quotes themselves are not shown.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "print(\"Hi Esse\")",
+   "q": "What does Python print?",
+   "o": [
+    "\"Hi Esse\"",
+    "Esse",
+    "Hi Esse",
+    "Hi, Esse"
+   ],
+   "a": 2,
+   "why": "`print` shows the text inside the quotes. The quotes themselves are not shown.",
+   "v": "out"
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Python is a language that computers can read.",
+   "a": true,
+   "why": "Python is a programming language. We use it to tell a computer what to do."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`print(\"Hello\")` shows Hello on the screen.",
+   "a": true,
+   "why": "`print` shows what is in the quotes."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "We can spell `print` as `prnt` and Python still understands.",
+   "a": false,
+   "why": "Python needs the exact spelling `print`."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "The quotes are shown on the screen when we print text.",
+   "a": false,
+   "why": "Quotes just tell Python where the text starts and ends. They are not shown."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "An error message is Python's way of saying \"please fix this\".",
+   "a": true,
+   "why": "Error messages help us find the problem."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Syntax means the rules for writing code correctly.",
+   "a": true,
+   "why": "Syntax is like grammar for code."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Every `(` needs a `)` to match it.",
+   "a": true,
+   "why": "Brackets come in pairs, one to open and one to close."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "In Python, `print` and `Print` are the same word.",
+   "a": false,
+   "why": "Python sees big and small letters as different. Only `print` works."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A string is text inside quotes.",
+   "a": true,
+   "why": "Like `\"cat\"` or `\"pizza\"`."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Making a mistake in code means you are bad at coding.",
+   "a": false,
+   "why": "Everyone makes mistakes. We read the error and fix it."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Scratch uses colorful blocks, but Python uses typed words.",
+   "a": true,
+   "why": "In Python we type every instruction ourselves."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why does Python give an error for `prnt(\"Hi\")`?",
+   "o": [
+    "Hi is too short",
+    "Quotes are not allowed",
+    "Brackets are forbidden",
+    "It does not know the word `prnt`"
+   ],
+   "a": 3,
+   "why": "Python knows `print`, but `prnt` is just an unknown name."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why can't Python read `print(\"Hi\"`?",
+   "o": [
+    "The closing bracket is missing",
+    "The word Hi is rude",
+    "`print` is spelled wrong",
+    "There are too many quotes"
+   ],
+   "a": 0,
+   "why": "The `(` was opened but never closed with `)`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is wrong with `print(\"Hi)`?",
+   "o": [
+    "The bracket is missing",
+    "The closing quote is missing",
+    "`print` is too big",
+    "Nothing is wrong"
+   ],
+   "a": 1,
+   "why": "The text started with `\"` but never ended with `\"`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is wrong with `print(\"Hi')`?",
+   "o": [
+    "There are no brackets",
+    "`print` is spelled wrong",
+    "The quotes do not match",
+    "Nothing is wrong"
+   ],
+   "a": 2,
+   "why": "A text that starts with `\"` must end with `\"`, not `'`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line will work?",
+   "o": [
+    "`print('Wow\")`",
+    "`print(\"Wow')`",
+    "`print('Wow)`",
+    "`print('Wow')`"
+   ],
+   "a": 3,
+   "why": "Single quotes work if both ends are single quotes."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line will NOT work?",
+   "o": [
+    "`Print(\"Go\")`",
+    "`print(\"Go\")`",
+    "`print('Go')`",
+    "`print(\"Go go\")`"
+   ],
+   "a": 0,
+   "why": "Capital P makes a different word that Python does not know."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is spelled and written correctly?",
+   "o": [
+    "`print(\"Pizza time\"))`",
+    "`print(\"Pizza time\")`",
+    "`prin(\"Pizza time\")`",
+    "`print\"Pizza time\"`"
+   ],
+   "a": 1,
+   "why": "Right word, brackets and quotes all match."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why do we put each instruction on its own line?",
+   "o": [
+    "Python can only count to one",
+    "It makes the screen blue",
+    "It is easier for Python and for us to read",
+    "It is a secret rule about colors"
+   ],
+   "a": 2,
+   "why": "Lines go top to bottom, one step at a time, like a list of steps."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Python runs the lines of our code in which order?",
+   "o": [
+    "Bottom to top",
+    "Random order",
+    "Smallest word first",
+    "Top to bottom"
+   ],
+   "a": 3,
+   "why": "Python reads the first line, then the next, and so on."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Why can a space at the start of a line cause an error?",
+   "o": [
+    "Python uses starting spaces for special rules",
+    "Spaces are poison",
+    "It makes the font small",
+    "It hides the line"
+   ],
+   "a": 0,
+   "why": "Normal lines should start at the very left with no spaces."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which is the best way to learn from a Python error?",
+   "o": [
+    "Delete all the code",
+    "Read the message and check that line",
+    "Close the computer",
+    "Type it again exactly the same"
+   ],
+   "a": 1,
+   "why": "The message often tells the line number and kind of problem."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "`SyntaxError` means...",
+   "o": [
+    "The computer is broken",
+    "We spelled our name wrong",
+    "We broke a writing rule, like a missing quote or bracket",
+    "The code was too short"
+   ],
+   "a": 2,
+   "why": "Python could not read the code because of how it was written."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "`NameError` usually means...",
+   "o": [
+    "Our name is wrong",
+    "The code is too long",
+    "The screen is full",
+    "Python does not know a word we used"
+   ],
+   "a": 3,
+   "why": "Often it is a spelling mistake or missing quotes around text."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Scratch: \"say Hello\". Python: `print(\"Hello\")`. What is the same?",
+   "o": [
+    "Both show Hello",
+    "Both play music",
+    "Both move a sprite",
+    "Both erase the screen"
+   ],
+   "a": 0,
+   "why": "The idea is the same, but in Python we type it."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is different between Scratch and Python?",
+   "o": [
+    "Python has no instructions",
+    "In Python we must type exactly the right words and symbols",
+    "Python cannot show words",
+    "Scratch has errors but Python never does"
+   ],
+   "a": 1,
+   "why": "Typing needs care: spelling, brackets, quotes."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How can you tell where text starts and ends in `print(\"Fish\")`?",
+   "o": [
+    "The dots",
+    "The brackets only",
+    "The quotes",
+    "The letter F"
+   ],
+   "a": 2,
+   "why": "The two `\"` marks wrap the text."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line prints the number 10 on the screen?",
+   "o": [
+    "`print 10`",
+    "`Print(10)`",
+    "`print[10]`",
+    "`print(10)`"
+   ],
+   "a": 3,
+   "why": "Numbers need no quotes, but `print` still needs round brackets."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which brackets does `print` use?",
+   "o": [
+    "Round brackets ( )",
+    "Curly brackets { }",
+    "Square brackets [ ]",
+    "Pointy brackets < >"
+   ],
+   "a": 0,
+   "why": "`print(...)` uses round brackets."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which lines are two correct instructions?",
+   "o": [
+    "`print(\"A\") print(\"B\")` on the same line",
+    "`print(\"A\")` on one line and `print(\"B\")` on the next",
+    "`print(\"A\"` then `print(\"B\")`",
+    "`prnt(\"A\")` then `print(\"B\")`"
+   ],
+   "a": 1,
+   "why": "One instruction per line, each one written right."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(\"cat\")` and `print('cat')` both show cat.",
+   "a": true,
+   "why": "Single or double quotes both work if they match."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(\"cat')` works fine.",
+   "a": false,
+   "why": "The two quotes must be the same kind."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`PRINT(\"Hi\")` works the same as `print(\"Hi\")`.",
+   "a": false,
+   "why": "Python cares about big and small letters."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Python reads code from the top line down to the bottom line.",
+   "a": true,
+   "why": "It goes one line at a time in order."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "If one line has a mistake, Python may show an error and stop.",
+   "a": true,
+   "why": "Fix the mistake and run again."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(\"Hi\"` is missing something.",
+   "a": true,
+   "why": "It needs a closing `)`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A `NameError` can happen when we misspell `print`.",
+   "a": true,
+   "why": "Python does not know the misspelled word."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Starting a line with extra spaces is always fine in Python.",
+   "a": false,
+   "why": "Extra spaces at the start can cause an `IndentationError`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Python can understand `print` with a big P.",
+   "a": false,
+   "why": "Only the small-letter word `print` works."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "The error message can tell us which line has the problem.",
+   "a": true,
+   "why": "Look for the line number in the message."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "In `print(\"Hi\")` the brackets and quotes are part of the rules of Python.",
+   "a": true,
+   "why": "They are syntax. Python needs them."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Python is the same as Scratch, just with different colors.",
+   "a": false,
+   "why": "Python uses typed code, not blocks."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Hi\")\nprint(\"Bye\")",
+   "q": "What does Python print?",
+   "o": [
+    "Hi Bye",
+    "HiBye",
+    "Hi\nBye",
+    "Bye\nHi"
+   ],
+   "a": 2,
+   "why": "Each `print` shows its text on a new line, in order from top to bottom.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Red\")\nprint(\"Blue\")",
+   "q": "What does Python print?",
+   "o": [
+    "Red Blue",
+    "RedBlue",
+    "Blue\nRed",
+    "Red\nBlue"
+   ],
+   "a": 3,
+   "why": "Each `print` shows its text on a new line, in order from top to bottom.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Meow\")\nprint(\"Woof\")",
+   "q": "What does Python print?",
+   "o": [
+    "Meow\nWoof",
+    "Meow Woof",
+    "MeowWoof",
+    "Woof\nMeow"
+   ],
+   "a": 0,
+   "why": "Each `print` shows its text on a new line, in order from top to bottom.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Ready\")\nprint(\"Go\")",
+   "q": "What does Python print?",
+   "o": [
+    "Ready Go",
+    "Ready\nGo",
+    "ReadyGo",
+    "Go\nReady"
+   ],
+   "a": 1,
+   "why": "Each `print` shows its text on a new line, in order from top to bottom.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Apple\")\nprint(\"Banana\")",
+   "q": "What does Python print?",
+   "o": [
+    "Apple Banana",
+    "AppleBanana",
+    "Apple\nBanana",
+    "Banana\nApple"
+   ],
+   "a": 2,
+   "why": "Each `print` shows its text on a new line, in order from top to bottom.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"One\")\nprint(\"Two\")",
+   "q": "What does Python print?",
+   "o": [
+    "One Two",
+    "OneTwo",
+    "Two\nOne",
+    "One\nTwo"
+   ],
+   "a": 3,
+   "why": "Each `print` shows its text on a new line, in order from top to bottom.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(3 + 4)",
+   "q": "What does Python print?",
+   "o": [
+    "7",
+    "3 + 4",
+    "34",
+    "8"
+   ],
+   "a": 0,
+   "why": "Python adds the numbers and prints the answer.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(5 + 2)",
+   "q": "What does Python print?",
+   "o": [
+    "5 + 2",
+    "7",
+    "52",
+    "8"
+   ],
+   "a": 1,
+   "why": "Python adds the numbers and prints the answer.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(10 + 6)",
+   "q": "What does Python print?",
+   "o": [
+    "10 + 6",
+    "106",
+    "16",
+    "17"
+   ],
+   "a": 2,
+   "why": "Python adds the numbers and prints the answer.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"2 + 3\")",
+   "q": "What does Python print?",
+   "o": [
+    "5",
+    "23",
+    "2 3",
+    "2 + 3"
+   ],
+   "a": 3,
+   "why": "With quotes it is text, so Python prints it exactly as written and does not add.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"8 + 1\")",
+   "q": "What does Python print?",
+   "o": [
+    "8 + 1",
+    "9",
+    "81",
+    "8 1"
+   ],
+   "a": 0,
+   "why": "With quotes it is text, so Python prints it exactly as written and does not add.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Pip\")\nprint(\"is\")\nprint(\"hungry\")",
+   "q": "What does Python print?",
+   "o": [
+    "Pip is hungry",
+    "Pip\nis\nhungry",
+    "Pipishungry",
+    "hungry\nis\nPip"
+   ],
+   "a": 1,
+   "why": "Three prints make three lines, one under the other.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Max\")\nprint(\"is\")\nprint(\"sleepy\")",
+   "q": "What does Python print?",
+   "o": [
+    "Max is sleepy",
+    "Maxissleepy",
+    "Max\nis\nsleepy",
+    "sleepy\nis\nMax"
+   ],
+   "a": 2,
+   "why": "Three prints make three lines, one under the other.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Luna\")\nprint(\"is\")\nprint(\"happy\")",
+   "q": "What does Python print?",
+   "o": [
+    "Luna is happy",
+    "Lunaishappy",
+    "happy\nis\nLuna",
+    "Luna\nis\nhappy"
+   ],
+   "a": 3,
+   "why": "Three prints make three lines, one under the other.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(5)\nprint(\"5\")",
+   "q": "What does Python print?",
+   "o": [
+    "5\n5",
+    "5\n\"5\"",
+    "6\n5",
+    "\"5\"\n5"
+   ],
+   "a": 0,
+   "why": "A number and the same number in quotes look the same when printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(9)\nprint(\"9\")",
+   "q": "What does Python print?",
+   "o": [
+    "9\n\"9\"",
+    "9\n9",
+    "10\n9",
+    "\"9\"\n9"
+   ],
+   "a": 1,
+   "why": "A number and the same number in quotes look the same when printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(12)\nprint(\"12\")",
+   "q": "What does Python print?",
+   "o": [
+    "12\n\"12\"",
+    "13\n12",
+    "12\n12",
+    "\"12\"\n12"
+   ],
+   "a": 2,
+   "why": "A number and the same number in quotes look the same when printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Hello\")\nprint()\nprint(\"Bye\")",
+   "q": "What does Python print?",
+   "o": [
+    "Hello\nBye",
+    "Hello Bye",
+    "Hello\nprint()\nBye",
+    "Hello\n\nBye"
+   ],
+   "a": 3,
+   "why": "`print()` with nothing inside prints an empty line.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"A\")\nprint(\"\")\nprint(\"B\")",
+   "q": "What does Python print?",
+   "o": [
+    "A\n\nB",
+    "A\nB",
+    "A\n\"\"\nB",
+    "A B"
+   ],
+   "a": 0,
+   "why": "Empty quotes print nothing, but the line still moves down, so we get a blank line.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print('It is fun')\nprint(\"Yes\")",
+   "q": "What does Python print?",
+   "o": [
+    "'It is fun'\n\"Yes\"",
+    "It is fun\nYes",
+    "It is fun Yes",
+    "Yes\nIt is fun"
+   ],
+   "a": 1,
+   "why": "Single and double quotes work the same, and neither is shown.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"Say 'hi'\")",
+   "q": "What does Python print?",
+   "o": [
+    "Say hi",
+    "Say \"hi\"",
+    "Say 'hi'",
+    "\"Say 'hi'\""
+   ],
+   "a": 2,
+   "why": "Single quotes inside double quotes are just part of the text, so they are printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print('Say \"hi\"')",
+   "q": "What does Python print?",
+   "o": [
+    "Say hi",
+    "Say 'hi'",
+    "'Say \"hi\"'",
+    "Say \"hi\""
+   ],
+   "a": 3,
+   "why": "Double quotes inside single quotes are just text, so they are printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"Go\")\nprint(2 + 2)\nprint(\"Go\")",
+   "q": "What does Python print?",
+   "o": [
+    "Go\n4\nGo",
+    "Go\n2 + 2\nGo",
+    "Go 4 Go",
+    "Go\nGo\n4"
+   ],
+   "a": 0,
+   "why": "The middle line adds the numbers, so it prints 4.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"Mia\")\nprint(7)\nprint(\"7 + 1\")",
+   "q": "What does Python print?",
+   "o": [
+    "Mia\n7\n8",
+    "Mia\n7\n7 + 1",
+    "Mia 7 8",
+    "Mia\n7\n\"7 + 1\""
+   ],
+   "a": 1,
+   "why": "The quotes make `7 + 1` plain text, so it is not added.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"Star\")\nprint(\"Star\")\nprint(3 * 2)",
+   "q": "What does Python print?",
+   "o": [
+    "Star\nStar\n3 * 2",
+    "Star Star 6",
+    "Star\nStar\n6",
+    "Nothing is shown"
+   ],
+   "a": 2,
+   "why": "`*` means times. 3 times 2 is 6.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(4 - 1)\nprint(\"4 - 1\")",
+   "q": "What does Python print?",
+   "o": [
+    "3\n3",
+    "4 - 1\n3",
+    "3 4 - 1",
+    "3\n4 - 1"
+   ],
+   "a": 3,
+   "why": "First line subtracts to 3. Second line is text in quotes.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"Done\")\nprint(\"Done!\")",
+   "q": "What does Python print?",
+   "o": [
+    "Done\nDone!",
+    "Done\nDone",
+    "Done!\nDone",
+    "Done Done!"
+   ],
+   "a": 0,
+   "why": "The `!` is part of the second text, so it is printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "prnt(\"Hi\")",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "SyntaxError",
+    "NameError",
+    "No error. It prints Hi",
+    "IndentationError"
+   ],
+   "a": 1,
+   "why": "Python does not know `prnt`, so it raises a `NameError`.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "Print(\"Hi\")",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "SyntaxError",
+    "No error. It prints Hi",
+    "NameError",
+    "IndentationError"
+   ],
+   "a": 2,
+   "why": "Capital `P` is a different word, so Python says `NameError`.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "print(\"Hi\"",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "NameError",
+    "No error. It prints Hi",
+    "IndentationError",
+    "SyntaxError"
+   ],
+   "a": 3,
+   "why": "The closing bracket is missing, which breaks the writing rules.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Hello)",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "SyntaxError",
+    "NameError",
+    "No error. It prints Hello",
+    "IndentationError"
+   ],
+   "a": 0,
+   "why": "The closing quote is missing, so it is a `SyntaxError`.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Hello')",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "NameError",
+    "SyntaxError",
+    "No error. It prints Hello",
+    "IndentationError"
+   ],
+   "a": 1,
+   "why": "Quotes that do not match give a `SyntaxError`.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(Hello)",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "SyntaxError",
+    "No error. It prints Hello",
+    "NameError",
+    "IndentationError"
+   ],
+   "a": 2,
+   "why": "Without quotes, Python thinks `Hello` is a name it should know.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(cat)\nprint(\"dog\")",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "SyntaxError",
+    "No error. It prints cat and dog",
+    "IndentationError",
+    "NameError"
+   ],
+   "a": 3,
+   "why": "The first line stops with a `NameError` because `cat` has no quotes.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": " print(\"Moo\")",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "IndentationError",
+    "NameError",
+    "No error. It prints Moo",
+    "TypeError"
+   ],
+   "a": 0,
+   "why": "A space at the start of the line is an `IndentationError`.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"A\")\n  print(\"B\")",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "NameError",
+    "IndentationError",
+    "No error. It prints A and B",
+    "SyntaxError"
+   ],
+   "a": 1,
+   "why": "The second line starts with spaces that should not be there.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"Hi\")\nPrint(\"Bye\")",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "SyntaxError",
+    "No error. It prints Hi and Bye",
+    "NameError",
+    "IndentationError"
+   ],
+   "a": 2,
+   "why": "`Hi` prints first, then the capital P in line 2 makes a `NameError`.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print \"Hi\"",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "NameError",
+    "No error. It prints Hi",
+    "IndentationError",
+    "SyntaxError"
+   ],
+   "a": 3,
+   "why": "`print` needs brackets in Python 3, so this is a `SyntaxError`.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"Hi\"))",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "SyntaxError",
+    "NameError",
+    "No error. It prints Hi",
+    "IndentationError"
+   ],
+   "a": 0,
+   "why": "There is one `)` too many.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"Hi\")\nprint(\"Bye\"",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "NameError",
+    "SyntaxError",
+    "No error. It prints Hi and Bye",
+    "IndentationError"
+   ],
+   "a": 1,
+   "why": "Python finds the missing bracket before running, so nothing is printed.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(Esse)",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "SyntaxError",
+    "No error. It prints Esse",
+    "NameError",
+    "IndentationError"
+   ],
+   "a": 2,
+   "why": "Esse needs quotes: `print(\"Esse\")`.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "prinT(\"Yo\")",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "SyntaxError",
+    "No error. It prints Yo",
+    "IndentationError",
+    "NameError"
+   ],
+   "a": 3,
+   "why": "A big `T` makes a new word. Python only knows `print`.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"Go\")\nprint(Stop)",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "NameError",
+    "SyntaxError",
+    "No error. It prints Go and Stop",
+    "IndentationError"
+   ],
+   "a": 0,
+   "why": "`Go` is printed, then `Stop` without quotes gives a `NameError`.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(\"Hi\"\nprint(\"Bye\")",
+   "q": "What happens when Python runs this?",
+   "o": [
+    "NameError",
+    "SyntaxError",
+    "No error. It prints Hi and Bye",
+    "IndentationError"
+   ],
+   "a": 1,
+   "why": "The first bracket was never closed, so Python is confused.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which line is broken?",
+   "o": [
+    "`print(\"Hi\")`",
+    "`print('Hi')`",
+    "`print(\"Hi\"`",
+    "`print(5)`"
+   ],
+   "a": 2,
+   "why": "The closing bracket is missing."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Esse wrote this: `print(\"Hi\")` `print(\"Bye\")` both on one line. What is best?",
+   "o": [
+    "Add more spaces",
+    "Use bigger letters",
+    "Delete the quotes",
+    "Put each `print` on its own line"
+   ],
+   "a": 3,
+   "why": "One instruction per line is the clean way."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which error comes from a spelling mistake in the word `print`?",
+   "o": [
+    "`NameError`",
+    "`SyntaxError`",
+    "`IndentationError`",
+    "No error"
+   ],
+   "a": 0,
+   "why": "Python does not know the misspelled word."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which error comes from a missing closing bracket?",
+   "o": [
+    "`NameError`",
+    "`SyntaxError`",
+    "`IndentationError`",
+    "No error"
+   ],
+   "a": 1,
+   "why": "The bracket rule was broken."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "You see an error on line 3. Where do you look first?",
+   "o": [
+    "At the last line only",
+    "At line 100",
+    "At line 3",
+    "Nowhere"
+   ],
+   "a": 2,
+   "why": "The error message points to the line with the problem."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which line has TWO mistakes?",
+   "o": [
+    "`print(\"Hi\")`",
+    "`print(\"Hi\"`",
+    "`prnt(\"Hi\")`",
+    "`prnt(\"Hi\"`"
+   ],
+   "a": 3,
+   "why": "It has a spelling mistake and a missing bracket."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which pair of lines will work as a program?",
+   "o": [
+    "`print(\"On\")` then `print(\"Off\")`",
+    "`print(\"On\")` then `Print(\"Off\")`",
+    "`print(\"On\"` then `print(\"Off\")`",
+    "`print(On)` then `print(Off)`"
+   ],
+   "a": 0,
+   "why": "Both lines must be written exactly right."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which line prints text AND is written correctly?",
+   "o": [
+    "`print(Wow!)`",
+    "`print('Wow!')`",
+    "`print('Wow!\")`",
+    "`Print('Wow!')`"
+   ],
+   "a": 1,
+   "why": "Text needs matching quotes inside round brackets."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "Python can run a program with a spelling mistake in `print` if the rest is right.",
+   "a": false,
+   "why": "Python stops with an error at the wrong word."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`print(\"Hi\")` has no errors, even though it has spaces inside the text.",
+   "a": true,
+   "why": "Spaces inside the quotes are just part of the text."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`print(\"Hi   there\")` is an error because of the many spaces.",
+   "a": false,
+   "why": "Spaces inside quotes are text, so there is no error."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "print(oops)\nprint(\"Hello\")",
+   "q": "If line 1 has a `NameError`, Python still runs line 2 afterwards.",
+   "a": false,
+   "why": "Python stops at the error, so later lines do not run."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "print(\"Hello\")\nprint(world)",
+   "q": "This code prints Hello and then stops with an error.",
+   "a": true,
+   "why": "Line 1 works. Line 2 has an unquoted word, so there is a `NameError`."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "print(5)",
+   "q": "This code prints 5.",
+   "a": true,
+   "why": "`5` is a number, so `print(5)` shows 5."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "print(2 + 3)",
+   "q": "This code prints `2 + 3`.",
+   "a": false,
+   "why": "No quotes, so Python adds and prints 5."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "print(\"2 + 3\")",
+   "q": "This code prints exactly: `2 + 3`.",
+   "a": true,
+   "why": "Quotes make it text, so no adding happens."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "print(\"Sun\")\nprint(\"Moon\")",
+   "q": "This code has two lines, so it prints two lines.",
+   "a": true,
+   "why": "Each `print` makes one line of output."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "code": "print(\"Sun\")\nprint(\"Moon\")",
+   "q": "This code prints `Sun Moon` on one line.",
+   "a": false,
+   "why": "Each `print` starts a new line."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Fix the mistake. Which line is the fixed version of `print(\"Sun)`?",
+   "o": [
+    "`print(Sun)`",
+    "`print(\"Sun\"`",
+    "`print(\"Sun\")`",
+    "`prnt(\"Sun\")`"
+   ],
+   "a": 2,
+   "why": "Add the missing closing quote."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Fix the mistake. Which line is the fixed version of `Print(\"Sun\")`?",
+   "o": [
+    "`print(Sun)`",
+    "`PRINT(\"Sun\")`",
+    "`Print(Sun)`",
+    "`print(\"Sun\")`"
+   ],
+   "a": 3,
+   "why": "Change the big P to a small p."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Fix the mistake. Which line is the fixed version of `print(Moon)` if we want to show the word Moon?",
+   "o": [
+    "`print(\"Moon\")`",
+    "`print(moon)`",
+    "`prnt(Moon)`",
+    "`Print(Moon)`"
+   ],
+   "a": 0,
+   "why": "Put the word in quotes so it is text."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Fix the mistake. Which line is the fixed version of `print \"Star\"`?",
+   "o": [
+    "`print(\"Star\"`",
+    "`print(\"Star\")`",
+    "`print Star`",
+    "`(print\"Star\")`"
+   ],
+   "a": 1,
+   "why": "Add round brackets around the text."
+  }
+ ]
+}

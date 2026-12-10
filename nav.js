@@ -9,11 +9,17 @@
     { n: '1.2.2', f: '1.2.2-variable-names-practice-time.html',    t: 'Names: Practice Time',       i: '🔧' },
     { n: '1.3',   f: '1.3-python-data-types-for-kids.html',        t: 'Data Types for Kids',        i: '🔢' },
     { n: '1.3.1', f: '1.3.1-data-types-lesson-2.html',             t: 'Data Types: Lesson 2',       i: '💻' },
-    { n: '1.4',   f: '1.4-type-case-and-comments.html',            t: 'type(), Case & Comments',    i: '🕵️' }
+    { n: '1.4',   f: '1.4-type-case-and-comments.html',            t: 'type(), Case & Comments',    i: '🕵️' },
+    /* x:true = extra page: shown in the list, but not part of the Previous/Next sequence */
+    { n: '🎯',    f: 'quiz-prep.html',                             t: 'Quiz Prep',                  i: '🎯', x: true }
   ];
+  var SEQ = LESSONS.filter(function (l) { return !l.x; });
   var cur = -1, file = '';
   try { file = decodeURIComponent(location.pathname.split('/').pop()); } catch (e) {}
   LESSONS.forEach(function (l, k) { if (l.f === file) cur = k; });
+  var seqCur = -2;
+  SEQ.forEach(function (l, k) { if (l.f === file) seqCur = k; });
+  var isExtra = cur >= 0 && seqCur === -2;
 
   var css = document.createElement('style');
   css.textContent =
@@ -51,7 +57,7 @@
     var note = side.querySelector('.sidenote');
     note ? side.insertBefore(box, note) : side.appendChild(box);
     var brand = side.querySelector('.brand');
-    var pv = LESSONS[cur - 1], nx = LESSONS[cur + 1], mini = el('div', 'mini');
+    var pv = isExtra ? null : SEQ[seqCur - 1], nx = isExtra ? null : SEQ[seqCur + 1], mini = el('div', 'mini');
     var a1 = el('a', pv ? '' : 'dis', '◀ ' + (pv ? pv.n : '')); a1.href = pv ? pv.f : '#'; a1.title = pv ? 'Previous: ' + pv.t : '';
     var a2 = el('a', '', '🏠 Home'); a2.href = 'index.html';
     var a3 = el('a', nx ? '' : 'dis', (nx ? nx.n : '') + ' ▶'); a3.href = nx ? nx.f : '#'; a3.title = nx ? 'Next: ' + nx.t : '';
@@ -64,11 +70,12 @@
   var main = document.querySelector('.main');
   if (main) {
     var pn = el('nav', 'pn'); pn.setAttribute('aria-label', 'Lesson navigation');
-    var prev = LESSONS[cur - 1], next = LESSONS[cur + 1];
+    var prev = isExtra ? null : SEQ[seqCur - 1], next = isExtra ? null : SEQ[seqCur + 1];
     if (prev) { var p = el('a', 'pv', '<small>⬅ Previous lesson</small><b>' + prev.i + ' ' + prev.n + ' ' + prev.t + '</b>'); p.href = prev.f; pn.appendChild(p); }
     else { var h = el('a', 'pv', '<small>⬅ Back</small><b>🏠 Course home</b>'); h.href = 'index.html'; pn.appendChild(h); }
-    if (next) { var n = el('a', 'nx', '<small>Next lesson ➜</small><b>' + next.i + ' ' + next.n + ' ' + next.t + '</b>'); n.href = next.f; pn.appendChild(n); }
-    else pn.appendChild(el('span', 'nx off', '<small>Next lesson</small><b>🔜 Coming soon!</b>'));
+    if (isExtra) { /* no next lesson on extra pages */ }
+    else if (next) { var n = el('a', 'nx', '<small>Next lesson ➜</small><b>' + next.i + ' ' + next.n + ' ' + next.t + '</b>'); n.href = next.f; pn.appendChild(n); }
+    else if (!isExtra) pn.appendChild(el('span', 'nx off', '<small>Next lesson</small><b>🔜 Coming soon!</b>'));
     main.appendChild(pn);
   }
 })();

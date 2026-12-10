@@ -29,6 +29,25 @@ Every lesson is a single offline-friendly HTML page: **Learn → Practice → Ga
 
 > Suggested order = the numbers. Lessons with a third digit (1.2.1, 1.2.2, 1.3.1) are **extra practice** for the lesson before them.
 
+### 🎯 Quiz Prep
+
+A dedicated exam-preparation screen: **https://techserviceshub.github.io/python-for-kids/quiz-prep.html**
+
+- Pick **which topics** to prepare, then **30 / 40 / 50 / 75 / 100 questions**, a difficulty and a mode (**Practice** = feedback after each question, **Exam** = answers at the end).
+- At the end: **marks (score / total)**, percentage, stars, marks per topic and a full review of right and wrong answers. A "Practise my mistakes" button re-asks the ones that were wrong.
+- It remembers recent scores and shows questions you have not seen yet first.
+
+| Topic | Lesson | Questions |
+|-------|--------|-----------|
+| 📏 Python Syntax Basics | 1.1 | 131 |
+| 📝 Comments & Docstrings | 1.4 | 121 |
+| 📦 Variables & Changing Values | 1.2 | 147 |
+| 🏷️ Variable Names & Case | 1.2 | 159 |
+| 🔢 int, float & str | 1.3 | 193 |
+| 🕵️ The type() Function | 1.4 | 134 |
+| 🧺 bool, list, tuple, dict, set & None | 1.3 | 163 |
+| **Total** | | **1048** |
+
 ### 🔜 Coming next
 
 - 1.5 Numbers and operators (`+ - * /`)
@@ -53,5 +72,6 @@ Each page uses the same layout: a **left sidebar** with tabs.
 - All pages are plain HTML + CSS + JS (no build step, no libraries). Fonts (Inter + JetBrains Mono) and the Python logo are bundled in `assets/`, so it looks the same on every device and works offline. Keep `assets/` and `nav.js` in the repo.
 - Progress and best scores are saved in the browser (`localStorage`).
 - `CLAUDE.md` holds the standing requirements (design, game rules, naming, checklist). Claude Code reads it automatically.
+- **Question bank:** one JSON file per topic in `quiz-bank/` (100+ questions each). After adding or editing questions run `python3 tools/build_bank.py`. It checks every answer by really running the code, then rebuilds `assets/question-bank.js`, which you must commit and push. GitHub Pages cannot run Python, so the tool runs on your computer. A new topic appears on the Quiz Prep screen automatically.
 - `index.html` is the course home page. Add a card there when you add a lesson, and a row in the table above.
 - `_backup_before_redesign/` holds the original pre-redesign files. It is safe to delete (or do not upload it).

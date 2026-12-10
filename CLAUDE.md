@@ -59,3 +59,14 @@ Tabs in this order: 📘 **Learn/Revision** → 📝 **Practice/Questions** → 
 
 ## 9. Backups
 - `_backup_before_redesign/` holds the original pre-redesign files. Do not upload it to GitHub.
+
+## 10. Quiz Prep page and the question bank
+- `quiz-prep.html` is a dedicated quiz-preparation screen: Esse **selects the topics** to prepare, picks **30 / 40 / 50 / 75 / 100 questions** (never fewer than 30), a difficulty (mix/easy/medium/hard) and a mode (Practice = feedback after each question, Exam = answers at the end). At the end it shows **marks (score / total)**, %, stars, marks per topic and a full review of right/wrong answers, plus "practise my mistakes". It remembers settings, recent scores and which questions were already seen.
+- The page reads its topics **automatically** from `assets/question-bank.js`; a new topic shows up on the topic screen with no HTML change.
+- **Source of truth = `quiz-bank/<topic-id>.json`** (one file per topic, **at least 100 questions each**: mixed levels 1-3, mixed multiple-choice and true/false, many small multi-line code snippets). Format is documented at the top of `tools/build_bank.py`.
+- Every "what does Python print?" question carries `"v":"out"` (or `"v":"err"`), so the build tool **really runs the code with python3 and checks the answer**. Do not skip this.
+- **Build:** `python3 tools/build_bank.py` validates everything and regenerates `assets/question-bank.js`. GitHub Pages cannot run Python, so run the tool on the tutor's computer and **commit the regenerated `assets/question-bank.js`**. Never edit that generated file by hand.
+- **Whenever a new lesson/topic is added:** write its `quiz-bank/<id>.json` (>=100 questions, aligned with what the lesson actually teaches, nothing untaught), run the build, then update `README.md`, `index.html` (Quiz Prep counts) and `nav.js` if needed.
+- Question ids are a hash of the question text, so avoid rewording existing questions unless needed (it resets that question's "seen" history).
+- Quiz Prep is an extra page: it is in `nav.js` with `x:true`, so it is listed in the sidebar but is not part of Previous/Next.
+
