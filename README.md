@@ -26,8 +26,9 @@ Every lesson is a single offline-friendly HTML page: **Learn → Practice → Ga
 | **1.3** | Python Data Types for Kids | int, float, str, bool, list, tuple, dict, set, None (animated explainers) | 🌠 Catch & Sort | [Play](https://techserviceshub.github.io/python-for-kids/1.3-python-data-types-for-kids.html) |
 | **1.3.1** | Data Types: Lesson 2 | Revision, int / float / string with a live mini-Python, 31 coding challenges | 🕵️ Type Detective Match | [Play](https://techserviceshub.github.io/python-for-kids/1.3.1-data-types-lesson-2.html) |
 | **1.4** | `type()`, Case-Sensitive and Comments | `type()`, upper vs lower case, changing values, `b = a` copy, `#` comments, docstrings (30 questions) | 🦸 Hero Quest (15 stages, typing code) | [Play](https://techserviceshub.github.io/python-for-kids/1.4-type-case-and-comments.html) |
+| **1.4.1** | Reserved Words and Code Writing | Reserved words (why `for`, `class`, `if`... cannot be names), True vs true, writing correct lines, fixing broken lines, a real code lab with 10 missions (30 questions) | ⚔️ Keyword Quest (15 stages, typing code) | [Play](https://techserviceshub.github.io/python-for-kids/1.4.1-reserved-words-and-writing-code.html) |
 
-> Suggested order = the numbers. Lessons with a third digit (1.2.1, 1.2.2, 1.3.1) are **extra practice** for the lesson before them.
+> Suggested order = the numbers. Lessons with a third digit (1.2.1, 1.2.2, 1.3.1, 1.4.1) are **extra practice** for the lesson before them.
 
 ### 🎯 Quiz Prep
 
@@ -46,7 +47,8 @@ A dedicated exam-preparation screen: **https://techserviceshub.github.io/python-
 | 🔢 int, float & str | 1.3 | 193 |
 | 🕵️ The type() Function | 1.4 | 134 |
 | 🧺 bool, list, tuple, dict, set & None | 1.3 | 163 |
-| **Total** | | **1048** |
+| 🚫 Reserved Words & Writing Code | 1.4.1 | 152 |
+| **Total** | | **1200** |
 
 ### 🔜 Coming next
 

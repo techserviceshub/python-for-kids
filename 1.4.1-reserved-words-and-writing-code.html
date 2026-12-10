@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esse's Python Lesson 1.4.1: Reserved Words & Code Writing</title>
+<style>
+:root{--bg:#EAF4FF;--card:#fff;--ink:#1F2A44;--mut:#5B6785;--line:#D5E3F7;--ok:#2FB36B;--no:#F25C5C;--int:#3D8BFD;--flt:#2FB36B;--str:#FF8A3D;--pur:#8B5CF6;--yel:#FFC933;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}}
+:root[data-theme="dark"]{--bg:#101830;--card:#1A2548;--ink:#EEF3FF;--mut:#A8B5D8;--line:#2E3C6B}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,button,.fr{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}
+code{font:500 .95em "SF Mono",Menlo,Consolas,monospace;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:8px;padding:1px 8px}
+.wrap{max-width:960px;margin:0 auto;padding:14px 14px 60px}
+.hero{text-align:center;padding:10px 0 4px}
+.hero h1{font-size:clamp(30px,6.5vw,52px);margin:0;line-height:1.1}
+.hero p{margin:6px auto 0;color:var(--mut);max-width:38em}
+.mas{font-size:60px;display:inline-block;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(10deg) translateY(-6px)}}
+/* top tabs */
+button:focus-visible,input:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+section[hidden]{display:none}
+h2.sec{font-size:28px;margin:30px 0 10px;display:flex;gap:10px;align-items:center}
+h2.sec .n{width:40px;height:40px;border-radius:50%;background:var(--c,var(--int));color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+.card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px;margin:12px 0}
+.card.c{border-color:var(--c)}
+.tip{background:color-mix(in srgb,var(--yel) 22%,var(--card));border-left:8px solid var(--yel);border-radius:14px;padding:10px 16px;margin:12px 0}
+/* code */
+pre.code{margin:0;background:#14203B;color:#E8EEFF;border-radius:14px;padding:12px 16px;font:500 19px/1.65 "SF Mono",Menlo,Consolas,monospace;overflow-x:auto;tab-size:4}
+.code .c{color:#7E8FB8;font-style:italic}.code .d{color:#7E9CB8;font-style:italic}.code .s{color:#7BE0A0}.code .f{color:#6FB6FF}.code .n{color:#FF8FA3}
+/* types */
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.t{border-radius:18px;padding:12px 14px;color:#fff;font-size:17px}
+.t b{font:700 24px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif}.t code{background:rgba(0,0,0,.25);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ch{border-radius:12px;padding:2px 12px;font:500 17px "SF Mono",Menlo,Consolas,monospace;color:#fff}
+.ch.g{background:var(--ok)}.ch.r{background:var(--no)}.ch.g::before{content:"✓ "}.ch.r::before{content:"✗ "}
+/* stepper */
+.stp{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+@media(max-width:700px){.stp{grid-template-columns:1fr}}
+.ln{display:flex;gap:8px;padding:1px 6px;border-radius:8px;border-left:5px solid transparent;transition:.25s}
+.ln i{font-style:normal;color:#5d6e99;width:1.2em;flex:none;text-align:right}
+.ln.next{background:rgba(255,201,51,.2);border-left-color:var(--yel)}
+.ln.done{opacity:.55}
+.lbl{font:700 15px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;color:var(--mut);margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.vars{display:flex;flex-wrap:wrap;gap:12px;min-height:96px;align-items:flex-start;background:color-mix(in srgb,var(--int) 8%,var(--card));border-radius:16px;padding:10px}
+.vb{min-width:84px;text-align:center}
+.vb .nm{background:var(--vc);color:#fff;font:700 17px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;border-radius:10px 10px 0 0;padding:1px 10px;display:block}
+.vb .vl{border:3px solid var(--vc);border-radius:0 0 14px 14px;background:var(--card);font:700 28px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;padding:4px 12px;color:var(--vc)}
+.vb .ty{font:500 12px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;color:var(--mut);margin-top:2px}
+.vb.pop .vl{animation:pop .55s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+.con{background:#0B1226;color:#E8EEFF;border-radius:14px;padding:10px 14px;min-height:64px;font:500 18px/1.5 "SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap}
+.con .er{color:#FF8FA3}
+.note{margin-top:10px;background:var(--card);border:3px dashed var(--pur);border-radius:14px;padding:8px 14px;min-height:46px}
+.btn{border:0;border-radius:14px;padding:10px 20px;font-size:18px;font-weight:700;cursor:pointer;color:#fff;background:var(--c,var(--ok));margin:10px 8px 0 0;transition:.15s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}.btn:disabled{opacity:.4;cursor:default}
+.btn.alt{background:transparent;color:var(--ink);border:3px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.sum div{background:var(--card);border:3px solid var(--c);border-radius:18px;padding:12px 16px}
+.sum b{font:700 21px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;color:var(--c)}
+/* questions */
+.score{position:sticky;top:62px;z-index:25;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:6px 14px;text-align:center;font:700 18px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;margin:6px 0 10px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lv button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:10px 8px;cursor:pointer;font-size:17px;line-height:1.25}
+.lv button b{display:block;font-size:19px}
+.lv button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.dots button{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;cursor:pointer}
+.dots button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.dots button.star{background:var(--yel);border-color:var(--yel);color:#3a2d00}
+.dots button.cur{outline:4px solid var(--c);outline-offset:2px}
+.kind{display:inline-block;font:700 15px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;border-radius:10px;padding:2px 12px;background:var(--c);color:#fff;margin-bottom:8px}
+.qt{font-size:23px;margin:12px 0;line-height:1.35}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font:500 19px "SF Mono",Menlo,Consolas,monospace;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center;transition:.15s}
+.opt .ot{white-space:pre-wrap}
+.opt .ab{flex:none;width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font:700 16px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--int)}
+.opt.good{background:var(--ok);border-color:var(--ok);color:#fff}.opt.bad{background:var(--no);border-color:var(--no);color:#fff;animation:shk .4s}
+.opt.good .ab,.opt.bad .ab{background:rgba(255,255,255,.3);color:#fff}
+.opt.tf{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;font-size:22px;justify-content:center}
+@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.inp{display:flex;gap:10px;flex-wrap:wrap}
+.inp input{flex:1;min-width:160px;font:500 22px "SF Mono",Menlo,Consolas,monospace;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.fb{margin-top:12px;border-radius:14px;padding:10px 14px;font-weight:700;display:none}
+.fb.ok{display:block;background:color-mix(in srgb,var(--ok) 22%,var(--card));border:3px solid var(--ok)}
+.fb.no{display:block;background:color-mix(in srgb,var(--no) 18%,var(--card));border:3px solid var(--no)}
+.fb small{display:block;font-weight:500;font-size:17px;margin-top:2px}
+.win{text-align:center;font-size:24px;border-color:var(--yel)}
+/* ===== GAME ===== */
+.gm{--sky:linear-gradient(#5ec8ff,#c9f0ff);--ground:linear-gradient(#58c15a,#2f8d3e);--acc:#3dd68c;position:relative;color:#fff;border-radius:28px;padding:14px;overflow:hidden;
+ background:linear-gradient(160deg,#141a3d,#26145f);box-shadow:0 14px 40px rgba(20,10,80,.45);min-height:700px;user-select:none}
+.gm.w1{--sky:linear-gradient(#2b1b55,#6a3fb5 70%,#9b6bd8);--ground:linear-gradient(#4a3a78,#2b1f4d);--acc:#c58bff}
+.gm.w2{--sky:linear-gradient(#5a1608,#e4571d 65%,#ffb347);--ground:linear-gradient(#4a1f10,#240e07);--acc:#ff9a3d}
+.gm.w4{--sky:linear-gradient(#050816,#1a1f5c 70%,#3b2a8a);--ground:linear-gradient(#3a3f66,#1b1e38);--acc:#5ef0ff}
+.gm.w3{--sky:linear-gradient(#2f6bff,#8fd0ff 70%,#fff2c9);--ground:linear-gradient(#fff,#d6e6ff);--acc:#ffd23d}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.hb{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 14px;font:700 17px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;backdrop-filter:blur(4px)}
+.hb.grow{flex:1;min-width:150px}
+.hud button{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;width:40px;height:36px;cursor:pointer;font-size:18px}
+.pg{display:flex;gap:6px;margin:0 0 8px;justify-content:center}
+.pg i{flex:1;max-width:30px;height:10px;border-radius:9px;background:rgba(255,255,255,.2);transition:.4s}
+.pg i.boss{background:rgba(255,120,120,.3)}
+.pg i.on{background:var(--acc)}.pg i.cur{background:#fff;box-shadow:0 0 12px #fff}
+.arena{position:relative;height:250px;border-radius:22px;overflow:hidden;background:var(--sky);border:3px solid rgba(255,255,255,.25)}
+.ground{position:absolute;left:0;right:0;bottom:0;height:54px;background:var(--ground);border-top:4px solid rgba(255,255,255,.35)}
+.cloud{position:absolute;font-size:54px;opacity:.85;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(1100px)}}
+.deco{position:absolute;bottom:44px;opacity:.9;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
+.char{position:absolute;bottom:36px;line-height:1;font-size:86px;filter:drop-shadow(0 10px 6px rgba(0,0,0,.4))}
+.hero1{left:9%;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.foew{position:absolute;right:8%;bottom:36px;text-align:center;width:130px}
+.foew .name{font:700 15px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;background:rgba(0,0,0,.45);border-radius:999px;padding:0 10px;display:inline-block}
+.hp{height:12px;border-radius:9px;background:rgba(0,0,0,.45);overflow:hidden;margin:4px 14px;border:2px solid rgba(255,255,255,.5)}
+.hp i{display:block;height:100%;background:linear-gradient(90deg,#ff5d5d,#ffb347);transition:width .5s}
+.foe{display:block;font-size:92px;line-height:1;animation:bob 1.3s ease-in-out infinite;filter:drop-shadow(0 10px 6px rgba(0,0,0,.4))}
+.foew.boss .foe{font-size:110px}
+.foew.enter{animation:enter .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes enter{from{transform:translateX(220px);opacity:0}}
+.hit .foe{animation:hit .55s}
+@keyframes hit{20%{transform:translateX(18px) rotate(10deg);filter:brightness(2.5)}60%{transform:translateX(-10px)}}
+.die .foe{animation:die .8s forwards}
+@keyframes die{to{transform:translateY(-90px) rotate(540deg) scale(0);opacity:0}}
+.hero1.lunge{animation:lunge .5s}
+@keyframes lunge{40%{transform:translateX(60px) scale(1.12)}}
+.hero1.hurt{animation:hurt .5s}
+@keyframes hurt{20%{transform:translateX(-18px) rotate(-12deg);filter:brightness(2) saturate(0)}60%{transform:translateX(8px)}}
+.fx{position:absolute;font-size:44px;z-index:5;pointer-events:none}
+.qp{margin-top:12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:22px;padding:14px}
+.tmr{position:relative;height:24px;border-radius:12px;background:rgba(255,255,255,.15);overflow:hidden;margin-bottom:10px}.tmr b{position:absolute;inset:0;text-align:center;font:700 15px/24px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;color:#10122e;text-shadow:0 0 4px #fff}.tmr.low{animation:lowt .5s infinite}@keyframes lowt{50%{box-shadow:0 0 0 4px rgba(255,80,80,.7)}}.gm.shake{animation:gshk .6s}@keyframes gshk{20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.tmr i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3dd68c,#ffd23d,#ff6b6b)}
+.gm .qt{font-size:22px;margin:10px 0}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:620px){.gopts{grid-template-columns:1fr}.char{font-size:64px}.foe{font-size:70px}.foew.boss .foe{font-size:84px}.arena{height:210px}}
+.gm .opt{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;min-height:58px}
+.gm .opt .ab{background:rgba(255,255,255,.25);color:#fff}
+.gm .opt:hover:not(:disabled){border-color:var(--acc);background:rgba(255,255,255,.18)}
+.gm .opt.good{background:var(--ok);border-color:#9bffc4}.gm .opt.bad{background:#c93b3b;border-color:#ff9a9a}
+.gfb{min-height:26px;margin-top:10px;font-weight:700}
+.gfb small{display:block;font-weight:500;opacity:.92}
+.gnext{border:0;background:var(--acc);color:#10122e;font:700 20px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;border-radius:14px;padding:10px 26px;cursor:pointer;margin-top:8px;box-shadow:0 5px 0 rgba(0,0,0,.3);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.ov{position:absolute;inset:0;background:rgba(10,12,40,.82);backdrop-filter:blur(7px);display:grid;place-items:center;z-index:50;padding:14px;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.ov .panel{max-width:520px;width:100%;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:2px solid rgba(255,255,255,.3);border-radius:28px;padding:24px 20px;animation:pan .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pan{from{transform:scale(.6);opacity:0}}
+.panel .big{font-size:76px;line-height:1}.panel h2{margin:6px 0;font-size:34px}.panel p{margin:6px 0;color:#dfe6ff}
+.panel .gnext{animation:none;margin-top:14px}
+.starrow{font-size:46px;letter-spacing:6px}
+.conf{position:absolute;top:-20px;font-size:26px;z-index:60;pointer-events:none}
+/* ===== premium shell + vertical tabs ===== */
+.shell{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:276px minmax(0,1fr);gap:24px;align-items:start}
+.main{min-width:0}
+.side{position:sticky;top:16px;border-radius:30px;padding:18px 14px;color:#fff;background:radial-gradient(120% 70% at 0% 0%,rgba(139,92,246,.55),transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(61,139,253,.35),transparent 60%),linear-gradient(170deg,#141a3d,#1e1456);box-shadow:0 20px 54px rgba(20,10,80,.42),inset 0 0 0 1.5px rgba(255,255,255,.13)}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 8px 16px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:16px}
+.brand .mas{font-size:46px}.brand b{font:700 22px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;display:block;line-height:1.1}.brand small{color:#b9c4ff;font-size:14px}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.nv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:rgba(255,255,255,.06);color:#e9edff;border-radius:20px;padding:11px 12px;cursor:pointer;transition:.25s}
+.nv .ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.1);transition:.25s}
+.nv .tx b{display:block;font:700 18px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;line-height:1.15}.nv .tx small{display:block;font:500 13px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;opacity:.75}
+.nv em{margin-left:auto;font:700 13px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;font-style:normal;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.nv:hover{background:rgba(255,255,255,.13);transform:translateX(3px)}
+.nv[aria-selected="true"]{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));border-color:rgba(255,255,255,.55);box-shadow:0 12px 28px color-mix(in srgb,var(--c) 55%,transparent);transform:translateX(7px)}
+.nv[aria-selected="true"] .ic{background:rgba(255,255,255,.26);transform:scale(1.08) rotate(-5deg)}
+.sidenote{margin-top:16px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.08);font-size:14px;color:#cfd8ff;line-height:1.45}
+.main .hero{text-align:left;padding:6px 0 4px}.main .hero h1{font-size:clamp(28px,4.6vw,44px)}.main .hero p{margin:6px 0 0;max-width:none}
+.score{top:12px}
+@media(max-width:900px){.shell{display:block;padding:8px}.side{top:6px;z-index:40;padding:8px;border-radius:22px;margin-bottom:12px}.brand,.sidenote{display:none}.tabs{flex-direction:row;overflow-x:auto}.nv{flex:1 0 auto;width:auto;padding:7px 10px}.nv .tx small,.nv em{display:none}.nv .ic{width:36px;height:36px;font-size:20px}.nv[aria-selected="true"],.nv:hover{transform:none}.score{top:78px}}
+.bl{background:rgba(255,201,51,.22);border-bottom:3px dashed #FFC933;border-radius:4px;color:#FFC933;padding:0 2px}
+.gk{display:inline-block;font:700 14px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;border-radius:999px;padding:1px 12px;margin-right:10px;background:rgba(255,255,255,.18);vertical-align:2px}.gk.in{background:#ff8a3d}
+.gopts.typing{grid-template-columns:1fr}
+.ginp{display:flex;gap:10px;align-items:center}.ginp .pr{font:700 24px "SF Mono",Menlo,Consolas,monospace;color:var(--acc)}
+.ginp input{flex:1;min-width:0;background:#0B1226;color:#fff;border:3px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 14px;font:500 22px "SF Mono",Menlo,Consolas,monospace}
+.ginp input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 35%,transparent)}
+.ginp input.good{border-color:#3dd68c;background:#12351f}.ginp input.bad{border-color:#ff6b6b;animation:shk .4s}
+.gcast{border:0;background:var(--acc);color:#10122e;font:700 20px Inter,-apple-system,BlinkMacSystemFont,system-ui,Roboto,Helvetica,Arial,sans-serif;border-radius:14px;padding:12px 20px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.3)}.gcast:disabled{opacity:.4}
+.code .k{color:#FF9F5A;font-weight:700}
+.tcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.kg{border-radius:18px;padding:12px 14px;background:var(--card);border:3px solid var(--c)}
+.kg b{display:block;font-size:19px;color:var(--c)}.kg small{display:block;color:var(--mut);font-size:15px;margin-bottom:6px}
+.kw{display:inline-block;margin:3px 3px 0 0;border:0;border-radius:10px;padding:3px 11px;font:700 16px "SF Mono",Menlo,Consolas,monospace;cursor:pointer;background:var(--c);color:#fff;transition:.15s}
+.kw:hover{transform:translateY(-2px) scale(1.06)}
+.tester{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tester input{flex:1;min-width:180px;font:500 24px "SF Mono",Menlo,Consolas,monospace;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.verdict{margin-top:12px;border-radius:16px;padding:12px 16px;font-weight:700;border:3px solid var(--line);min-height:56px}
+.verdict.ok{background:color-mix(in srgb,var(--ok) 20%,var(--card));border-color:var(--ok)}
+.verdict.no{background:color-mix(in srgb,var(--no) 16%,var(--card));border-color:var(--no)}
+.verdict.wa{background:color-mix(in srgb,var(--yel) 25%,var(--card));border-color:var(--yel)}
+.verdict small{display:block;font-weight:500;font-size:17px;margin-top:2px}
+.anat{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;font:500 30px "SF Mono",Menlo,Consolas,monospace;margin:10px 0}
+.anat span{position:relative;padding:2px 6px 22px;border-radius:10px;background:color-mix(in srgb,var(--c) 22%,transparent);border-bottom:4px solid var(--c)}
+.anat span i{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:700 12px Inter,system-ui,sans-serif;color:var(--c);font-style:normal;white-space:nowrap}
+.fixgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:center}
+@media(max-width:700px){.fixgrid{grid-template-columns:1fr}}
+.fixgrid .ch{display:block;margin:0}
+/* code lab */
+.labwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+@media(max-width:900px){.labwrap{grid-template-columns:1fr}}
+.ed{width:100%;min-height:230px;resize:vertical;background:#0B1226;color:#E8EEFF;border:3px solid var(--line);border-radius:16px;padding:12px 14px;font:500 20px/1.6 "SF Mono",Menlo,Consolas,monospace;tab-size:4}
+.ed:focus{outline:none;border-color:var(--pur);box-shadow:0 0 0 4px color-mix(in srgb,var(--pur) 30%,transparent)}
+.ex{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.ex button{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:4px 12px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.ex button:hover{border-color:var(--pur)}
+.erc{margin-top:10px;border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--no) 16%,var(--card));border:3px solid var(--no)}
+.erc code{background:rgba(0,0,0,.15)}.erc.info{background:color-mix(in srgb,var(--yel) 25%,var(--card));border-color:var(--yel)}
+.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:12px 0}
+.ms button{height:46px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:700 18px Inter,system-ui,sans-serif;cursor:pointer}
+.ms button.done{background:var(--ok);border-color:var(--ok);color:#fff}.ms button.cur{outline:4px solid var(--pur);outline-offset:2px}
+.mcard{border:3px solid var(--pur);border-radius:20px;padding:14px 16px;background:var(--card)}
+.mcard h3{margin:0 0 4px;font-size:22px}
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/python-logo.svg">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><img class="logo" src="assets/python-logo.svg" alt="Python"><div><b>Python Lab</b><small>Esse • Lesson 1.4.1</small></div></div>
+ <nav class="tabs" role="tablist">
+  <button class="nv" role="tab" aria-selected="true" data-t="rev" style="--c:#3D8BFD"><span class="ic">📘</span><span class="tx"><b>Revision</b><small>reserved words</small></span><em>Learn</em></button>
+  <button class="nv" role="tab" aria-selected="false" data-t="lab" style="--c:#14B8A6"><span class="ic">⌨️</span><span class="tx"><b>Code Lab</b><small>write real code</small></span><em id="bdm">0/10</em></button>
+  <button class="nv" role="tab" aria-selected="false" data-t="que" style="--c:#8B5CF6"><span class="ic">📝</span><span class="tx"><b>30 Questions</b><small>3 levels</small></span><em id="bdq">0/30</em></button>
+  <button class="nv" role="tab" aria-selected="false" data-t="game" style="--c:#FF8A3D"><span class="ic">🎮</span><span class="tx"><b>Keyword Quest</b><small>15 stages</small></span><em id="bdg">🏆 0</em></button>
+ </nav>
+ <div class="sidenote">💡 Tip: a <b>reserved word</b> is a VIP word. Python keeps it for itself!</div>
+</aside>
+<main class="main">
+<div class="hero"><h1>Write Code Like a Pro! ⌨️</h1><p>Reserved Words · Writing Lines · Fixing Mistakes</p></div>
+
+<!-- ============ TAB 1: REVISION ============ -->
+<section id="rev">
+<h2 class="sec" style="--c:#3D8BFD"><span class="n">1</span>Quick Revision</h2>
+<div class="sum">
+<div style="--c:#3D8BFD"><b>Variable = a box</b><br><code>score = 10</code>: name on the label, value inside</div>
+<div style="--c:#2FB36B"><b>Legal names</b><br>letters, numbers, <code>_</code>. No spaces, no <code>-</code>, no number first</div>
+<div style="--c:#FF8A3D"><b>3 data types</b><br><code>int</code> 7 · <code>float</code> 2.5 · <code>str</code> "text"</div>
+<div style="--c:#8B5CF6"><b>type()</b><br>tells the kind of data inside a box</div>
+<div style="--c:#F25C5C"><b>Case-sensitive</b><br><code>Age</code> ≠ <code>age</code></div>
+<div style="--c:#14B8A6"><b>Newest wins, b = a copies</b><br><code>a = 30</code> then <code>a = 40</code> → 40</div>
+<div style="--c:#2FB36B"><b>Comments</b><br><code>#</code> one line · <code>""" """</code> many lines</div>
+<div style="--c:#E5484D"><b>print()</b><br>shows things on the screen</div></div>
+
+<h2 class="sec" style="--c:#E5484D"><span class="n">2</span>NEW: Reserved Words 🚫</h2>
+<div class="card c" style="--c:#E5484D">In Scratch, some blocks have a <b>special job</b>, like <b>"repeat"</b> or <b>"if"</b>. Python has special words too, and they are called <b>reserved words</b>.<br>
+Python <b>keeps them for itself</b>. So you can <b>NOT</b> use them as a variable name!<br>
+Python has <b>35 reserved words</b>. You do not need to learn them all now. Just know the idea, and tap them below to meet them.</div>
+
+<div class="tcols" style="margin-top:12px">
+<div class="kg" style="--c:#2FB36B"><b>✅ Special values</b><small>the answers YES, NO and NOTHING</small><button class="kw">True</button><button class="kw">False</button><button class="kw">None</button></div>
+<div class="kg" style="--c:#3D8BFF"><b>🤔 Decisions</b><small>"if this, do that"</small><button class="kw">if</button><button class="kw">elif</button><button class="kw">else</button><button class="kw">and</button><button class="kw">or</button><button class="kw">not</button><button class="kw">is</button><button class="kw">in</button></div>
+<div class="kg" style="--c:#FF8A3D"><b>🔁 Repeating</b><small>like Scratch "repeat" and "forever"</small><button class="kw">for</button><button class="kw">while</button><button class="kw">break</button><button class="kw">continue</button></div>
+<div class="kg" style="--c:#8B5CF6"><b>🧩 Making your own things</b><small>like "make a block" in Scratch</small><button class="kw">def</button><button class="kw">return</button><button class="kw">lambda</button><button class="kw">class</button></div>
+<div class="kg" style="--c:#14B8A6"><b>🧰 Helpers</b><small>you will meet them later</small><button class="kw">import</button><button class="kw">from</button><button class="kw">as</button><button class="kw">with</button><button class="kw">pass</button><button class="kw">del</button><button class="kw">global</button><button class="kw">nonlocal</button><button class="kw">assert</button></div>
+<div class="kg" style="--c:#F25C5C"><b>🛟 Catching errors</b><small>for later, when we fix big bugs</small><button class="kw">try</button><button class="kw">except</button><button class="kw">finally</button><button class="kw">raise</button><button class="kw">yield</button><button class="kw">async</button><button class="kw">await</button></div>
+</div>
+<div class="note" id="kwnote">👆 Tap any word to see what it is for.</div>
+
+<h2 class="sec" style="--c:#14B8A6"><span class="n">3</span>Can I use this name? 🔎</h2>
+<div class="card c" style="--c:#14B8A6">Type any name. Python's name checker will say <b>YES</b> or <b>NO</b> and tell you why. Try <code>for</code>, <code>For</code>, <code>true</code>, <code>True</code>, <code>my_pet</code>, <code>2cats</code>.
+<div class="tester" style="margin-top:10px"><input id="nm" value="class" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a name..."><button class="btn" id="nmb" style="--c:#14B8A6;margin:0">Check ✔</button></div>
+<div class="chips" id="nmex"></div>
+<div class="verdict" id="nmv"></div></div>
+<div class="tip">💡 <b>Big and small letters matter!</b> <code>class</code> is reserved but <code>Class</code> is a normal name. <code>True</code> is reserved but <code>true</code> is a normal name. (It is still better to pick clear names like <code>my_class</code>.)</div>
+<div class="tip">💡 <code>print</code> and <code>type</code> are <b>NOT</b> reserved words, they are commands. But if you use them as a name, you break the command! So never write <code>print = 5</code>.</div>
+
+<h2 class="sec" style="--c:#FF8A3D"><span class="n">4</span>See it happen 👀</h2>
+<div class="card c" style="--c:#FF8A3D">Press <b>Run next line</b>. The last line tries to use a reserved word as a name. Watch!</div>
+<div id="s-kw"></div>
+<div class="card c" style="--c:#8B5CF6;margin-top:18px"><b>True</b> and <b>true</b> are different. Press <b>Run</b> again and again:</div>
+<div id="s-true"></div>
+
+<h2 class="sec" style="--c:#2FB36B"><span class="n">5</span>NEW: How to write a line of code ✍️</h2>
+<div class="card c" style="--c:#2FB36B"><b>Showing something:</b> a command name, brackets, and what to show inside.
+<div class="anat" style="--c:#6FB6FF"><span style="--c:#6FB6FF">print<i>command</i></span><span style="--c:#F25C5C">(<i>open</i></span><span style="--c:#FF8A3D">"Hello"<i>text in quotes</i></span><span style="--c:#F25C5C">)<i>close</i></span></div>
+<b>Making a box:</b> a name, an equals sign, and the value.
+<div class="anat"><span style="--c:#3D8BFD">score<i>name</i></span><span style="--c:#F25C5C">=<i>put in</i></span><span style="--c:#8B5CF6">10<i>value</i></span></div>
+<b>Many lines:</b> Python runs them <b>from top to bottom</b>, one at a time. Press <b>Run next line</b>:</div>
+<div id="s-write"></div>
+
+<h2 class="sec" style="--c:#F25C5C"><span class="n">6</span>Fix the broken line 🔧</h2>
+<div class="card c" style="--c:#F25C5C">
+<div class="fixgrid">
+<span class="ch r">print "Hi"</span><span class="ch g">print("Hi")</span>
+<span class="ch r">Print("Hi")</span><span class="ch g">print("Hi")</span>
+<span class="ch r">print("Hi)</span><span class="ch g">print("Hi")</span>
+<span class="ch r">my score = 10</span><span class="ch g">my_score = 10</span>
+<span class="ch r">2cats = 3</span><span class="ch g">cats2 = 3</span>
+<span class="ch r">class = "Math"</span><span class="ch g">my_class = "Math"</span>
+</div></div>
+<div class="tip">💡 When Python finds a mistake, it shows an <b>error message</b> and tells you the <b>line number</b>. Read it like a detective! You will practise this in the <b>Code Lab</b>.</div>
+
+<h2 class="sec" style="--c:#8B5CF6"><span class="n">7</span>Cheat Sheet ⭐</h2>
+<div class="sum">
+<div style="--c:#E5484D"><b>Reserved word</b><br>a special word Python keeps. Not allowed as a name.</div>
+<div style="--c:#2FB36B"><b>Fix it</b><br>add a word: <code>my_class</code>, <code>for_fun</code></div>
+<div style="--c:#F25C5C"><b>Case matters</b><br><code>True</code> reserved · <code>true</code> normal</div>
+<div style="--c:#3D8BFD"><b>Commands</b><br><code>print</code>, <code>type</code> are not reserved, but do not use them as names</div></div>
+<p style="text-align:center;margin-top:24px"><button class="btn" style="--c:#14B8A6" onclick="go('lab')">Ready! Go to the Code Lab ➜</button></p>
+</section>
+
+<!-- ============ TAB 2: CODE LAB ============ -->
+<section id="lab" hidden>
+<h2 class="sec" style="--c:#14B8A6"><span class="n">⌨️</span>Code Lab: write real code!</h2>
+<div class="card c" style="--c:#14B8A6">Type code in the black box and press <b>▶ Run</b>. This lab understands <code>print()</code>, variables, <code>type()</code>, <code>+ - * /</code> and comments. Finish the <b>10 missions</b> below!</div>
+<div class="ms" id="ms"></div>
+<div class="mcard" id="mc"></div>
+<div class="labwrap" style="margin-top:14px">
+ <div><p class="lbl">Your code (Ctrl + Enter runs it)</p>
+  <textarea class="ed" id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+  <button class="btn" id="run" style="--c:#2FB36B">▶ Run</button><button class="btn alt" id="clr">🧹 Clear</button>
+  <p class="lbl" style="margin-top:12px">Try an example</p><div class="ex" id="ex"></div></div>
+ <div><p class="lbl">Output</p><div class="con" id="out">(press Run)</div><div id="erc"></div>
+  <p class="lbl" style="margin-top:12px">Variable boxes</p><div class="vars" id="vb"><span style="color:var(--mut)">(no boxes yet)</span></div></div>
+</div>
+<div class="fb" id="mfb"></div>
+</section>
+
+<!-- ============ TAB 3: QUESTIONS ============ -->
+<section id="que" hidden>
+<div class="score" id="qscore"></div>
+<div class="lv" id="qlv"></div>
+<div class="dots" id="qdots"></div>
+<div class="card c" id="qcard"></div>
+<div class="card win" id="qwin" hidden>🏆 WOW Esse! You solved all 30 questions!<br>Now go play the <b>Keyword Quest</b> 🎮<br>
+<button class="btn" style="--c:#FF8A3D" onclick="go('game')">Play the Game ➜</button></div>
+</section>
+
+<!-- ============ TAB 4: GAME ============ -->
+<section id="game" hidden>
+<div class="gm" id="gm">
+ <div class="hud"><div class="hb grow" id="hWorld"></div><div class="hb" id="hHearts"></div><div class="hb">⭐ <b id="hScore">0</b></div><div class="hb" id="hCombo"></div><button id="mute" title="Sound on/off">🔊</button></div>
+ <div class="pg" id="pg"></div>
+ <div class="arena" id="arena"><div class="ground"></div><div class="char hero1" id="hero">🦸</div>
+  <div class="foew" id="foew"><span class="name" id="foeName"></span><div class="hp"><i id="hpbar" style="width:100%"></i></div><span class="foe" id="foe"></span></div></div>
+ <div class="qp">
+  <div class="tmr" title="Time left"><i id="tbar"></i><b id="tlbl">⏱</b></div>
+  <pre class="code" id="gCode"></pre>
+  <div class="qt" id="gQ"></div>
+  <div class="gopts" id="gOpts"></div>
+  <div class="gfb" id="gFb"></div>
+  <button class="gnext" id="gNext" hidden>Next ▶</button>
+ </div>
+ <div class="ov" id="ov"></div>
+</div>
+</section>
+</main></div>
+<script>
+/* ===== Mini Python for kids: print, variables, type(), + - * / // % **, # notes, triple-quote notes ===== */
+var PY_KW=['False','None','True','and','as','assert','async','await','break','class','continue','def','del','elif','else','except','finally','for','from','global','if','import','in','is','lambda','nonlocal','not','or','pass','raise','return','try','while','with','yield'];
+var PY=(function(){
+ function PErr(type,msg,line,clue){this.type=type;this.msg=msg;this.line=line;this.clue=clue||''}
+ function isKw(n){return PY_KW.indexOf(n)>=0}
+ function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i]}for(j=0;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+ /* ---- tokenizer ---- */
+ function tokenize(src){
+  var toks=[],i=0,line=1,n=src.length,stack=[],atLineStart=true;
+  function push(t,v,l){toks.push({t:t,v:v,l:l||line})}
+  while(i<n){
+   var c=src[i];
+   if(c==='\r'){i++;continue}
+   if(c==='\n'){if(!stack.length&&toks.length&&toks[toks.length-1].t!=='NL')push('NL','\n');line++;i++;atLineStart=true;continue}
+   if(atLineStart&&!stack.length){
+    var j=i;while(j<n&&(src[j]===' '||src[j]==='\t'))j++;
+    if(j<n&&src[j]!=='\n'&&src[j]!=='\r'&&src[j]!=='#'&&j>i)throw new PErr('IndentationError','unexpected indent',line,'Please start every line at the very left, with no spaces before it.');
+    i=j;atLineStart=false;if(i>=n)break;c=src[i];
+    if(c==='\n'||c==='\r')continue}
+   atLineStart=false;
+   if(c===' '||c==='\t'){i++;continue}
+   if(c==='#'){while(i<n&&src[i]!=='\n')i++;continue}
+   if(c==='"'||c==="'"){
+    var q=c,triple=src.substr(i,3)===q+q+q,start=line,s='';
+    if(triple){i+=3;var done=false;
+     while(i<n){if(src.substr(i,3)===q+q+q){i+=3;done=true;break}if(src[i]==='\\'&&i+1<n){s+=esc(src[i+1]);i+=2;continue}if(src[i]==='\n')line++;s+=src[i];i++}
+     if(!done)throw new PErr('SyntaxError','unterminated triple-quoted string literal (detected at line '+line+')',start,'A triple-quote note was opened but never closed. Close it with three quotes.');
+    }else{i++;var ok=false;
+     while(i<n&&src[i]!=='\n'){if(src[i]===q){i++;ok=true;break}if(src[i]==='\\'&&i+1<n&&src[i+1]!=='\n'){s+=esc(src[i+1]);i+=2;continue}s+=src[i];i++}
+     if(!ok)throw new PErr('SyntaxError','unterminated string literal (detected at line '+line+')',line,'A quote is missing. Every opening quote needs a closing quote of the same kind.');
+    }
+    push('STR',s,start);continue}
+   if(/[0-9]/.test(c)||(c==='.'&&/[0-9]/.test(src[i+1]||''))){
+    var j2=i;while(j2<n&&/[0-9]/.test(src[j2]))j2++;var fl=false;
+    if(src[j2]==='.'){fl=true;j2++;while(j2<n&&/[0-9]/.test(src[j2]))j2++}
+    if(j2<n&&/[A-Za-z_]/.test(src[j2]))throw new PErr('SyntaxError','invalid decimal literal',line,'A name cannot start with a number, and a number cannot have letters stuck to it.');
+    push('NUM',{v:parseFloat(src.slice(i,j2)),f:fl});i=j2;continue}
+   if(/[A-Za-z_]/.test(c)){var j3=i;while(j3<n&&/[A-Za-z0-9_]/.test(src[j3]))j3++;var w=src.slice(i,j3);push(isKw(w)?'KW':'NAME',w);i=j3;continue}
+   var three=src.substr(i,3),two=src.substr(i,2);
+   if(three==='**='||three==='//='){throw new PErr('SyntaxError','invalid syntax',line,'')}
+   if(two==='**'||two==='//'||two==='+='||two==='-='||two==='*='||two==='/='||two==='=='||two==='!='||two==='<='||two==='>='){push('OP',two);i+=2;continue}
+   if('+-*/%()=,<>'.indexOf(c)>=0){
+    if(c==='('){stack.push({l:line})}
+    if(c===')'){if(!stack.length)throw new PErr('SyntaxError',"unmatched ')'",line,'There is an extra ) bracket. Every ) needs a ( before it.');stack.pop()}
+    push('OP',c);i++;continue}
+   if(c==='['||c===']'||c==='{'||c==='}')throw new PErr('NotInLab','this lab does not know '+c+' yet',line,'Lists and other collections are not in this mini lab yet.');
+   if(c===':')throw new PErr('NotInLab','this lab does not run blocks yet',line,'This mini lab does not run if / for / while yet. You will learn them soon!');
+   throw new PErr('SyntaxError','invalid syntax',line,'Python does not understand the character "'+c+'". Names can only use letters, numbers and _.')}
+  if(stack.length)throw new PErr('SyntaxError',"'(' was never closed",stack[0].l,'A ( bracket was opened but never closed with ).');
+  if(toks.length&&toks[toks.length-1].t!=='NL')push('NL','\n');
+  return toks}
+ function esc(ch){return ch==='n'?'\n':ch==='t'?'\t':ch}
+ /* ---- parser: statements ---- */
+ function parse(toks){
+  var p=0,prog=[];
+  function peek(){return toks[p]}function next(){return toks[p++]}
+  function bad(msg,clue,l){throw new PErr('SyntaxError',msg||'invalid syntax',l||(peek()?peek().l:1),clue||'Python does not understand this line. Check spelling, quotes, brackets and spaces.')}
+  function stmt(){
+   var t=peek();
+   if(t.t==='NL'){next();return null}
+   var start=t.l;
+   if(t.t==='KW'&&['True','False','None'].indexOf(t.v)<0){
+    var nx=toks[p+1];
+    if(nx&&nx.t==='OP'&&nx.v==='=')throw new PErr('SyntaxError','invalid syntax',t.l,'"'+t.v+'" is a reserved word. Python keeps it for itself, so it cannot be a variable name. Pick another name, like my_'+t.v+'.');
+    throw new PErr('NotInLab','the word "'+t.v+'" is not used in this lab yet',t.l,'"'+t.v+'" is a reserved word with a special job. You will learn how to use it later!')}
+   if(t.t==='KW'){var n2=toks[p+1];if(n2&&n2.t==='OP'&&n2.v==='=')throw new PErr('SyntaxError','cannot assign to '+t.v,t.l,'"'+t.v+'" is a reserved word (a special value). It cannot be a variable name. Pick another name, like my_'+t.v.toLowerCase()+'.')}
+   if(t.t==='NAME'&&t.v==='print'){var n3=toks[p+1];if(n3&&(n3.t==='STR'||n3.t==='NUM'||n3.t==='NAME'))throw new PErr('SyntaxError',"Missing parentheses in call to 'print'. Did you mean print(...)?",t.l,'print needs brackets and the thing to show goes inside: print("Hi")')}
+   // assignment chain / augmented
+   var targets=[];
+   while(peek().t==='NAME'&&toks[p+1]&&toks[p+1].t==='OP'&&toks[p+1].v==='='){targets.push(next().v);next()}
+   if(!targets.length&&peek().t==='NAME'&&toks[p+1]&&toks[p+1].t==='OP'&&['+=','-=','*=','/='].indexOf(toks[p+1].v)>=0){
+    var nm=next().v,op=next().v.charAt(0),e1=expr();endStmt();return {k:'aug',name:nm,op:op,e:e1,l:start}}
+   if(targets.length&&peek().t==='KW'&&false){}
+   var e=expr();
+   if(peek().t==='OP'&&peek().v==='='){throw new PErr('SyntaxError','cannot assign to expression here',peek().l,'Only a variable name can go on the left of =. Names cannot have spaces or symbols.')}
+   endStmt();
+   if(targets.length)return {k:'assign',names:targets,e:e,l:start};
+   return {k:'expr',e:e,l:start}}
+  function endStmt(){var t=peek();if(!t)return;if(t.t==='NL'){next();return}
+   if((t.t==='NAME'||t.t==='NUM'||t.t==='STR')&&toks[p-1]){throw new PErr('SyntaxError','invalid syntax',t.l,'Two things are stuck together. Is a comma or an operator (like +) missing? Or are there spaces inside a name?')}
+   bad()}
+  function expr(){return add()}
+  function add(){var l=mul();while(peek().t==='OP'&&(peek().v==='+'||peek().v==='-')){var o=next();l={k:'bin',op:o.v,a:l,b:mul(),l:o.l}}return l}
+  function mul(){var l=unary();while(peek().t==='OP'&&['*','/','//','%'].indexOf(peek().v)>=0){var o=next();l={k:'bin',op:o.v,a:l,b:unary(),l:o.l}}return l}
+  function unary(){var t=peek();if(t.t==='OP'&&(t.v==='-'||t.v==='+')){next();return {k:'neg',s:t.v,e:unary(),l:t.l}}return pw()}
+  function pw(){var b=atom();if(peek().t==='OP'&&peek().v==='**'){var o=next();return {k:'bin',op:'**',a:b,b:unary(),l:o.l}}return b}
+  function atom(){var t=next();
+   if(!t)bad();
+   if(t.t==='NUM')return {k:'lit',v:{t:t.v.f?'float':'int',v:t.v.v},l:t.l};
+   if(t.t==='STR'){var s=t.v;while(peek().t==='STR'){s+=next().v}return {k:'lit',v:{t:'str',v:s},l:t.l}}
+   if(t.t==='KW'){if(t.v==='True')return {k:'lit',v:{t:'bool',v:true},l:t.l};if(t.v==='False')return {k:'lit',v:{t:'bool',v:false},l:t.l};if(t.v==='None')return {k:'lit',v:{t:'NoneType',v:null},l:t.l};
+    throw new PErr('NotInLab','the word "'+t.v+'" is not used in this lab yet',t.l,'"'+t.v+'" is a reserved word with a special job.')}
+   if(t.t==='NAME'){
+    if(peek().t==='OP'&&peek().v==='('){next();var args=[];
+     if(!(peek().t==='OP'&&peek().v===')')){args.push(expr());while(peek().t==='OP'&&peek().v===','){next();if(peek().t==='OP'&&peek().v===')')break;args.push(expr())}}
+     if(!(peek().t==='OP'&&peek().v===')'))bad('invalid syntax. Perhaps you forgot a comma?','Inside the brackets, separate things with commas, like print("a", "b").',t.l);
+     next();return {k:'call',name:t.v,args:args,l:t.l}}
+    return {k:'name',n:t.v,l:t.l}}
+   if(t.t==='OP'&&t.v==='('){if(peek().t==='OP'&&peek().v===')'){throw new PErr('NotInLab','empty brackets',t.l,'Lists and tuples are not in this lab yet.')}var e=expr();if(!(peek().t==='OP'&&peek().v===')'))bad('invalid syntax','A ) bracket is missing or something is stuck inside.',t.l);next();return e}
+   if(t.t==='NL'||t.t===undefined)throw new PErr('SyntaxError','invalid syntax',t.l,'This line stops too early. Something is missing after the last symbol.');
+   throw new PErr('SyntaxError','invalid syntax',t.l,'Python does not understand this line. Check spelling, quotes, brackets and spaces.')}
+  while(p<toks.length){var s=stmt();if(s)prog.push(s)}
+  return prog}
+ /* ---- values + runtime ---- */
+ function fstr(x){if(!isFinite(x))return x>0?'inf':x<0?'-inf':'nan';
+  if(Number.isInteger(x)&&Math.abs(x)<1e16)return x.toFixed(1);
+  var a=Math.abs(x);if(a>=1e16||(a<1e-4&&x!==0)){var e=x.toExponential().replace(/e([+-])(\d)$/,'e$10$2');return e}
+  return String(x)}
+ function show(v){if(v.t==='str')return v.v;if(v.t==='int')return String(v.v);if(v.t==='float')return fstr(v.v);if(v.t==='bool')return v.v?'True':'False';if(v.t==='NoneType')return 'None';if(v.t==='type')return "<class '"+v.v+"'>";if(v.t==='builtin')return '<built-in function '+v.v+'>';return String(v.v)}
+ function num(v){return v.t==='bool'?(v.v?1:0):v.v}
+ function isNum(v){return v.t==='int'||v.t==='float'||v.t==='bool'}
+ function tn(v){return v.t==='type'?'type':v.t==='builtin'?'builtin_function_or_method':v.t}
+ function run(src,opt){
+  opt=opt||{};var out=[],env={},err=null,names=[];
+  var res={out:out,env:env,err:null,src:src};
+  try{
+   var prog=parse(tokenize(src));
+   var B={print:{t:'builtin',v:'print'},type:{t:'builtin',v:'type'}};
+   function look(n,l){if(Object.prototype.hasOwnProperty.call(env,n))return env[n];if(B[n])return B[n];
+    var near=null,best=3,pool=Object.keys(env).concat(['print','type']);pool.forEach(function(k){var d=lev(k.toLowerCase(),n.toLowerCase());if(d<best){best=d;near=k}});
+    var clue='Python has no box called "'+n+'" yet. Make it first, like '+n+' = 5.';
+    if(near)clue='Did you mean "'+near+'"? '+(near.toLowerCase()===n.toLowerCase()?'Big and small letters matter! ':'')+'Names must match exactly.';
+    throw new PErr('NameError',"name '"+n+"' is not defined",l,clue)}
+   function ev(e){
+    switch(e.k){
+     case 'lit':return e.v;
+     case 'name':return look(e.n,e.l);
+     case 'neg':{var v=ev(e.e);if(!isNum(v))throw new PErr('TypeError',"bad operand type for unary "+e.s+": '"+tn(v)+"'",e.l,'You can only put - in front of a number.');var r=num(v);return {t:v.t==='float'?'float':'int',v:e.s==='-'?-r:r}}
+     case 'call':{var f=look(e.name,e.l);var args=e.args.map(ev);
+      if(f.t!=='builtin')throw new PErr('TypeError',"'"+tn(f)+"' object is not callable",e.l,'"'+e.name+'" is a box now, so it cannot be used as a command. Never use print or type as a variable name!');
+      if(f.v==='print'){out.push(args.map(show).join(' '));if(out.length>300)throw new PErr('RuntimeError','too much output',e.l,'Too many lines were printed.');return {t:'NoneType',v:null}}
+      if(f.v==='type'){if(args.length!==1)throw new PErr('TypeError','type() takes 1 argument',e.l,'Put exactly one thing inside type( ).');var a=args[0];return {t:'type',v:a.t==='type'?'type':a.t==='builtin'?'builtin_function_or_method':a.t}}
+      break}
+     case 'bin':{var a=ev(e.a),b=ev(e.b),o=e.op;
+      if(o==='+'&&a.t==='str'&&b.t==='str')return {t:'str',v:a.v+b.v};
+      if(o==='*'&&a.t==='str'&&(b.t==='int'||b.t==='bool'))return {t:'str',v:num(b)>0?a.v.repeat(Math.min(num(b),500)):''};
+      if(o==='*'&&b.t==='str'&&(a.t==='int'||a.t==='bool'))return {t:'str',v:num(a)>0?b.v.repeat(Math.min(num(a),500)):''};
+      if(isNum(a)&&isNum(b)){var x=num(a),y=num(b),fl=(a.t==='float'||b.t==='float'),r;
+       if(o==='+')r=x+y;else if(o==='-')r=x-y;else if(o==='*')r=x*y;
+       else if(o==='/'){if(y===0)throw new PErr('ZeroDivisionError','division by zero',e.l,'You cannot divide by zero.');return {t:'float',v:x/y}}
+       else if(o==='//'){if(y===0)throw new PErr('ZeroDivisionError','integer division or modulo by zero',e.l,'You cannot divide by zero.');r=Math.floor(x/y)}
+       else if(o==='%'){if(y===0)throw new PErr('ZeroDivisionError','integer modulo by zero',e.l,'You cannot divide by zero.');r=x-y*Math.floor(x/y)}
+       else if(o==='**'){r=Math.pow(x,y);if(!fl&&y<0)fl=true}
+       return {t:fl?'float':'int',v:r}}
+      if(o==='+'&&a.t==='str')throw new PErr('TypeError','can only concatenate str (not "'+tn(b)+'") to str',e.l,'You cannot add text and a number. Put the number in quotes, or make both numbers.');
+      throw new PErr('TypeError',"unsupported operand type(s) for "+o+": '"+tn(a)+"' and '"+tn(b)+"'",e.l,'These two kinds of data do not mix with '+o+'. Check the types with type().')}
+    }
+    throw new PErr('TypeError','bad expression',e.l,'')}
+   prog.forEach(function(s){
+    if(s.k==='assign'){var v=ev(s.e);s.names.forEach(function(n){env[n]=v;if(names.indexOf(n)<0)names.push(n)})}
+    else if(s.k==='aug'){var cur=look(s.name,s.l);var fake={k:'bin',op:s.op,a:{k:'lit',v:cur},b:s.e,l:s.l};env[s.name]=ev(fake)}
+    else ev(s.e)})
+  }catch(e){if(e instanceof PErr){res.err={type:e.type,msg:e.msg,line:e.line,clue:e.clue}}else{res.err={type:'InternalError',msg:String(e),line:0,clue:''}}}
+  return res}
+ function fmtErr(e){return e.type==='NotInLab'?'Note (line '+e.line+'): '+e.msg:'Error on line '+e.line+'\n'+e.type+': '+e.msg}
+ return {run:run,show:show,fmtErr:fmtErr,PErr:PErr}
+})();
+if(typeof module!=='undefined')module.exports={PY:PY,PY_KW:PY_KW};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+function hl(src){const KW=new Set(PY_KW);return src.replace(/("""[\s\S]*?""")|(#.*)|("[^"\n]*"|'[^'\n]*')|\b([A-Za-z_]\w*)\b|(\b\d+(?:\.\d+)?\b)|(_{2,})|([\s\S])/g,
+ (m,d,c,s,w,n,u)=>d?`<span class="d">${esc(m)}</span>`:c?`<span class="c">${esc(m)}</span>`:s?`<span class="s">${esc(m)}</span>`:w?(KW.has(w)?`<span class="k">${w}</span>`:(w==='print'||w==='type')?`<span class="f">${w}</span>`:esc(w)):n?`<span class="n">${esc(m)}</span>`:u?`<span class="bl">${esc(m)}</span>`:esc(m));}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function go(id){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));
+ document.querySelectorAll('.main section').forEach(s=>s.hidden=s.id!==id);window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+
+/* ---------- sound ---------- */
+let AC=null,muted=false;
+function tone(f,d=.15,type='sine',delay=0,vol=.15){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;const t=AC.currentTime+delay;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={ok(){tone(660,.12,'triangle');tone(880,.18,'triangle',.1)},bad(){tone(160,.3,'sawtooth',0,.12)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',i*.13))},hit(){tone(300,.1,'square',0,.1);tone(500,.1,'square',.08,.1)}};
+
+/* ---------- STEPPER (tab 1) ---------- */
+const TC={int:'var(--int)',float:'var(--flt)',str:'var(--str)',bool:'var(--pur)'};
+function stepper(host,cfg){
+ const el=document.getElementById(host);let idx=-1;
+ el.innerHTML=`<div class="card"><div class="stp"><div><p class="lbl">Code</p><pre class="code" data-c></pre></div>
+ <div><p class="lbl">Variable boxes</p><div class="vars" data-v></div><p class="lbl" style="margin-top:10px">Output</p><div class="con" data-o></div></div></div>
+ <div class="note" data-n>👆 Press the green button to run the first line.</div>
+ <button class="btn" data-b>▶ Run next line</button><button class="btn alt" data-r>↺ Start again</button></div>`;
+ const C=el.querySelector('[data-c]'),V=el.querySelector('[data-v]'),O=el.querySelector('[data-o]'),N=el.querySelector('[data-n]'),B=el.querySelector('[data-b]'),R=el.querySelector('[data-r]');
+ function draw(changed=[]){
+  C.innerHTML=cfg.code.map((l,i)=>`<div class="ln ${i===idx+1?'next':''} ${i<=idx?'done':''}"><i>${i+1}</i><span>${hl(l)}</span></div>`).join('');
+  const st=idx>=0?cfg.steps[idx].vars:[];
+  V.innerHTML=st.length?st.map(([n,v,t])=>`<div class="vb ${changed.includes(n)?'pop':''}" style="--vc:${TC[t]}"><span class="nm">${esc(n)}</span><div class="vl">${esc(String(v))}</div><div class="ty">${t}</div></div>`).join(''):'<span style="color:var(--mut)">(no boxes yet)</span>';
+  let out='';for(let i=0;i<=idx;i++){const s=cfg.steps[i];if(s.out)out+=(s.err?'<span class="er">':'<span>')+esc(s.out)+'</span>\n'}
+  O.innerHTML=out;
+  N.innerHTML=idx>=0?md(cfg.steps[idx].note):'👆 Press the green button to run the first line.';
+  B.disabled=idx>=cfg.steps.length-1;
+ }
+ B.onclick=()=>{const prev=idx>=0?cfg.steps[idx].vars:[];idx++;const ch=cfg.steps[idx].vars.filter(([n,v])=>{const p=prev.find(q=>q[0]===n);return !p||p[1]!==v}).map(x=>x[0]);draw(ch);if(cfg.steps[idx].err)sfx.bad();else sfx.hit()};
+ R.onclick=()=>{idx=-1;draw()};draw();
+}
+/* ---------- LESSON 1.4.1 ---------- */
+const KWINFO={True:'the answer YES (a value)',False:'the answer NO (a value)',None:'means "nothing here"',if:'makes a decision',elif:'"else if", another decision',else:'"otherwise" in a decision',and:'both must be true',or:'one of them is true',not:'flips yes to no',is:'compares things',in:'checks if something is inside',for:'repeats things (like Scratch repeat)',while:'repeats while something is true (like forever)',break:'jump out of a repeat',continue:'skip to the next repeat',def:'makes your own command (like "make a block")',return:'gives an answer back from your command',lambda:'a tiny quick command',class:'makes a new kind of thing (blueprint)',import:'brings in extra tools',from:'picks tools to bring in',as:'gives a nickname',with:'takes care of a job and cleans up',pass:'does nothing (a placeholder)',del:'throws a box away',global:'a box everybody can see',nonlocal:'a box from outside',assert:'checks something is true',try:'try something risky',except:'catch an error',finally:'always do this at the end',raise:'make an error on purpose',yield:'hands out answers one by one',async:'does jobs at the same time',await:'waits for a job to finish'};
+document.querySelectorAll('.kw').forEach(b=>b.onclick=()=>{const w=b.textContent;$('#kwnote').innerHTML=`<code>${esc(w)}</code> ${KWINFO[w]?md(KWINFO[w]):''}. It is a <b>reserved word</b>, so it can <b>not</b> be a variable name!`;sfx.hit();$('#nm').value=w;nmCheck()});
+function nameCheck(n){
+ if(!n)return{c:'wa',h:'Type a name first 🙂',s:''};
+ if(/\s/.test(n))return{c:'no',h:'❌ NO: it has a space',s:`Use an underscore instead: <code>${esc(n.trim().replace(/\s+/g,'_'))}</code>`};
+ if(/^[0-9]/.test(n))return{c:'no',h:'❌ NO: it starts with a number',s:`A name can have numbers, but not at the start. Try <code>${esc(n.replace(/^[0-9]+/,'')||'x')+esc(n.match(/^[0-9]+/)[0])}</code>`};
+ if(/[^A-Za-z0-9_]/.test(n))return{c:'no',h:'❌ NO: it has a symbol',s:'Only letters, numbers and <code>_</code> are allowed.'};
+ if(PY_KW.indexOf(n)>=0)return{c:'no',h:`❌ NO: <code>${esc(n)}</code> is a RESERVED word`,s:`Python keeps it for itself. Try <code>my_${esc(n.toLowerCase())}</code> or <code>${esc(n.toLowerCase())}_1</code>.`};
+ if(n==='print'||n==='type')return{c:'wa',h:`⚠️ Allowed, but BAD idea: <code>${n}</code> is a command`,s:`It is not reserved, but if you use it as a name, the command stops working. Pick another name!`};
+ const low=n.toLowerCase(),kwlow=PY_KW.find(k=>k.toLowerCase()===low);
+ if(kwlow)return{c:'ok',h:`✅ YES, <code>${esc(n)}</code> is allowed`,s:`<code>${kwlow}</code> (with different big and small letters) is reserved, but <code>${esc(n)}</code> is a different word. Python is case-sensitive!`};
+ return{c:'ok',h:`✅ YES, <code>${esc(n)}</code> is a good name`,s:'Letters, numbers and _ only, and it is not a reserved word.'};}
+function nmCheck(){const r=nameCheck($('#nm').value.trim());const v=$('#nmv');v.className='verdict '+r.c;v.innerHTML=`${r.h}<small>${r.s}</small>`;if(r.c==='ok')sfx.ok();else if(r.c==='no')sfx.bad()}
+$('#nmb').onclick=nmCheck;$('#nm').onkeydown=e=>{if(e.key==='Enter')nmCheck()};
+$('#nmex').innerHTML=['for','For','true','True','my_pet','2cats','my score','print','class_1'].map(w=>`<button class="ch" style="border:0;cursor:pointer;background:var(--pur)">${esc(w)}</button>`).join('');
+$('#nmex').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#nm').value=b.textContent;nmCheck()});
+nmCheck();
+
+stepper('s-kw',{code:['Class = "Math"','print(Class)','class = "Art"'],steps:[
+ {vars:[['Class','Math','str']],note:'`Class` (big C) is NOT reserved, so it is a normal box.'},
+ {vars:[['Class','Math','str']],out:'Math',note:'It prints **Math**.'},
+ {vars:[['Class','Math','str']],out:'SyntaxError: invalid syntax',err:1,note:'💥 `class` (small c) is a **reserved word**. Python refuses to use it as a name!'}]});
+stepper('s-true',{code:['true = 5','print(true)','True = 5'],steps:[
+ {vars:[['true',5,'int']],note:'`true` (small t) is **not** reserved. It is a normal name, so the box is made.'},
+ {vars:[['true',5,'int']],out:'5',note:'It prints **5**.'},
+ {vars:[['true',5,'int']],out:'SyntaxError: cannot assign to True',err:1,note:'💥 `True` (big T) is **reserved**. It is the answer YES, not a box name.'}]});
+stepper('s-write',{code:['name = "Esse"','age = 6','print(name)','print(age)','print(name, age)','print(type(age))'],steps:[
+ {vars:[['name','Esse','str']],note:'Make a box `name` and put the text "Esse" in it.'},
+ {vars:[['name','Esse','str'],['age',6,'int']],note:'Make a box `age` and put 6 in it.'},
+ {vars:[['name','Esse','str'],['age',6,'int']],out:'Esse',note:'`print(name)` shows what is inside the box: **Esse**.'},
+ {vars:[['name','Esse','str'],['age',6,'int']],out:'6',note:'`print(age)` shows **6**.'},
+ {vars:[['name','Esse','str'],['age',6,'int']],out:'Esse 6',note:'You can print two things with a **comma**. Python adds a space.'},
+ {vars:[['name','Esse','str'],['age',6,'int']],out:"<class 'int'>",note:'`type(age)` asks the kind: a whole number, **int**.'}]});
+
+/* ---------- CODE LAB ---------- */
+const EX=[['👋 Hello','print("Hello Esse!")'],['📦 Boxes','pet = "cat"\nage = 6\nprint(pet, age)'],['🔢 Math','print(2 + 3)\nprint(10 / 4)\nprint("ha" * 3)'],['🕵️ type','x = 7.5\nprint(type(x))'],['💥 Reserved','for = 5'],['💥 Typo','Print("Hi")']];
+const MS=[
+ {t:'Say Hello',task:'Write **one line** that prints exactly: `Hello Esse`',start:'',chk:r=>r.out.join('\n')==='Hello Esse',hint:'Use `print`, brackets, and quotes around the words.'},
+ {t:'Make a box',task:'Make a box called `score` that holds **10**. Then print it.',start:'',chk:r=>r.env.score&&r.env.score.t==='int'&&r.env.score.v===10&&r.out.join('\n')==='10',hint:'Line 1: `score = 10`. Line 2: `print(score)`.'},
+ {t:'Detective',task:'Make `pet` hold the text `"cat"`. Then print its **type**.',start:'',chk:r=>r.env.pet&&r.env.pet.v==='cat'&&r.out.join('\n')==="<class 'str'>",hint:'`pet = "cat"` then `print(type(pet))`.'},
+ {t:'Newest wins',task:'Make `a = 30`, then change it to `a = 40`. Print `a`. Only the newest value should show.',start:'',chk:(r,s)=>/a\s*=\s*30/.test(s)&&r.out.join('\n')==='40',hint:'Write `a = 30`, then `a = 40`, then `print(a)`.'},
+ {t:'Fix the reserved word',task:'This code is broken because `class` is reserved. **Rename** the box so it prints `Math`.',start:'class = "Math"\nprint(class)',chk:r=>!r.err&&r.out.join('\n')==='Math',hint:'Use a new name like `my_class`, in BOTH lines.'},
+ {t:'Fix it again',task:'`if` is also reserved! Fix the code so it prints `3`.',start:'if = 3\nprint(if)',chk:r=>!r.err&&r.out.join('\n')==='3',hint:'Try `my_if = 3` and `print(my_if)`.'},
+ {t:'Math time',task:'Print the answer of **6 times 7** with a `*`.',start:'',chk:(r,s)=>r.out.join('\n')==='42'&&/\*/.test(s),hint:'`print(6 * 7)`.'},
+ {t:'Secret note',task:'The line below is hidden by `#`. Add a **new line** that prints `Hi`, and keep a `#` note.',start:'# print("Hi")',chk:(r,s)=>r.out.join('\n')==='Hi'&&/#/.test(s),hint:'Add `print("Hi")` on the next line.'},
+ {t:'Copy a box',task:'`a = 5`, then `b = a`, then `a = 10`. Print `b`. What shows?',start:'',chk:r=>r.env.a&&r.env.a.v===10&&r.env.b&&r.out.join('\n')==='5',hint:'Write the 3 lines, then `print(b)`. b kept a copy of 5.'},
+ {t:'👑 Boss: About me',task:'Make `name` = "Esse" and `age` = 6. Print both on **one line**: `Esse 6`.',start:'',chk:r=>r.env.name&&r.env.name.t==='str'&&r.env.age&&r.env.age.t==='int'&&r.out.join('\n')==='Esse 6',hint:'`print(name, age)` with a comma.'}
+];
+const LTC={int:'var(--int)',float:'var(--flt)',str:'var(--str)',bool:'var(--pur)',NoneType:'#888'};
+const mst=store.get('esse_l141_m',{});let mcur=0;
+function drawMS(){const d=MS.filter((_,i)=>mst[i]).length;$('#bdm').textContent=d+'/10';
+ $('#ms').innerHTML=MS.map((m,i)=>`<button class="${mst[i]?'done':''} ${i===mcur?'cur':''}" data-i="${i}" title="${esc(m.t)}">${mst[i]?'✓':i+1}</button>`).join('');
+ $('#ms').querySelectorAll('button').forEach(b=>b.onclick=()=>{mcur=+b.dataset.i;loadM()});}
+function loadM(){const m=MS[mcur];drawMS();$('#mc').innerHTML=`<h3>🎯 Mission ${mcur+1}: ${esc(m.t)} ${mst[mcur]?'✅':''}</h3><div>${md(m.task)}</div><div style="margin-top:6px;color:var(--mut)">💡 <button class="btn alt" id="hbtn" style="margin:0;padding:2px 12px;font-size:15px">Show a hint</button><span id="hshow"></span></div>`;
+ $('#hbtn').onclick=()=>{$('#hshow').innerHTML=' '+md(m.hint);$('#hbtn').hidden=true};
+ $('#ed').value=m.start;$('#mfb').className='fb';$('#mfb').innerHTML='';$('#out').textContent='(press Run)';$('#erc').innerHTML='';$('#vb').innerHTML='<span style="color:var(--mut)">(no boxes yet)</span>'}
+function runLab(){const src=$('#ed').value,r=PY.run(src);
+ $('#out').innerHTML=r.out.length?r.out.map(esc).join('\n'):(r.err?'':'<span style="color:#7E8FB8">(nothing was printed)</span>');
+ const names=Object.keys(r.env);
+ $('#vb').innerHTML=names.length?names.map(n=>{const v=r.env[n];return `<div class="vb pop" style="--vc:${LTC[v.t]||'#888'}"><span class="nm">${esc(n)}</span><div class="vl">${esc(PY.show(v))}</div><div class="ty">${v.t}</div></div>`}).join(''):'<span style="color:var(--mut)">(no boxes yet)</span>';
+ const e=r.err;
+ $('#erc').innerHTML=e?`<div class="erc ${e.type==='NotInLab'?'info':''}"><b>${e.type==='NotInLab'?'ℹ️ Not in this lab yet':'🐛 '+esc(e.type)+' on line '+e.line}</b><br><code>${esc(e.msg)}</code><br>💡 ${md(e.clue||'')}</div>`:'';
+ if(e)sfx.bad();else sfx.hit();
+ const m=MS[mcur],fb=$('#mfb');
+ let ok=false;try{ok=!e&&m.chk(r,src)}catch(x){}
+ if(ok){if(!mst[mcur]){mst[mcur]=1;store.set('esse_l141_m',mst);sfx.win()}fb.className='fb ok';
+  const all=MS.every((_,i)=>mst[i]);
+  fb.innerHTML=`🎉 Mission complete!${all?' <b>You finished all 10 missions! 🏆</b>':''}<small>${mcur<MS.length-1?'<button class="btn" id="mn" style="--c:#14B8A6;margin:6px 0 0">Next mission ➜</button>':'Now try the 30 Questions!'}</small>`;
+  const mn=$('#mn');if(mn)mn.onclick=()=>{mcur++;loadM()};drawMS()}
+ else if(!e&&src.trim()){fb.className='fb no';fb.innerHTML='Your code ran, but it is not the mission answer yet 🤔<small>Read the mission again. Check spelling, quotes and the exact words.</small>'}
+ else fb.className='fb'}
+$('#run').onclick=runLab;$('#clr').onclick=()=>{$('#ed').value='';$('#ed').focus()};
+$('#ed').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();runLab()}};
+$('#ex').innerHTML=EX.map((x,i)=>`<button data-i="${i}">${esc(x[0])}</button>`).join('');
+$('#ex').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#ed').value=EX[+b.dataset.i][1];runLab()});
+loadM();
+
+/* ---------- 30 QUESTIONS ---------- */
+const Q=(lv,k,code,q,o,a,h,e)=>({lv,k,code,q,o,a,h,e});
+const TFO=['True ✅','False ❌'];
+const QS=[
+/* LEVEL 1 */
+Q(1,'mc','','Which of these is a **reserved** word?',['for','fun','pet','score'],0,'Reserved words are the special ones, like the repeat word.','`for` is reserved. It is used to repeat things.'),
+Q(1,'tf','','`score` is a reserved word.',TFO,1,'`score` is just a name you can choose.','`score` is a normal name. Not reserved.'),
+Q(1,'mc','','Which line **shows** the word Hello?',['print("Hello")','Print("Hello")','print "Hello"','print(Hello)'],0,'Small p, brackets, and quotes around the words.','`print("Hello")` is perfect.'),
+Q(1,'tf','class = 5\nprint(class)','This code works fine.',TFO,1,'`class` is a reserved word.','You cannot use a reserved word as a box name. Python shows a SyntaxError.'),
+Q(1,'mc','','Why can\'t `if` be a variable name?',['It is a reserved word','It is too short','It has a number','It is a capital letter'],0,'Python keeps special words for itself.','`if` is reserved, so Python keeps it for its own job.'),
+Q(1,'in','____("Hi Esse")','Type the command name that shows things on the screen.',null,'print','It starts with p and has 5 letters.','`print` shows things on the screen.'),
+Q(1,'mc','x = 5\nprint(x)','What does Python print?',['5','x','"5"','Error'],0,'print shows what is INSIDE the box.','The box x holds 5, so it prints **5**.'),
+Q(1,'tf','','`True` and `true` are the same thing.',TFO,1,'Big and small letters matter!','`True` (big T) is reserved. `true` is just a normal name.'),
+Q(1,'mc','','Which is a **legal** variable name?',['my_pet','my pet','2pets','my-pet'],0,'No spaces, no dashes, no number first.','Letters and `_` are fine: **my_pet**.'),
+Q(1,'in','__ this is a note\nprint("Hi")','Type the ONE symbol that starts a one-line comment.',null,'#','It is the hashtag key.','**#** starts a comment. Python skips that line.'),
+/* LEVEL 2 */
+Q(2,'mc','','Which of these is **NOT** a reserved word?',['None','while','print','import'],2,'One of them is a command, not a reserved word.','`print` is a command name. It is not reserved (but do not use it as a name!).'),
+Q(2,'mc','Class = "Math"\nprint(Class)','What does Python print?',['Math','SyntaxError','Class','class'],0,'`Class` with a big C is not the reserved `class`.','Big C makes it a different word, so it is a normal box. It prints **Math**.'),
+Q(2,'tf','true = 5\nprint(true)','This code prints 5.',TFO,0,'Only `True` with a big T is reserved.','`true` is a normal name, so it prints **5**.'),
+Q(2,'mc','for = 5','Python says SyntaxError. Which line is the best fix?',['for_fun = 5','for! = 5','4for = 5','for fun = 5'],0,'Add a word, with an underscore.','`for_fun = 5` is a legal name.'),
+Q(2,'in','pet = "dog"\nprint(____(pet))','Fill the blank so Python tells us the **kind** of data in `pet`.',null,'type','The detective function.','`type(pet)` tells the kind: str.'),
+Q(2,'mc','a = 4\nb = a\na = 9\nprint(b)','What does Python print?',['4','9','13','Error'],0,'b made a copy of 4 before a changed.','b kept its copy: **4**.'),
+Q(2,'tf','','`print` is a reserved word.',TFO,1,'It is a command, but not on the reserved list.','`print` is a command name. It is not reserved, but you should not use it as a variable name.'),
+Q(2,'mc','x = 3\nx = x + 2\nprint(x)','What does Python print?',['5','3','2','32'],0,'Old x is 3. Add 2.','3 + 2 = **5**.'),
+Q(2,'in','','Write the line that makes a variable `coins` hold the number 25.',null,'coins = 25','Name, then =, then the value.','`coins = 25` puts 25 in the box named coins.'),
+Q(2,'mc','','Which of these are **special values** that are also reserved?',['True, False, None','true, false, none','yes, no, maybe','1, 2, 3'],0,'They start with a BIG letter (None too).','`True`, `False` and `None` are reserved values.'),
+/* LEVEL 3 */
+Q(3,'mc','','Which group has **only** reserved words?',['if, for, while','if, fun, while','for, print, type','True, true, False'],0,'Check every word. One wrong word spoils the group.','`if`, `for` and `while` are all reserved.'),
+Q(3,'mc','print = 5\nprint("Hi")','What happens?',['An error: print is now a number box, not a command','It prints Hi','It prints 5','SyntaxError on line 1'],0,'`print` is not reserved, so line 1 works. But what is `print` now?','Line 1 works, but now `print` holds 5. Line 2 tries to use 5 as a command, so Python complains. Never use print as a name!'),
+Q(3,'in','score = 5\nprint(Score)','Python shows an error! Type the corrected `print` line.',null,'print(score)','Names must match letter by letter, big and small!','`print(score)` matches the box name exactly.'),
+Q(3,'mc','a = 2\nb = a\nb = b * 5\na = a + b\nprint(a, b)','What does Python print?',['12 10','7 10','12 2','2 10'],0,'Write the boxes after every line!','b = 10, then a = 2 + 10 = 12: **12 10**.'),
+Q(3,'tf','else = 1','This line gives a SyntaxError.',TFO,0,'`else` is a reserved word.','`else` is reserved, so it cannot be a name.'),
+Q(3,'mc','','Which of these **can** be a variable name?',['None1','None','True','False'],0,'One has extra characters. It is not exactly a reserved word.','`None1` is a different word from `None`. It is legal.'),
+Q(3,'in','x = 10\nx = "ten"\nprint(type(x))','What kind does Python show? Type one word: int, float or str.',null,'str','What is the LAST thing put in x?','The last value is text: **str**.'),
+Q(3,'mc','# print("A")\nprint("B")\n"""print("C")"""','What does Python print?',['B','A','C','B C'],0,'A # line and a """ note are both skipped.','Only the real line runs: **B**.'),
+Q(3,'mc','','Which line is **broken**?',['print("Hi)','print("Hi")',"print('Hi')",'print("Hi", "Esse")'],0,'Look at the quotes.','`print("Hi)` is missing the closing quote.'),
+Q(3,'in','','Write the full line that prints the word Esse.',null,'print("Esse")','print, brackets, and quotes around Esse.','`print("Esse")` shows Esse. Quotes mean it is text.')
+];
+
+const LV=[{n:1,t:'Warm-up',i:'🌱',c:'#2FB36B'},{n:2,t:'Thinker',i:'🧠',c:'#3D8BFD'},{n:3,t:'Brain Boss',i:'🔥',c:'#F25C5C'}];
+const st=store.get('esse_l141_q',{});QS.forEach((q,i)=>q.id=i);
+let cur=0,orders={};
+const levelOf=lv=>QS.filter(q=>q.lv===lv);
+function norm(s){return s.replace(/\s+/g,'').replace(/'/g,'"')}
+function renderQ(){
+ const q=QS[cur],c=LV[q.lv-1],S=st[q.id]||{};
+ const stars=QS.filter(x=>st[x.id]&&st[x.id].star).length,solved=QS.filter(x=>st[x.id]&&st[x.id].done).length;
+ $('#qscore').textContent=`⭐ Stars: ${stars} / 30   •   ✅ Solved: ${solved} / 30`;$('#bdq').textContent=solved+'/30';
+ $('#qlv').innerHTML=LV.map(l=>{const L=levelOf(l.n),d=L.filter(x=>st[x.id]&&st[x.id].done).length;return `<button role="tab" data-l="${l.n}" aria-selected="${l.n===q.lv}" style="--c:${l.c}"><b>${l.i} Level ${l.n}</b>${l.t}<br>${d}/10</button>`}).join('');
+ $('#qlv').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=levelOf(+b.dataset.l)[0].id;renderQ()});
+ $('#qdots').innerHTML=levelOf(q.lv).map((x,i)=>{const s=st[x.id]||{};return `<button class="${s.done?(s.star?'star':'done'):''} ${x.id===cur?'cur':''}" style="--c:${c.c}" data-i="${x.id}">${i+1}</button>`}).join('');
+ $('#qdots').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;renderQ()});
+ const card=$('#qcard');card.style.setProperty('--c',c.c);
+ const kind=q.k==='mc'?'Pick one':q.k==='tf'?'True or False':'Type your answer';
+ let h=`<span class="kind">${c.i} Level ${q.lv} • Question ${q.id-levelOf(q.lv)[0].id+1} • ${kind}</span>`;
+ if(q.code)h+=`<pre class="code">${hl(q.code)}</pre>`;
+ h+=`<div class="qt">${md(q.q)}</div>`;
+ if(q.k==='in')h+=`<div class="inp"><input id="qin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here..." ${S.done?'disabled':''}><button class="btn" id="qchk" style="--c:${c.c};margin:0" ${S.done?'disabled':''}>Check ✔</button></div>`;
+ else h+=`<div class="opts" id="qo"></div>`;
+ h+=`<div class="fb" id="qfb"></div><div id="qnav"></div>`;card.innerHTML=h;
+ const fb=$('#qfb');
+ const showOk=()=>{fb.className='fb ok';fb.innerHTML=`🎉 ${S.star?'Perfect, first try! ⭐':'Correct!'}<small>${md(q.e)}</small>`;
+  const last=QS.every(x=>st[x.id]&&st[x.id].done);const nx=cur<QS.length-1;
+  $('#qnav').innerHTML=nx?`<button class="btn" style="--c:${c.c}" id="qnx">Next question ➜</button>`:'';
+  if(nx)$('#qnx').onclick=()=>{cur++;renderQ()};
+  $('#qwin').hidden=!last};
+ const wrong=()=>{(st[q.id]=st[q.id]||{}).tries=((st[q.id]||{}).tries||0)+1;store.set('esse_l141_q',st);fb.className='fb no';fb.innerHTML=`Not yet, try again! 💪<small>Hint: ${md(q.h)}</small>`;sfx.bad()};
+ const right=()=>{const s=st[q.id]=st[q.id]||{};s.star=!(s.tries>0);s.done=true;store.set('esse_l141_q',st);sfx.ok();S.done=true;S.star=s.star;renderQ()};
+ if(q.k==='in'){
+  const inp=$('#qin'),go_=()=>{if(!inp.value.trim())return;[].concat(q.a).some(a=>norm(a)===norm(inp.value))?right():([].concat(q.a).some(a=>norm(a).toLowerCase()===norm(inp.value).toLowerCase())?(wrong(),$('#qfb').innerHTML+='<small>Almost! Check your BIG and small letters 🔠</small>'):wrong())};
+  $('#qchk')&&($('#qchk').onclick=go_);inp.onkeydown=e=>{if(e.key==='Enter')go_()};
+  if(S.done){inp.value=[].concat(q.a)[0]}else setTimeout(()=>inp.focus({preventScroll:true}),50);
+ }else{
+  const ord=orders[q.id]||(orders[q.id]=q.k==='tf'?[0,1]:shuffle([0,1,2,3]));
+  ord.forEach((oi,pos)=>{const b=document.createElement('button');b.className='opt'+(q.k==='tf'?' tf':'');
+   b.innerHTML=(q.k==='tf'?'':`<span class="ab">${'ABCD'[pos]}</span>`)+'<span class="ot"></span>';b.lastChild.textContent=q.o[oi];
+   if(S.done){b.disabled=true;if(oi===q.a)b.classList.add('good')}
+   b.onclick=()=>{if(oi===q.a){b.classList.add('good');right()}else{b.classList.add('bad');b.disabled=true;wrong()}};$('#qo').appendChild(b)});
+ }
+ if(S.done)showOk();else $('#qwin').hidden=!QS.every(x=>st[x.id]&&st[x.id].done);
+}
+renderQ();
+
+/* ---------- GAME (15 stages: pick answers + type code) ---------- */
+sfx.over=()=>{[420,350,280,190].forEach((f,i)=>tone(f,.32,'sawtooth',i*.22,.14))};
+sfx.tick=()=>tone(950,.05,'square',0,.06);
+const GQ=(c,q,o,h,e)=>({k:'mc',c,q,o,h,e});                       // o[0] is the correct answer (shuffled on screen)
+const GI=(c,q,a,h,e,ph)=>({k:'in',c,q,a:Array.isArray(a)?a:[a],h,e,ph}); // typed answer
+const WORLDS=[
+ {name:'Gate Town',icon:'🚪',cloud:'☁️',foes:[['🐛','Bug Larva'],['🐌','Slow Snail']],boss:['🐻','Bug Bear'],deco:['🌲','🌳','🍄','🌼'],
+  qs:[GQ('','Which of these is a **reserved** word?',['while','wheel','score','pet'],'Python keeps some special words for itself, like the repeat word.','`while` is reserved. It repeats things.'),
+      GQ('','Which of these **can** be a variable name?',['my_class','class','for','if'],'Three of them are reserved words. Add a word to fix one!','`my_class` is allowed. `class`, `for` and `if` are reserved.'),
+      GI('','Type the reserved word that means **YES** (a value). Careful with the big letter!','True','It starts with a BIG T.','`True` is reserved. It means yes.','one word')]},
+ {name:'Crystal Cave',icon:'💎',cloud:'✨',foes:[['🦇','Code Bat'],['🕷️','Typo Spider']],boss:['🐍','Snake King'],deco:['💎','🔮','🪨','✨'],
+  qs:[GQ('for = 5','Python shows a SyntaxError. Why?',['for is a reserved word','5 is too small','= is not allowed','for has 3 letters'],'Look at the name on the left.','`for` is reserved, so it cannot be a box name.'),
+      GI('for = 5','Fix it! Type the line using the legal name `for_fun`.','for_fun = 5','Name, =, value. Use an underscore.','`for_fun = 5` is a legal name.','type the full line'),
+      GQ('Class = "Math"\nprint(Class)','What does it print?',['Math','SyntaxError','Class','class'],'Big C is different from small c.','`Class` is not reserved, so it prints **Math**.')]},
+ {name:'Lava Volcano',icon:'🌋',cloud:'🔥',foes:[['🔥','Fire Sprite'],['👹','Logic Ogre']],boss:['🦖','Lava Rex'],deco:['🌋','🔥','🪨','💥'],
+  qs:[GQ('x = 3\nx = x + 2\nprint(x)','What does it print?',['5','3','2','32'],'Old x is 3. Add 2.','3 + 2 = **5**.'),
+      GI('a = 20\n____(a)','Python must SHOW what is in `a`. Type the missing command name.','print','It is the command that shows things on the screen.','`print()` shows things on the screen.','command name'),
+      GQ('a = 4\nb = a\na = 9\nprint(b)','What does it print?',['4','9','13','Error'],'b copied a before a changed.','b kept its copy: **4**.')]},
+ {name:'Sky Castle',icon:'🏰',cloud:'☁️',foes:[['👻','Ghost Glitch'],['🤖','Robo Bug']],boss:['🐉','Dragon of Bugs'],deco:['🏰','☁️','⭐','🌈'],
+  qs:[GI('','Write the line that makes a variable `pet` hold the text cat.','pet = "cat"','Name, =, then "cat" in quotes.','`pet = "cat"` puts the text cat in the box pet.','type the full line'),
+      GQ('','Which line is **broken**?',['print "Hi"','print("Hi")',"print('Hi')",'print("Hi", "Esse")'],'Check the brackets.','`print "Hi"` has no brackets. It must be `print("Hi")`.'),
+      GI('n = 2.0\nprint(____(n))','Fill the blank so Python tells us the KIND of data inside `n`.','type','The detective command! 4 letters.','`type(n)` tells the kind of data: float.','command name')]},
+ {name:'Space Station',icon:'🚀',cloud:'⭐',foes:[['🛸','Alien Drone'],['👽','Glitch Alien']],boss:['🤖','Mega Bug Bot'],deco:['🪐','🛰️','⭐','🌙'],
+  qs:[GQ('# print("A")\nprint("B")','What does it print?',['B','A','A B','Error'],'The # line is a note. Python skips it.','Only the real line runs: **B**.'),
+      GI('a = 1  __ this is a note','Type the ONE symbol that starts a comment.','#','It is the hashtag key.','**#** starts a comment. Python skips it.','one symbol'),
+      GI('a = 2\nb = a\nb = b * 5\na = a + b\nprint(a, b)','What does it print? Type the two numbers with a space.','12 10','Do b first: 2 × 5. Then a + b.','b = 10, then a = 2 + 10 = 12: **12 10**.','two numbers')]}
+];
+
+const PRAISE=['Boom! 💥','Awesome!','Python wizard! 🧙','Nailed it!','Brain power! 🧠','Superstar! 🌟'];
+const TOTAL=15,MAXH=3;
+const g={s:0,hearts:MAXH,score:0,combo:0,mist:0,locked:false,stars:[],tm:null,t0:0,limit:20,lastSec:99};
+const gm=$('#gm'),ov=$('#ov');
+const best=()=>store.get('esse_l141_best',0);
+const W_=()=>WORLDS[g.s/3|0],IN=()=>g.s%3;
+const lim=q=>{const n=q.c?q.c.split('\n').length:1;return (n>=5?35:n>=3?25:20)+(q.k==='in'?15:0)};
+const setBest=()=>{const b=$('#bdg');if(b)b.textContent='🏆 '+best()};
+function hud(){const w=W_();$('#hWorld').textContent=`${w.icon} Stage ${g.s+1}/${TOTAL} · ${w.name}`;
+ $('#hHearts').textContent='❤️'.repeat(g.hearts)+'🖤'.repeat(MAXH-g.hearts);$('#hScore').textContent=g.score;
+ $('#hCombo').textContent=g.combo>1?`🔥 x${g.combo}`:'🔥 combo';
+ $('#pg').innerHTML=Array.from({length:TOTAL},(_,i)=>`<i class="${i%3===2?'boss':''} ${i<g.s?'on':''} ${i===g.s?'cur':''}"></i>`).join('');}
+$('#mute').onclick=e=>{muted=!muted;e.target.textContent=muted?'🔇':'🔊'};
+function panel(h){ov.style.display='grid';ov.innerHTML=`<div class="panel">${h}</div>`}
+function closePanel(){ov.style.display='none';ov.innerHTML=''}
+function stopTimer(){clearInterval(g.tm);g.tm=null}
+function newGame(){stopTimer();g.s=0;g.hearts=MAXH;g.score=0;g.combo=0;g.mist=0;g.stars=[];g.locked=false;startWorld(0)}
+function startScreen(){stopTimer();gm.className='gm';g.s=0;g.hearts=MAXH;g.score=0;g.combo=0;g.stars=[];hud();setBest();
+ panel(`<div class="big">🦸</div><h2>Keyword Quest</h2>
+ <p>Hi <b>Esse</b>! <b>15 stages</b>, 5 worlds and 5 big bosses 🐛👑</p>
+ <p>👀 Some stages: <b>pick</b> the right answer.<br>⌨️ Some stages: <b>type the code</b> yourself!<br>(Be careful: big and small letters matter!)</p>
+ <p>⏱ Every stage has a countdown.<br><b>Time's up = GAME OVER</b>, start again from Stage 1!<br>❤️ You also have 3 hearts. A wrong answer costs 1.</p>
+ <p>🏆 Best score: <b>${best()}</b></p><button class="gnext" id="go">Start Quest ▶</button>`);
+ $('#go').onclick=()=>{tone(440,.1);newGame()}}
+function scene(w){gm.className='gm w'+w;const ar=$('#arena');ar.querySelectorAll('.cloud,.deco').forEach(x=>x.remove());
+ const W=WORLDS[w];
+ for(let i=0;i<3;i++){const c=document.createElement('span');c.className='cloud';c.textContent=W.cloud;c.style.top=(10+i*28)+'px';c.style.animationDuration=(24+i*9)+'s';c.style.animationDelay=(-i*8)+'s';ar.insertBefore(c,ar.firstChild)}
+ for(let i=0;i<7;i++){const d=document.createElement('span');d.className='deco';d.textContent=W.deco[i%W.deco.length];d.style.left=(i*14+Math.random()*6)+'%';d.style.fontSize=(34+Math.random()*30)+'px';d.style.bottom=(40+Math.random()*10)+'px';ar.insertBefore(d,$('#hero'))}}
+function startWorld(w){stopTimer();g.mist=0;scene(w);hud();
+ panel(`<div class="big">${WORLDS[w].icon}</div><h2>World ${w+1} of 5</h2><p style="font-size:24px"><b>${WORLDS[w].name}</b></p><p>Beat 2 small bugs, then the boss <b>${WORLDS[w].boss[0]} ${WORLDS[w].boss[1]}</b>!</p><button class="gnext" id="go">Let's go! ⚔️</button>`);
+ $('#go').onclick=()=>{closePanel();loadQ()}}
+function foeInfo(){const W=W_(),i=IN();return i<2?{e:W.foes[i][0],n:W.foes[i][1],boss:0}:{e:W.boss[0],n:W.boss[1],boss:1}}
+const nn=s=>s.replace(/[\s,]+/g,'').replace(/'/g,'"');
+function loadQ(){const q=W_().qs[IN()],f=foeInfo();g.q=q;g.locked=false;hud();
+ const fw=$('#foew');fw.className='foew'+(f.boss?' boss':'');void fw.offsetWidth;fw.classList.add('enter');
+ $('#foe').textContent=f.e;$('#foeName').textContent=(f.boss?'👑 ':'')+f.n;$('#hpbar').style.width='100%';
+ $('#gCode').style.display=q.c?'block':'none';$('#gCode').innerHTML=hl(q.c);
+ $('#gQ').innerHTML=`<span class="gk ${q.k}">${q.k==='in'?'⌨️ TYPE THE CODE':'👀 PICK THE ANSWER'}</span>`+md(q.q);
+ $('#gFb').innerHTML='';$('#gNext').hidden=true;
+ const box=$('#gOpts');box.innerHTML='';box.classList.toggle('typing',q.k==='in');
+ if(q.k==='in'){
+  box.innerHTML=`<div class="ginp"><span class="pr">&gt;&gt;&gt;</span><input id="gin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(q.ph||'type here...')}"><button class="gcast" id="gcast">Cast ⚡</button></div>`;
+  const inp=$('#gin');
+  const sub=()=>{if(g.locked)return;const v=inp.value;if(!v.trim())return;
+   const exact=q.a.some(a=>nn(a)===nn(v)),loose=!exact&&q.a.some(a=>nn(a).toLowerCase()===nn(v).toLowerCase());
+   if(exact){inp.disabled=true;inp.classList.add('good');$('#gcast').disabled=true;hit()}
+   else{inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');miss(loose?'Almost! Check your BIG and small letters. Python is case-sensitive! 🔠':q.h);inp.select()}};
+  $('#gcast').onclick=sub;inp.onkeydown=e=>{if(e.key==='Enter')sub()};setTimeout(()=>inp.focus({preventScroll:true}),450);
+ }else{
+  shuffle(q.o.map((t,i)=>({t,ok:i===0}))).forEach((o,pos)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="ab">${'ABCD'[pos]}</span><span class="ot"></span>`;b.lastChild.textContent=o.t;
+   b.onclick=()=>{if(g.locked)return;if(o.ok){b.classList.add('good');hit()}else{b.classList.add('bad');b.disabled=true;miss(g.q.h)}};box.appendChild(b)});
+ }
+ startTimer(q)}
+function startTimer(q){stopTimer();g.limit=lim(q);g.t0=performance.now();g.lastSec=99;const bar=$('#tbar'),lb=$('#tlbl'),tm=$('.tmr');tm.classList.remove('low');
+ const tick=()=>{const left=g.limit-(performance.now()-g.t0)/1000;
+  if(left<=0){bar.style.width='0%';lb.textContent='⏱ 0s';if(!g.locked)over('time');return}
+  bar.style.width=(left/g.limit*100)+'%';const sec=Math.ceil(left);lb.textContent='⏱ '+sec+'s';
+  tm.classList.toggle('low',left<=5);if(left<=5&&sec!==g.lastSec){g.lastSec=sec;sfx.tick()}};
+ tick();g.tm=setInterval(tick,100)}
+function fly(from,to,ch,dur=450){const ar=$('#arena'),a=ar.getBoundingClientRect(),f=from.getBoundingClientRect(),t=to.getBoundingClientRect();
+ const s=document.createElement('span');s.className='fx';s.textContent=ch;s.style.left=(f.left-a.left+f.width/2-20)+'px';s.style.top=(f.top-a.top+f.height/3)+'px';ar.appendChild(s);
+ const dx=t.left-f.left;s.animate([{transform:'translateX(0) scale(.6) rotate(0)'},{transform:`translateX(${dx}px) scale(1.4) rotate(360deg)`}],{duration:dur,easing:'ease-in'}).onfinish=()=>s.remove()}
+function confetti(n=40){const em=['🎉','⭐','✨','🎊','💎','🪙'];for(let i=0;i<n;i++){const c=document.createElement('span');c.className='conf';c.textContent=em[i%em.length];c.style.left=Math.random()*100+'%';gm.appendChild(c);
+ c.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${gm.offsetHeight+60}px) rotate(${Math.random()*720}deg)`,opacity:.9}],{duration:1600+Math.random()*1600,delay:Math.random()*500,easing:'ease-in'}).onfinish=()=>c.remove()}}
+function miss(hint){g.hearts--;g.combo=0;g.mist++;sfx.bad();hud();
+ const h=$('#hero');h.classList.remove('hurt');void h.offsetWidth;h.classList.add('hurt');fly($('#foe'),h,'💢',350);
+ if(g.hearts<=0){over('hearts');return}
+ $('#gFb').innerHTML=`❌ Oops! Think again.<small>💡 ${md(hint)}</small>`}
+function hit(){if(g.locked)return;g.locked=true;stopTimer();document.querySelectorAll('#gOpts .opt').forEach(b=>b.disabled=true);
+ const left=Math.max(0,g.limit-(performance.now()-g.t0)/1000);
+ const bonus=Math.round(50*left/g.limit);g.combo++;const cb=Math.min(50,(g.combo-1)*10);const typed=g.q.k==='in'?30:0;const gain=100+bonus+cb+typed;g.score+=gain;
+ sfx.ok();const h=$('#hero');h.classList.remove('lunge');void h.offsetWidth;h.classList.add('lunge');fly(h,$('#foe'),'✨');
+ setTimeout(()=>{sfx.hit();const fw=$('#foew');$('#hpbar').style.width='0%';fw.classList.remove('hit');void fw.offsetWidth;fw.classList.add('hit');
+  setTimeout(()=>{fw.classList.remove('hit');fw.classList.add('die')},350);hud()},430);
+ $('#gFb').innerHTML=`✅ ${PRAISE[Math.random()*PRAISE.length|0]} <b>+${gain}</b> <small>⚡ speed +${bonus}${cb?'  🔥 combo +'+cb:''}${typed?'  ⌨️ typing +30':''}<br>${md(g.q.e)}</small>`;
+ const nb=$('#gNext');nb.hidden=false;nb.textContent=IN()===2?'Defeat the boss! 💥':'Next ▶';nb.onclick=next;setTimeout(()=>nb.focus({preventScroll:true}),500)}
+function next(){$('#gNext').hidden=true;if(IN()<2){g.s++;loadQ()}else worldDone()}
+function worldDone(){const s=g.mist===0?3:g.mist<=1?2:1;g.stars.push(s);sfx.win();confetti();const bonus=g.hearts<MAXH;if(bonus)g.hearts++;hud();
+ const last=g.s===TOTAL-1;
+ panel(`<div class="big">🎁</div><h2>${W_().boss[1]} defeated!</h2><div class="starrow">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div><p>${s===3?'PERFECT world, zero mistakes!':s===2?'Great job!':'You made it! Practice makes perfect.'}</p><p>${bonus?'Treasure chest: <b>+1 ❤️</b>':'Hearts are full!'}</p><button class="gnext" id="go">${last?'See my results 🏆':'Next world ➜'}</button>`);
+ $('#go').onclick=()=>{if(last)finish();else{g.s++;startWorld(g.s/3|0)}}}
+function over(kind){g.locked=true;stopTimer();sfx.over();gm.classList.remove('shake');void gm.offsetWidth;gm.classList.add('shake');
+ const t=kind==='time';
+ panel(`<div class="big">${t?'⏰':'😵'}</div><h2 style="color:#ff8a8a">${t?"TIME'S UP!":'GAME OVER!'}</h2>
+ <p style="font-size:22px">${t?'The bug ate your answer! 🐛':'The bugs got all your hearts! 💔'}</p>
+ <p>You reached <b>Stage ${g.s+1} of ${TOTAL}</b> with <b>${g.score}</b> points.</p><p>Don't worry, every great coder gets bugs. Let's start again from Stage 1!</p>
+ <button class="gnext" id="go">Start again 🔁</button>`);
+ $('#go').onclick=()=>{tone(440,.1);newGame()}}
+function finish(){confetti(80);const max=3000+6*30,pc=g.score/max,rank=pc>=.8?['Python Legend','🏆']:pc>=.6?['Code Master','🥇']:pc>=.4?['Python Hero','🦸']:['Bug Hunter','🔎'];
+ const nb=g.score>best();if(nb)store.set('esse_l141_best',g.score);setBest();const tot=g.stars.reduce((a,b)=>a+b,0);
+ panel(`<div class="big">${rank[1]}</div><h2>${rank[0]}!</h2><p style="font-size:26px">Score: <b>${g.score}</b> ${nb?'🎉 New best!':''}</p><div class="starrow" style="font-size:32px">⭐ ${tot} / 15</div><p>You beat all 15 stages and 5 bosses, Esse! Amazing logic thinking! 🧠</p><button class="gnext" id="go">Play again 🔁</button>`);
+ $('#go').onclick=startScreen}
+startScreen();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

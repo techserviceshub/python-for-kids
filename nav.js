@@ -10,6 +10,7 @@
     { n: '1.3',   f: '1.3-python-data-types-for-kids.html',        t: 'Data Types for Kids',        i: '🔢' },
     { n: '1.3.1', f: '1.3.1-data-types-lesson-2.html',             t: 'Data Types: Lesson 2',       i: '💻' },
     { n: '1.4',   f: '1.4-type-case-and-comments.html',            t: 'type(), Case & Comments',    i: '🕵️' },
+    { n: '1.4.1', f: '1.4.1-reserved-words-and-writing-code.html', t: 'Reserved Words & Code',   i: '🚫' },
     /* x:true = extra page: shown in the list, but not part of the Previous/Next sequence */
     { n: '🎯',    f: 'quiz-prep.html',                             t: 'Quiz Prep',                  i: '🎯', x: true }
   ];

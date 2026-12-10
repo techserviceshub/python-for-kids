@@ -1,0 +1,1861 @@
+{
+ "id": "reserved",
+ "title": "Reserved Words & Writing Code",
+ "icon": "🚫",
+ "lesson": "1.4.1",
+ "color": "#E5484D",
+ "blurb": "Words Python keeps for itself, and writing your first lines of code",
+ "order": 8,
+ "questions": [
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which of these is a reserved word?",
+   "o": [
+    "for",
+    "pet",
+    "score",
+    "apple"
+   ],
+   "a": 0,
+   "why": "`for` is a word Python keeps for its own job, so it is reserved."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which word is reserved by Python?",
+   "o": [
+    "cat",
+    "while",
+    "game",
+    "name"
+   ],
+   "a": 1,
+   "why": "`while` has a special job in Python, so it is a reserved word."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Esse picks a box name. Which pick will Python refuse?",
+   "o": [
+    "pizza",
+    "dog",
+    "if",
+    "star"
+   ],
+   "a": 2,
+   "why": "`if` is reserved. Python keeps it for itself."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Esse wants a box named `class`. What is the problem?",
+   "o": [
+    "`class` is too short",
+    "`class` has a number",
+    "`class` is a number",
+    "`class` is a reserved word"
+   ],
+   "a": 3,
+   "why": "Reserved words have a special job, so they cannot be variable names."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What is a reserved word?",
+   "o": [
+    "A special word Python keeps for itself",
+    "A word you can only use once",
+    "A word with a secret number",
+    "A very long variable name"
+   ],
+   "a": 0,
+   "why": "Python keeps these words for special jobs, so you cannot use them as names."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which name is LEGAL for a variable?",
+   "o": [
+    "class",
+    "my_class",
+    "import",
+    "while"
+   ],
+   "a": 1,
+   "why": "`my_class` is not on the reserved list. `class`, `import` and `while` are reserved."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which name is allowed for a box?",
+   "o": [
+    "for",
+    "True",
+    "for_fun",
+    "None"
+   ],
+   "a": 2,
+   "why": "`for_fun` is a different word from `for`, so it is fine."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is NOT a reserved word?",
+   "o": [
+    "import",
+    "True",
+    "def",
+    "pet"
+   ],
+   "a": 3,
+   "why": "`pet` is just a normal word. The others are reserved."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which name can Esse use for a variable?",
+   "o": [
+    "score",
+    "lambda",
+    "else",
+    "global"
+   ],
+   "a": 0,
+   "why": "`score` is a normal name. The others are reserved words."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is a reserved word?",
+   "o": [
+    "none",
+    "None",
+    "nothing",
+    "Nope"
+   ],
+   "a": 1,
+   "why": "`None` with a big N is reserved. `none` with a small n is not."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which word is NOT reserved?",
+   "o": [
+    "True",
+    "False",
+    "true",
+    "None"
+   ],
+   "a": 2,
+   "why": "`True` has a big T and is reserved. `true` with a small t is not."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which one is reserved?",
+   "o": [
+    "imports",
+    "important",
+    "imp",
+    "import"
+   ],
+   "a": 3,
+   "why": "Only `import` is a reserved word. The other words are different."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Big or small letters matter. Which name is LEGAL?",
+   "o": [
+    "Class",
+    "class",
+    "def",
+    "return"
+   ],
+   "a": 0,
+   "why": "Case matters. `class` is reserved, but `Class` with a big C is a different word."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is a legal name?",
+   "o": [
+    "for",
+    "For",
+    "while",
+    "in"
+   ],
+   "a": 1,
+   "why": "`For` starts with a big F, so it is not the reserved word `for`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which name can NOT be used?",
+   "o": [
+    "false",
+    "fals",
+    "False",
+    "False_"
+   ],
+   "a": 2,
+   "why": "`False` is a reserved value. `false` is a different word, so it is allowed."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which of these can be a variable name?",
+   "o": [
+    "None",
+    "True",
+    "pass",
+    "none"
+   ],
+   "a": 3,
+   "why": "`none` is all small letters, so it is not reserved."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which of these names is LEGAL?",
+   "o": [
+    "is_ok",
+    "is",
+    "not",
+    "or"
+   ],
+   "a": 0,
+   "why": "`is_ok` is not on the reserved list. `is`, `not` and `or` are reserved."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which list has ONLY reserved words?",
+   "o": [
+    "`if`, `pet`, `while`",
+    "`if`, `for`, `while`",
+    "`for`, `score`, `def`",
+    "`True`, `name`, `None`"
+   ],
+   "a": 1,
+   "why": "Each word in the first list is reserved. The other lists each have one normal word."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which list has ONLY legal variable names?",
+   "o": [
+    "`pet`, `if`, `Else`",
+    "`my_if`, `else`, `pet`",
+    "`pet`, `my_if`, `Else`",
+    "`Else`, `pet`, `None`"
+   ],
+   "a": 2,
+   "why": "`my_if` and `Else` are not reserved. `if`, `else` and `None` are."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which of these three words is NOT reserved?",
+   "o": [
+    "if",
+    "def",
+    "import",
+    "type"
+   ],
+   "a": 3,
+   "why": "`type` is a command name, not a reserved word. But it is best not to use it as a box name."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Is `print` a reserved word?",
+   "o": [
+    "No, it is a command name",
+    "Yes, it is reserved",
+    "Yes, it is a value",
+    "No, it is a number"
+   ],
+   "a": 0,
+   "why": "`print` is a command, not a reserved word. It is best not to use it as a variable name."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Why should we not name a variable `print`?",
+   "o": [
+    "Python gives a SyntaxError right away",
+    "It would hide the `print` command",
+    "It is a reserved word",
+    "It is a number"
+   ],
+   "a": 1,
+   "why": "`print` is not reserved, so Python allows it. But your box would take over the command, which is confusing."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does `if` help Python do?",
+   "o": [
+    "Show a picture",
+    "Add two numbers",
+    "Make a decision",
+    "Make a comment"
+   ],
+   "a": 2,
+   "why": "`if` is a reserved word that makes a decision."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What do `for` and `while` do?",
+   "o": [
+    "Make comments",
+    "Save a name",
+    "Show the type",
+    "Repeat things"
+   ],
+   "a": 3,
+   "why": "`for` and `while` repeat things again and again."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does `def` do?",
+   "o": [
+    "Makes your own command",
+    "Deletes a variable",
+    "Shows text",
+    "Adds numbers"
+   ],
+   "a": 0,
+   "why": "`def` lets you make your own command."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does `import` do?",
+   "o": [
+    "Prints a word",
+    "Brings in tools",
+    "Starts a comment",
+    "Ends the game"
+   ],
+   "a": 1,
+   "why": "`import` brings in extra tools for your program."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "`True`, `False` and `None` are what kind of words?",
+   "o": [
+    "Variable names you choose",
+    "Comments",
+    "Reserved values",
+    "Commands like `print`"
+   ],
+   "a": 2,
+   "why": "They are special values, and they are reserved, so they cannot be names."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which reserved word means \"nothing here\"?",
+   "o": [
+    "True",
+    "False",
+    "pass_",
+    "None"
+   ],
+   "a": 3,
+   "why": "`None` is a value that means nothing."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Esse writes `True = 5`. Why is that a problem?",
+   "o": [
+    "`True` is reserved, so it can not be a name",
+    "`True` is too big",
+    "5 is not a number",
+    "`=` is not allowed"
+   ],
+   "a": 0,
+   "why": "`True` is a special value, so you cannot put something into it."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "What is the best fix for `class = \"Math\"`?",
+   "o": [
+    "Add a space: `cl ass`",
+    "Rename it, like `my_class = \"Math\"`",
+    "Use a dash: `my-class`",
+    "Use quotes: `\"class\" = \"Math\"`"
+   ],
+   "a": 1,
+   "why": "Pick a new name that is not reserved. A space or a dash breaks the name rules too."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which fix works for `for = 5`?",
+   "o": [
+    "`for 2 = 5`",
+    "`for-fun = 5`",
+    "`for_fun = 5`",
+    "`for fun = 5`"
+   ],
+   "a": 2,
+   "why": "`for_fun` is a legal name. A space or a dash is not allowed in names."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which name is a good fix for `while = 10`?",
+   "o": [
+    "`while = 10`",
+    "`while-count = 10`",
+    "`1while = 10`",
+    "`while_count = 10`"
+   ],
+   "a": 3,
+   "why": "`while_count` is not reserved and follows the name rules."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which is a good fix for `import = \"toy\"`?",
+   "o": [
+    "`my_import = \"toy\"`",
+    "`import = \"toy\"`",
+    "`import! = \"toy\"`",
+    "`my import = \"toy\"`"
+   ],
+   "a": 0,
+   "why": "Add a bit to the name so it is no longer the reserved word."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Python has a big list of reserved words. Which sentence is true?",
+   "o": [
+    "Each one is a number",
+    "Each one has a special job",
+    "Each one can be a box name",
+    "Each one is a comment"
+   ],
+   "a": 1,
+   "why": "They are kept by Python for special jobs."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`for` is a reserved word.",
+   "a": true,
+   "why": "`for` repeats things, so Python keeps it."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`if` can be used as a variable name.",
+   "a": false,
+   "why": "`if` is reserved, so it can not be a name."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`True` is a reserved word.",
+   "a": true,
+   "why": "`True` is a special value Python keeps."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`apple` is a reserved word.",
+   "a": false,
+   "why": "`apple` is a normal word, so it can be a name."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`true` with a small t is a reserved word.",
+   "a": false,
+   "why": "Case matters. Only `True` with a big T is reserved."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`Class` with a big C is a legal variable name.",
+   "a": true,
+   "why": "`class` is reserved, but `Class` is a different word."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`none` is the same as `None`.",
+   "a": false,
+   "why": "`none` is just a name. `None` is a reserved value."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print` is a reserved word.",
+   "a": false,
+   "why": "`print` is a command name, not a reserved word."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`type` is a reserved word.",
+   "a": false,
+   "why": "`type` is a command name, not reserved. Still, do not use it as a box name."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`my_class` is a legal variable name.",
+   "a": true,
+   "why": "It is not reserved and follows the name rules."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`for_fun` is a reserved word.",
+   "a": false,
+   "why": "Only `for` alone is reserved. `for_fun` is a different name."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "Reserved words can still be used as variable names if you are careful.",
+   "a": false,
+   "why": "Never. Python keeps them for its own jobs."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`def` makes your own command.",
+   "a": true,
+   "why": "`def` is a reserved word that makes a new command."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`import` brings in tools.",
+   "a": true,
+   "why": "That is the job of `import`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`while` is a reserved word that repeats things.",
+   "a": true,
+   "why": "`while` and `for` both repeat things."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`False` can be used as a variable name.",
+   "a": false,
+   "why": "`False` is reserved."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "The word `Print` with a big P is on Python's reserved list.",
+   "a": false,
+   "why": "`Print` is not reserved. It is also not the `print` command, because case matters."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`else` is a reserved word.",
+   "a": true,
+   "why": "`else` is on Python's reserved list."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`score` is a good name because it is not reserved.",
+   "a": true,
+   "why": "It is a normal word, so Python lets you use it."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "A reserved word is a command, like `print`.",
+   "a": false,
+   "why": "Reserved words are special words. `print` is a command and is not reserved."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "for = 5",
+   "q": "What happens when Python reads this?",
+   "o": [
+    "It prints 5",
+    "It makes a box named for",
+    "SyntaxError",
+    "It prints for"
+   ],
+   "a": 2,
+   "why": "`for` is reserved, so Python says SyntaxError.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "if = 3",
+   "q": "Esse runs this line. What does Python say?",
+   "o": [
+    "It stores 3 in a box",
+    "NameError",
+    "It prints 3",
+    "SyntaxError"
+   ],
+   "a": 3,
+   "why": "`if` is reserved, so it can not be a name. That is a SyntaxError.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "True = 1",
+   "q": "What happens?",
+   "o": [
+    "SyntaxError",
+    "It prints 1",
+    "It changes True to 1",
+    "NameError"
+   ],
+   "a": 0,
+   "why": "`True` is reserved, so Python gives a SyntaxError.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "class = \"Math\"",
+   "q": "What does Python do with this line?",
+   "o": [
+    "It makes a box",
+    "SyntaxError",
+    "It prints Math",
+    "TypeError"
+   ],
+   "a": 1,
+   "why": "`class` is reserved, so it is a SyntaxError.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "while = 2\nprint(while)",
+   "q": "What does Python say?",
+   "o": [
+    "It prints 2",
+    "NameError",
+    "SyntaxError",
+    "It prints while"
+   ],
+   "a": 2,
+   "why": "`while` is reserved. Python stops at the first line with a SyntaxError.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "None = 5",
+   "q": "What happens?",
+   "o": [
+    "It prints 5",
+    "NameError",
+    "It makes a box named None",
+    "SyntaxError"
+   ],
+   "a": 3,
+   "why": "`None` is reserved, so you cannot put 5 in it. SyntaxError.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "import = 4",
+   "q": "What happens when this runs?",
+   "o": [
+    "SyntaxError",
+    "It prints 4",
+    "NameError",
+    "TypeError"
+   ],
+   "a": 0,
+   "why": "`import` is reserved, so we get a SyntaxError.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "def = 1",
+   "q": "What does Python say?",
+   "o": [
+    "It stores 1",
+    "SyntaxError",
+    "NameError",
+    "It prints def"
+   ],
+   "a": 1,
+   "why": "`def` is reserved. That is a SyntaxError.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "pet = \"cat\"\nin = 5\nprint(pet)",
+   "q": "What happens?",
+   "o": [
+    "It prints cat",
+    "It prints cat and then 5",
+    "SyntaxError",
+    "NameError"
+   ],
+   "a": 2,
+   "why": "`in` is reserved, so the second line is a SyntaxError and nothing runs.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "x = 1\nand = 2\nprint(x)",
+   "q": "What happens?",
+   "o": [
+    "It prints 1",
+    "It prints 2",
+    "NameError",
+    "SyntaxError"
+   ],
+   "a": 3,
+   "why": "`and` is reserved. Python finds the SyntaxError before it runs anything.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "not = 7",
+   "q": "What does Python say?",
+   "o": [
+    "SyntaxError",
+    "It stores 7",
+    "NameError",
+    "It prints 7"
+   ],
+   "a": 0,
+   "why": "`not` is reserved, so it can not be a name.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "lambda = 3",
+   "q": "What does Python say?",
+   "o": [
+    "It prints 3",
+    "SyntaxError",
+    "NameError",
+    "TypeError"
+   ],
+   "a": 1,
+   "why": "`lambda` is reserved, so it is a SyntaxError.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(true)",
+   "q": "What happens?",
+   "o": [
+    "SyntaxError",
+    "It prints 1",
+    "NameError",
+    "It prints true"
+   ],
+   "a": 2,
+   "why": "`true` with a small t is not a value, and not a box either. Python does not know it.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(false)",
+   "q": "Esse types this. What does Python say?",
+   "o": [
+    "SyntaxError",
+    "It prints False",
+    "It prints false",
+    "NameError"
+   ],
+   "a": 3,
+   "why": "Only `False` with a big F is a value. `false` is an unknown name.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(none)",
+   "q": "What does Python say?",
+   "o": [
+    "NameError",
+    "SyntaxError",
+    "It prints None",
+    "It prints nothing"
+   ],
+   "a": 0,
+   "why": "`none` is not reserved and no box has that name, so NameError.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(True)",
+   "q": "What does Python print?",
+   "o": [
+    "true",
+    "True",
+    "1",
+    "TrueTrue"
+   ],
+   "a": 1,
+   "why": "`True` with a big T is a real value.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(None)",
+   "q": "What does Python print?",
+   "o": [
+    "none",
+    "0",
+    "None",
+    "Nothing"
+   ],
+   "a": 2,
+   "why": "`None` is the value that means nothing.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "Class = 5\nprint(Class)",
+   "q": "What does Python print?",
+   "o": [
+    "Class",
+    "SyntaxError",
+    "class",
+    "5"
+   ],
+   "a": 3,
+   "why": "`Class` is a legal name because it is not the reserved `class`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "true = 1\nprint(true)",
+   "q": "What does Python print?",
+   "o": [
+    "1",
+    "true",
+    "SyntaxError",
+    "True"
+   ],
+   "a": 0,
+   "why": "`true` is a legal name and holds 1.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "pet = \"Max\"\nprint(pet)",
+   "q": "What does Python print?",
+   "o": [
+    "pet_name",
+    "Max",
+    "pet",
+    "SyntaxError"
+   ],
+   "a": 1,
+   "why": "`pet` is a box holding Max. `print(pet)` shows the inside of the box.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "for_fun = 4\nprint(for_fun)",
+   "q": "What does Python print?",
+   "o": [
+    "for_fun",
+    "SyntaxError",
+    "4",
+    "for"
+   ],
+   "a": 2,
+   "why": "`for_fun` is a legal name, so it works and holds 4.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "my_if = \"Hi\"\nprint(my_if)\nprint(my_if)",
+   "q": "What does Python print?",
+   "o": [
+    "Hi",
+    "my_if",
+    "SyntaxError",
+    "Hi\nHi"
+   ],
+   "a": 3,
+   "why": "`my_if` is a legal name that holds Hi. We print it two times.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(type(\"None\"))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'str'>",
+    "<class 'int'>",
+    "SyntaxError",
+    "<class 'NoneType'>"
+   ],
+   "a": 0,
+   "why": "`\"None\"` has quotes, so it is text, a str.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(type(None))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'str'>",
+    "<class 'NoneType'>",
+    "<class 'bool'>",
+    "<class 'int'>"
+   ],
+   "a": 1,
+   "why": "`None` is its own kind of value, called `NoneType`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(type(True))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'str'>",
+    "<class 'int'>",
+    "<class 'bool'>",
+    "<class 'NoneType'>"
+   ],
+   "a": 2,
+   "why": "`True` is a bool value.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which line prints the word Hello?",
+   "o": [
+    "`Print(\"Hello\")`",
+    "`print(Hello)`",
+    "`print \"Hello\"`",
+    "`print(\"Hello\")`"
+   ],
+   "a": 3,
+   "why": "We need `print`, brackets and quotes, all in the right case."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which line shows the word Pizza on the screen?",
+   "o": [
+    "`print(\"Pizza\")`",
+    "`print(\"Pizza\"`",
+    "`print Pizza`",
+    "`PRINT(\"Pizza\")`"
+   ],
+   "a": 0,
+   "why": "The right line has `print`, brackets, and quotes around the word."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which line makes a variable `score` that holds 10?",
+   "o": [
+    "`10 = score`",
+    "`score = 10`",
+    "`score == 10`",
+    "`score 10`"
+   ],
+   "a": 1,
+   "why": "A variable line goes: name, `=`, value."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which line puts the word Esse into the box `name`?",
+   "o": [
+    "`name = Esse`",
+    "`\"Esse\" = name`",
+    "`name = \"Esse\"`",
+    "`name Esse`"
+   ],
+   "a": 2,
+   "why": "Words need quotes. The box name goes on the left."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "One of these lines has a missing quote. Which?",
+   "o": [
+    "`print(\"Hi\")`",
+    "`x = 5`",
+    "`print(x)`",
+    "`print(\"Hi)`"
+   ],
+   "a": 3,
+   "why": "The quote is not closed after Hi."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "One of these lines has a wrong big letter. Which?",
+   "o": [
+    "`Print(\"Hi\")`",
+    "`print(\"Hi\")`",
+    "`y = 2`",
+    "`# a note`"
+   ],
+   "a": 0,
+   "why": "`Print` has a big P, but the command is `print`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "One of these lines forgot its brackets. Which?",
+   "o": [
+    "`print(\"Hi\")`",
+    "`print \"Hi\"`",
+    "`age = 6`",
+    "`print(age)`"
+   ],
+   "a": 1,
+   "why": "`print` needs brackets."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is wrong with `print(\"Hello\"`?",
+   "o": [
+    "The quote is missing",
+    "`print` is spelled wrong",
+    "The closing bracket is missing",
+    "Hello needs a number"
+   ],
+   "a": 2,
+   "why": "Every `(` needs a `)`."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is wrong with `print(\"Hello)`?",
+   "o": [
+    "The bracket is missing",
+    "`print` is reserved",
+    "Hello is a number",
+    "The closing quote is missing"
+   ],
+   "a": 3,
+   "why": "Every opening quote needs a closing quote."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is wrong with `Print(\"Cat\")`?",
+   "o": [
+    "`Print` should be `print`",
+    "Cat needs no quotes",
+    "There are too many brackets",
+    "`Cat` is reserved"
+   ],
+   "a": 0,
+   "why": "Case matters. The command is all small letters."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How do you fix `print \"Hi\"`?",
+   "o": [
+    "Remove the quotes: `print Hi`",
+    "Add brackets: `print(\"Hi\")`",
+    "Add a number: `print 1 \"Hi\"`",
+    "Use a big P: `Print \"Hi\"`"
+   ],
+   "a": 1,
+   "why": "`print` always needs brackets."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "How do you fix `print(\"Hi)`?",
+   "o": [
+    "Remove the bracket: `print(\"Hi`",
+    "Add a number: `print(\"Hi)1`",
+    "Add the missing quote: `print(\"Hi\")`",
+    "Use a big P"
+   ],
+   "a": 2,
+   "why": "Close the quote before the bracket."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line is correct for showing the number 5?",
+   "o": [
+    "`print[5]`",
+    "`print 5`",
+    "`print(\"5\"`",
+    "`print(5)`"
+   ],
+   "a": 3,
+   "why": "Round brackets, and numbers need no quotes."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line makes the variable `lives` hold 3?",
+   "o": [
+    "`lives = 3`",
+    "`lives := 3`",
+    "`3 = lives`",
+    "`lives = = 3`"
+   ],
+   "a": 0,
+   "why": "Name, then `=`, then the value."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which line makes a variable `pet` that holds the word dog?",
+   "o": [
+    "`pet = dog`",
+    "`pet = \"dog\"`",
+    "`pet == \"dog\"`",
+    "`\"pet\" = dog`"
+   ],
+   "a": 1,
+   "why": "Words go in quotes, and the name goes on the left."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which command shows something on the screen?",
+   "o": [
+    "`type`",
+    "`#`",
+    "`print`",
+    "`=`"
+   ],
+   "a": 2,
+   "why": "`print` shows things."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Which command tells you the KIND of a value?",
+   "o": [
+    "`print`",
+    "`#`",
+    "`=`",
+    "`type`"
+   ],
+   "a": 3,
+   "why": "`type` tells the kind, like int or str."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Esse wants to know the kind of 7. Which line shows it?",
+   "o": [
+    "`print(type(7))`",
+    "`print(7)`",
+    "`type = 7`",
+    "`print(\"type\")`"
+   ],
+   "a": 0,
+   "why": "`type(7)` finds the kind. `print` shows it."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Esse wants to see what is inside the box `score`. Which line?",
+   "o": [
+    "`print(\"score\")`",
+    "`print(score)`",
+    "`score = print`",
+    "`type score`"
+   ],
+   "a": 1,
+   "why": "No quotes means print what is inside the box."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "Esse wants a note for people. Which line is a note Python skips?",
+   "o": [
+    "`print(\"# game\")`",
+    "`game = 1`",
+    "`# This is my game`",
+    "`// game`"
+   ],
+   "a": 2,
+   "why": "A comment starts with `#`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does Python do with a `#` comment?",
+   "o": [
+    "It prints it",
+    "It gives an error",
+    "It runs it twice",
+    "It skips it"
+   ],
+   "a": 3,
+   "why": "Comments are notes for people. Python ignores them."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which one is a many-line note?",
+   "o": [
+    "Three quotes `\"\"\"` before and after",
+    "Three `#` signs",
+    "Three brackets",
+    "Three equal signs"
+   ],
+   "a": 0,
+   "why": "A many-line note starts and ends with three quotes."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "What is a note with `#` good for?",
+   "o": [
+    "To make Python go faster",
+    "To leave notes for people",
+    "To change a variable",
+    "To print words"
+   ],
+   "a": 1,
+   "why": "Comments help us remember what code does."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does `=` do in `age = 6`?",
+   "o": [
+    "Prints 6",
+    "Adds 6",
+    "Puts 6 into the box `age`",
+    "Asks for the type"
+   ],
+   "a": 2,
+   "why": "`=` stores a value in a box."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "q": "What does `print(age)` do?",
+   "o": [
+    "Puts a value into age",
+    "Makes a comment",
+    "Ends the program",
+    "Shows what is inside `age`"
+   ],
+   "a": 3,
+   "why": "`print` shows things."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which of these lines creates a variable?",
+   "o": [
+    "`fruit = \"kiwi\"`",
+    "`print(\"kiwi\")`",
+    "`# kiwi`",
+    "`type(\"kiwi\")`"
+   ],
+   "a": 0,
+   "why": "Only the `=` line makes a box."
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "q": "Which of these lines only SHOWS something and makes no box?",
+   "o": [
+    "`fruit = \"kiwi\"`",
+    "`print(\"kiwi\")`",
+    "`n = 1`",
+    "`x = 2 + 3`"
+   ],
+   "a": 1,
+   "why": "`print` shows things. The `=` lines make boxes."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`print(\"Hi\")` shows Hi on the screen.",
+   "a": true,
+   "why": "The quotes tell Python the words are text, and `print` shows them."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "Esse types `Print(\"Hi\")` with a big P. It works just like the small p.",
+   "a": false,
+   "why": "Case matters. `Print` is not a command."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`print \"Hi\"` is a correct line.",
+   "a": false,
+   "why": "`print` needs brackets."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "A `#` comment line is run by Python.",
+   "a": false,
+   "why": "Python skips comments."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`score = 10` makes a box named score that holds 10.",
+   "a": true,
+   "why": "Name, `=`, value."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(\"Hi\"` is missing a closing bracket.",
+   "a": true,
+   "why": "Every `(` needs a `)`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Words need quotes, but numbers do not.",
+   "a": true,
+   "why": "`print(\"cat\")` and `print(5)` are both correct."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`10 = score` makes a box named score.",
+   "a": false,
+   "why": "The name goes on the left of `=`."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(\"score\")` shows what is inside the box `score`.",
+   "a": false,
+   "why": "With quotes it prints the word score. Without quotes, it shows the box."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "You can write a many-line note between `\"\"\"` and `\"\"\"`.",
+   "a": true,
+   "why": "Three quotes start and end a long note."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`type(5)` tells us the kind of the value 5.",
+   "a": true,
+   "why": "It is an int."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "You can use `print` to ask for the kind of a value.",
+   "a": false,
+   "why": "`type` asks for the kind. `print` just shows things (you can print the answer of `type`)."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "`print(2 + 3)` shows 5.",
+   "a": true,
+   "why": "Python adds first, then shows 5."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "A comment can start in the middle of a line, like `x = 1  # one`.",
+   "a": true,
+   "why": "Python skips everything after `#`."
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "print(\"Hello\")",
+   "q": "What does Python print?",
+   "o": [
+    "hello",
+    "Hello!",
+    "Hello",
+    "print"
+   ],
+   "a": 2,
+   "why": "It shows the text exactly.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "score = 10\nprint(score)",
+   "q": "What does Python print?",
+   "o": [
+    "score",
+    "10 score",
+    "SyntaxError",
+    "10"
+   ],
+   "a": 3,
+   "why": "`score` holds 10, so 10 is shown.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "pet = \"dog\"\nprint(pet)",
+   "q": "What does Python print?",
+   "o": [
+    "dog",
+    "pet",
+    "\"dog\"",
+    "Dog"
+   ],
+   "a": 0,
+   "why": "The box holds dog, and `print` shows the inside.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 1,
+   "code": "print(\"score\")",
+   "q": "What does Python print?",
+   "o": [
+    "10",
+    "score",
+    "Score",
+    "score = 10"
+   ],
+   "a": 1,
+   "why": "The quotes make it a word, so the word is shown.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "x = 4\nprint(x + 3)",
+   "q": "What does Python print?",
+   "o": [
+    "43",
+    "4",
+    "7",
+    "x + 3"
+   ],
+   "a": 2,
+   "why": "4 + 3 is 7.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "a = 3\nb = 5\nprint(a + b)",
+   "q": "What does Python print?",
+   "o": [
+    "35",
+    "a + b",
+    "8 8",
+    "8"
+   ],
+   "a": 3,
+   "why": "3 + 5 is 8.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "apples = 6\napples = 9\nprint(apples)",
+   "q": "What does Python print?",
+   "o": [
+    "9",
+    "6",
+    "15",
+    "69"
+   ],
+   "a": 0,
+   "why": "The box now holds 9. The old 6 is gone.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "# print(\"Hi\")\nprint(\"Bye\")",
+   "q": "What does Python print?",
+   "o": [
+    "Hi",
+    "Bye",
+    "Hi\nBye",
+    "# Hi"
+   ],
+   "a": 1,
+   "why": "The first line is a comment, so Python skips it.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(\"A\")\nprint(\"B\")\nprint(\"C\")",
+   "q": "What does Python print?",
+   "o": [
+    "ABC",
+    "C\nB\nA",
+    "A\nB\nC",
+    "A B C"
+   ],
+   "a": 2,
+   "why": "Each print starts a new line, in order.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "name = \"Esse\"\nprint(\"name\")",
+   "q": "What does Python print?",
+   "o": [
+    "Esse",
+    "name Esse",
+    "SyntaxError",
+    "name"
+   ],
+   "a": 3,
+   "why": "With quotes, the word name is printed, not the box.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "coins = 2\ncoins = coins + 5\nprint(coins)",
+   "q": "What does Python print?",
+   "o": [
+    "7",
+    "2",
+    "5",
+    "25"
+   ],
+   "a": 0,
+   "why": "2 + 5 is 7 and goes back into `coins`.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "n = 3\nprint(n * 2)",
+   "q": "What does Python print?",
+   "o": [
+    "32",
+    "6",
+    "6 6",
+    "n * 2"
+   ],
+   "a": 1,
+   "why": "3 times 2 is 6.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(type(\"7\"))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'int'>",
+    "7",
+    "<class 'str'>",
+    "<class 'float'>"
+   ],
+   "a": 2,
+   "why": "`\"7\"` has quotes, so it is text (str).",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(type(7))",
+   "q": "What does Python print?",
+   "o": [
+    "<class 'str'>",
+    "7",
+    "<class 'bool'>",
+    "<class 'int'>"
+   ],
+   "a": 3,
+   "why": "7 has no quotes, so it is an int.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 10\nb = a - 4\nprint(b)\nprint(a)",
+   "q": "What does Python print?",
+   "o": [
+    "6\n10",
+    "6\n6",
+    "10\n6",
+    "4\n10"
+   ],
+   "a": 0,
+   "why": "`b` is 6 and `a` is still 10.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "fruit = \"kiwi\"\nprint(fruit)\nfruit = \"plum\"\nprint(fruit)",
+   "q": "What does Python print?",
+   "o": [
+    "kiwi\nkiwi",
+    "kiwi\nplum",
+    "plum\nplum",
+    "plum\nkiwi"
+   ],
+   "a": 1,
+   "why": "The box held kiwi first, then plum.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "\"\"\"\nprint(\"Secret\")\n\"\"\"\nprint(\"Open\")",
+   "q": "What does Python print?",
+   "o": [
+    "Secret\nOpen",
+    "Secret",
+    "Open",
+    "\"\"\"\nOpen"
+   ],
+   "a": 2,
+   "why": "The many-line note is skipped, so only Open is printed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "x = 2\ny = 3\nx = x * y\nprint(x)",
+   "q": "What does Python print?",
+   "o": [
+    "23",
+    "3",
+    "5",
+    "6"
+   ],
+   "a": 3,
+   "why": "2 times 3 is 6, stored back in x.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "score = 1\nprint(score)\nscore = score + 1\nprint(score)\nscore = score + 1\nprint(score)",
+   "q": "What does Python print?",
+   "o": [
+    "1\n2\n3",
+    "1\n1\n1",
+    "1\n2\n2",
+    "3\n3\n3"
+   ],
+   "a": 0,
+   "why": "The score goes up by 1 each time it is changed.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "a = 5\nb = 7\nprint(a)\nprint(b)\nprint(a + b)",
+   "q": "What does Python print?",
+   "o": [
+    "5\n7\n57",
+    "5\n7\n12",
+    "12\n12\n12",
+    "5\n7\n12\n12"
+   ],
+   "a": 1,
+   "why": "Show 5, show 7, then 5 + 7 is 12.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "pet = \"cat\"\n# pet = \"dog\"\nprint(pet)",
+   "q": "What does Python print?",
+   "o": [
+    "dog",
+    "cat\ndog",
+    "cat",
+    "pet"
+   ],
+   "a": 2,
+   "why": "The dog line is a comment, so the box still holds cat.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "code": "print(10 - 4)\nprint(2 * 5)\nprint(3 + 3)",
+   "q": "What does Python print?",
+   "o": [
+    "6\n10\n10",
+    "6\n10\n6\n6",
+    "6 10 6",
+    "6\n10\n6"
+   ],
+   "a": 3,
+   "why": "Each line prints its own answer.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "ok = True\nprint(ok)",
+   "q": "What does Python print?",
+   "o": [
+    "True",
+    "ok",
+    "true",
+    "1"
+   ],
+   "a": 0,
+   "why": "The box `ok` holds the value True.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "thing = None\nprint(thing)",
+   "q": "What does Python print?",
+   "o": [
+    "thing",
+    "None",
+    "0",
+    "none"
+   ],
+   "a": 1,
+   "why": "The box holds None, which means nothing.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "n = 5\nprint(n)",
+   "q": "Esse wants to print 5. What does this order print?",
+   "o": [
+    "Nothing",
+    "NameError",
+    "5",
+    "n"
+   ],
+   "a": 2,
+   "why": "First make the box, then print. That order works.",
+   "v": "out"
+  },
+  {
+   "t": "mc",
+   "l": 2,
+   "code": "print(n)\nn = 5",
+   "q": "Esse puts `print(n)` BEFORE `n = 5`. What happens?",
+   "o": [
+    "It prints 5",
+    "SyntaxError",
+    "It prints n",
+    "NameError"
+   ],
+   "a": 3,
+   "why": "Python reads top to bottom. The box `n` does not exist yet.",
+   "v": "err"
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Which order prints the word Hi, with no error?",
+   "o": [
+    "Make `word = \"Hi\"` first, then `print(word)`",
+    "`print(word)` first, then `word = \"Hi\"`",
+    "`print(\"Hi\")` before nothing",
+    "`word` first without `=`"
+   ],
+   "a": 0,
+   "why": "Python reads from the top, so the box must be made before it is shown."
+  },
+  {
+   "t": "mc",
+   "l": 3,
+   "q": "Put in order so it prints 8: (1) `print(t)`  (2) `t = 3 + 5`",
+   "o": [
+    "(1) then (2)",
+    "(2) then (1)",
+    "Any order works",
+    "Neither works"
+   ],
+   "a": 1,
+   "why": "Make the box first, then print it."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "Python runs code from the top line to the bottom line.",
+   "a": true,
+   "why": "That is why a box must be made before we use it."
+  },
+  {
+   "t": "tf",
+   "l": 3,
+   "q": "`print(n)` first and `n = 5` after it prints 5.",
+   "a": false,
+   "why": "The box does not exist yet, so it is a NameError."
+  },
+  {
+   "t": "tf",
+   "l": 2,
+   "q": "After `x = 1` and then `x = 2`, the box `x` holds 2.",
+   "a": true,
+   "why": "The new value replaces the old one."
+  },
+  {
+   "t": "tf",
+   "l": 1,
+   "q": "`\"Hello\"` with quotes is text.",
+   "a": true,
+   "why": "Quotes make text."
+  }
+ ]
+}
